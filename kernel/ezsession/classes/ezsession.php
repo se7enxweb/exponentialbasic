@@ -317,6 +317,9 @@ class eZSession
     */
     function refresh( )
     {
+        if ( !$this->isStored() )
+            return;
+
         if ( !isset( $this->HasRefreshed ) || !$this->HasRefreshed )
         {
             $db = eZDB::globalDatabase();
@@ -416,6 +419,11 @@ class eZSession
         {
             return $this->StoredVariables[$group][$name];
         }
+        // A session that is not stored yet has no variables.
+        if ( !$this->isStored() )
+        {
+            return false;
+        }
         $ret = false;
         $db = eZDB::globalDatabase();
 
@@ -465,6 +473,9 @@ class eZSession
         if ( isset( $this->StoredIdle ) && is_numeric( $this->StoredIdle ) )
             return $this->StoredIdle;
 
+        if ( !$this->isStored() )
+            return false;
+
         $db = eZDB::globalDatabase();
 
         $value_array = array();
@@ -513,6 +524,12 @@ class eZSession
     function setVariable( $name, $value, $group = false )
     {
 //          print( "setvar: " . (is_bool( $group ) ? ($group ? "true" : "false") : $group ) . "<br>" );
+
+        // The first variable written starts the session (row and cookie).
+        if ( !$this->isStored() )
+        {
+            $this->store();
+        }
 
         $db = eZDB::globalDatabase();
 
@@ -637,13 +654,40 @@ class eZSession
         if ( !is_a( $session, "eZSession" ) )
         {
             $session = new eZSession();
-            if ( !$session->fetch() )
+            // A visitor without a session cookie gets a session that is not
+            // stored yet: no database row and no cookie until something
+            // writes a session variable (login, basket, a preference), see
+            // setVariable(). Anonymous pages then go out without Set-Cookie,
+            // so page caches can serve them. site.ini [Session] ForceStart=enabled
+            // brings back the old behaviour (a session for every visitor).
+            if ( !$session->fetch() && eZSession::forceStart() )
             {
                 $session->store();
             }
         }
 
         return $session;
+    }
+
+    /*!
+      \static
+      Returns true when site.ini [Session] ForceStart=enabled: every visitor
+      gets a stored session (and a cookie) on the first request.
+    */
+    static public function forceStart()
+    {
+        $ini = eZINI::instance( 'site.ini' );
+        return $ini->hasVariable( 'Session', 'ForceStart' ) &&
+               $ini->variable( 'Session', 'ForceStart' ) == 'enabled';
+    }
+
+    /*!
+      Returns true when this session exists in the database, false for the
+      not yet stored session of a visitor without a session cookie.
+    */
+    function isStored()
+    {
+        return isset( $this->ID ) && $this->ID;
     }
 
     /**

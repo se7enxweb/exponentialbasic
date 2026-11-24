@@ -203,7 +203,8 @@ if ( count( $cartshipoptions_array ) == 1 )
 
         $ret = false;
         $cart_array = array();
-        if ( is_a( $session, "eZSession" ) )
+        // A visitor whose session is not stored yet has no cart.
+        if ( is_a( $session, "eZSession" ) && $session->isStored() )
         {
             $sid = $session->id();
             $query = "SELECT * FROM eZTrade_Cart WHERE SessionID='$sid'";
@@ -277,6 +278,11 @@ if ( count( $cartshipoptions_array ) == 1 )
     {
         if ( is_a( $session, "eZSession" ) )
         {
+            // A cart belongs to a stored session: start it (row and cookie) now.
+            if ( !$session->isStored() )
+            {
+                $session->store();
+            }
             $this->SessionID = $session->id();
         }
     }

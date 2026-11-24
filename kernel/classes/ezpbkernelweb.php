@@ -869,6 +869,9 @@ try
     }
 
 
+    // cache headers: cacheable for anonymous visitors without a session
+    self::sendSessionCacheHeaders();
+
     // close the database connection.
     $db = eZDB::globalDatabase();
     $db->close();
@@ -1822,6 +1825,54 @@ $ini = eZINI::instance();
         closedir( $handle );
 
         return $removed;
+    }
+
+    /**
+     * Replaces the no-cache headers sent at the start of the request once the
+     * page is rendered and it is known whether the visitor has a session.
+     *
+     * - A visitor with a session (a session cookie, or one started by this
+     *   request) gets "private, no-cache": no shared cache may keep the page.
+     * - An anonymous GET or HEAD without a query string that answered 200 and
+     *   set no cookie gets "public, max-age=<site.ini [site] AnonymousCacheMaxAge>"
+     *   and "Vary: Cookie", so a browser that signs in later does not reuse it.
+     * AnonymousCacheMaxAge=0 (or absent) keeps the former no-cache headers.
+     */
+    public static function sendSessionCacheHeaders()
+    {
+        if ( headers_sent() )
+            return;
+
+        $session = isset( $GLOBALS['eZSessionObject'] ) ? $GLOBALS['eZSessionObject'] : null;
+        if ( ( $session instanceof eZSession && $session->isStored() ) ||
+             isset( $_COOKIE['eZSessionCookie'] ) ||
+             isset( $_COOKIE['eZUser_AutoCookieLogin'] ) )
+        {
+            header( 'Cache-Control: private, no-cache, must-revalidate' );
+            return;
+        }
+
+        $ini = eZINI::instance( 'site.ini' );
+        $maxAge = $ini->hasVariable( 'site', 'AnonymousCacheMaxAge' ) ?
+            (int)$ini->variable( 'site', 'AnonymousCacheMaxAge' ) : 0;
+        $method = isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+        $status = http_response_code();
+        if ( $maxAge <= 0 ||
+             ( $method != 'GET' && $method != 'HEAD' ) ||
+             ( isset( $_SERVER['QUERY_STRING'] ) && $_SERVER['QUERY_STRING'] !== '' ) ||
+             ( $status !== false && $status != 200 ) )
+            return;
+
+        foreach ( headers_list() as $header )
+        {
+            if ( stripos( $header, 'Set-Cookie:' ) === 0 || stripos( $header, 'Location:' ) === 0 )
+                return;
+        }
+
+        header( 'Cache-Control: public, max-age=' . $maxAge );
+        header( 'Expires: ' . gmdate( 'D, d M Y H:i:s', time() + $maxAge ) . ' GMT' );
+        header( 'Vary: Cookie' );
+        header_remove( 'Pragma' );
     }
 
     /**

@@ -24,6 +24,9 @@
 // Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, US
 //
 
+if ( !class_exists( 'eZModuleCache', false ) )
+    require_once __DIR__ . '/ezmodulecache.php';
+
 //!! eZCommon
 //! The eZPBFile class handles fileuploads, and other file functions.
 /*!
@@ -298,6 +301,10 @@ class eZPBFile
     			$filename = $GlobalSiteIni->SiteDir . $filename;
         	}
             // echo $filename ."<hr>";
+            // A module view cache file older than site.ini [ModuleCache] TTL
+            // counts as missing.
+            if ( eZModuleCache::isModuleCachePath( $filename ) )
+                return eZModuleCache::isFresh( $filename );
             return file_exists( $filename );
         } else
         {
@@ -402,6 +409,13 @@ class eZPBFile
     	if ( $filename != "" && $GlobalSiteIni)
         {
     		$filename = $GlobalSiteIni->SiteDir . $filename;
+        }
+
+        // A module view cache removed here means content changed: other
+        // nodes may hold the same file, whether or not this one does.
+        if ( eZModuleCache::isModuleCachePath( $filename ) )
+        {
+            eZModuleCache::markChanged();
         }
 
         if( file_exists( $filename ) )

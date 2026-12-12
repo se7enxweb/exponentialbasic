@@ -7,6 +7,9 @@
  * @version //autogentag//
  */
 
+if ( !class_exists( 'eZModuleCache', false ) )
+    require_once __DIR__ . '/ezmodulecache.php';
+
 /**
  * Provides a kernel handler in web context
  *
@@ -856,7 +859,9 @@ try
     }
 
 
-    // close the database connection.
+    // publish a module cache change of this request, then close the
+    // database connection.
+    eZModuleCache::beforeClose();
     $db = eZDB::globalDatabase();
     $db->close();
 

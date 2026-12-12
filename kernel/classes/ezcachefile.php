@@ -27,6 +27,9 @@
 
 // include_once( "kernel/classes/ezdatetime.php" );
 
+if ( !class_exists( 'eZModuleCache', false ) )
+    require_once __DIR__ . '/ezmodulecache.php';
+
 //!! eZCommon
 //! The class eZCacheFile manages cache files in an easy way
 /*!

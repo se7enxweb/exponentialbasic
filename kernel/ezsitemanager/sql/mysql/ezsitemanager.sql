@@ -56,3 +56,13 @@ INSERT INTO eZSiteManager_SectionFrontPageSetting VALUES (6,'ad');
 INSERT INTO eZSiteManager_Section ( ID,  Name, Created, Description, SiteDesign, TemplateStyle, Language) VALUES ( 1, 'Standard Section', 1, NULL, 'standard', NULL, NULL);
 
 
+
+-- Module view cache generation stamp (eZModuleCache, site.ini [ModuleCache]).
+CREATE TABLE eZModuleCache_Generation (
+  ID int NOT NULL,
+  Generation int NOT NULL DEFAULT 0,
+  Modified int NOT NULL DEFAULT 0,
+  PRIMARY KEY (ID)
+);
+
+INSERT INTO eZModuleCache_Generation ( ID, Generation, Modified ) VALUES ( 1, 1, 0 );

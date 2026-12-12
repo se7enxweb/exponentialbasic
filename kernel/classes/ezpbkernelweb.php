@@ -7,6 +7,9 @@
  * @version //autogentag//
  */
 
+if ( !class_exists( 'eZModuleCache', false ) )
+    require_once __DIR__ . '/ezmodulecache.php';
+
 /**
  * Provides a kernel handler in web context
  *
@@ -637,6 +640,11 @@ try
         // Load the main contents and store in a variable
         $content_page = eZExtension::moduleFile( $url_array[1], 'user' );
 
+        // Module view caches and the site page cache: when another node
+        // sharing this database invalidated them, drop this node's copies
+        // before anything is served from them.
+        eZModuleCache::check();
+
         // site cache check
         $SiteCacheFile = "var/cache/classes/site-" . md5( $_SERVER['REQUEST_URI'] ) . ".php";
         $SiteCache = $ini->variable( "site", "SiteCache" );
@@ -885,7 +893,9 @@ try
     // cache headers: cacheable for anonymous visitors without a session
     self::sendSessionCacheHeaders();
 
-    // close the database connection.
+    // publish a module cache change of this request, then close the
+    // database connection.
+    eZModuleCache::beforeClose();
     $db = eZDB::globalDatabase();
     $db->close();
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exponential Basic tests: vendor/bin/phpunit
+
+  The database tests run on SQLite unless told otherwise. To run them on
+  MySQL/MariaDB or PostgreSQL, point them at a throwaway database (the tests
+  create and drop their own tables, ebtest_*, and eZModuleCache_Generation):
+
+    EB_TEST_DB=mysql EB_TEST_DB_SERVER=127.0.0.1 EB_TEST_DB_PORT=3306 \
+    EB_TEST_DB_SOCKET=/run/mysqld/mysqld.sock EB_TEST_DB_NAME=test \
+    EB_TEST_DB_USER=test EB_TEST_DB_PASSWORD=... vendor/bin/phpunit
+
+    EB_TEST_DB=postgresql EB_TEST_DB_SERVER="127.0.0.1 port=5432" \
+    EB_TEST_DB_NAME=test EB_TEST_DB_USER=test EB_TEST_DB_PASSWORD=... vendor/bin/phpunit
+
+  See tests/README.md.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         cacheDirectory="var/cache/phpunit">
+    <testsuites>
+        <testsuite name="kernel">
+            <directory>tests/tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

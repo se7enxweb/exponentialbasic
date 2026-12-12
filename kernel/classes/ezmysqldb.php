@@ -43,19 +43,19 @@ class eZMySQLDB
 
         $ini = eZINI::instance( 'site.ini' );
 
-        $socketPath = $ini->variable( "site", "MySQLSocket" );
+        list( $host, $port, $socket ) = eZMySQLDB::connectParameters(
+            $server,
+            $ini->hasVariable( "site", "Port" ) ? $ini->variable( "site", "Port" ) : "",
+            $ini->hasVariable( "site", "MySQLSocket" ) ? $ini->variable( "site", "MySQLSocket" ) : "" );
+        $this->Port = $port;
+        $this->Socket = $socket;
 
-        if ( trim( $socketPath != "" ) && $socketPath != "disabled" )
-        {
-            ini_set( "mysql.default_socket", $socketPath );
-        }
-
-        $this->Database = mysqli_connect( $server, $user, $password );
+        $this->Database = $this->connect( $host, $user, $password, $port, $socket );
         $numAttempts = 1;
         while ( $this->Database == false && $numAttempts < 5 )
         {
             sleep(5);
-            $this->Database = mysqli_connect( $server, $user, $password );
+            $this->Database = $this->connect( $host, $user, $password, $port, $socket );
             $numAttempts++;
         }
 
@@ -73,6 +73,60 @@ class eZMySQLDB
             // No reason to continue as nothing will work.
             print( "<H1>MySQL Error</H1><br />" . mysqli_errno( $this->Database ) . ": " . mysqli_error( $this->Database )."<br /><hr />Please inform the system administrator." );
             exit;
+        }
+    }
+
+    /*!
+      \static
+      Works out host, port and socket from site.ini [site] Server, Port and
+      MySQLSocket. Server may also be given as "host:port". An empty or
+      non-numeric Port, and MySQLSocket "disabled" or empty, leave the
+      choice to mysqli (mysqli.default_port, mysqli.default_socket).
+      Returns array( host, port or null, socket or null ).
+    */
+    static function connectParameters( $server, $port, $socket )
+    {
+        $host = trim( (string) $server );
+        $portNumber = null;
+        if ( preg_match( '/^([^:\[\]]+):(\d+)$/', $host, $matches ) )
+        {
+            $host = $matches[1];
+            $portNumber = (int) $matches[2];
+        }
+        $port = trim( (string) $port );
+        if ( $port !== "" && ctype_digit( $port ) && (int) $port > 0 )
+            $portNumber = (int) $port;
+
+        $socket = trim( (string) $socket );
+        if ( $socket === "" || $socket == "disabled" )
+            $socket = null;
+
+        return array( $host, $portNumber, $socket );
+    }
+
+    /*!
+      \private
+      Opens one connection and selects nothing yet. Returns the link or false;
+      a failed attempt never throws, whatever mysqli's report mode is.
+    */
+    private function connect( $host, $user, $password, $port, $socket )
+    {
+        try
+        {
+            $link = mysqli_init();
+            if ( !$link )
+                return false;
+            if ( !@mysqli_real_connect( $link, $host, $user, $password, null, $port, $socket ) )
+            {
+                $this->Error = mysqli_connect_error();
+                return false;
+            }
+            return $link;
+        }
+        catch ( \mysqli_sql_exception $e )
+        {
+            $this->Error = $e->getMessage();
+            return false;
         }
     }
 
@@ -375,6 +429,8 @@ class eZMySQLDB
     var $Database;
     var $Error;
     var $Counter;
+    var $Port;
+    var $Socket;
 
 }
 

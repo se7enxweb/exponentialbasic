@@ -1,7 +1,7 @@
 Exponential Basic changelog:
 ---------------------
 
-Unreleased
+Changes from 2.4.0.6 to 2.4.0.7
 ---------------------------
 
 - Fixed: the site page cache (site.ini [site] SiteCache=enabled) no longer shows a signed-in visitor the
@@ -9,6 +9,13 @@ Unreleased
   without a session read and write it: a visitor who is signed in, or carries a session or auto-login
   cookie, gets the page rendered for them, and a page that starts a session or sets a cookie is not
   stored. The new ezpbKernelWeb::visitorHasSession() is the one test, also used for the HTTP cache headers.
+  Sites with SiteCache enabled should clear the page cache (var/cache/classes/site-*.php) after upgrading.
+- Updated: robots.txt disallows /calendar/, /stats/ and printable versions; .htaccess serves robots.txt
+  as a file and answers calendar/ and stats/ requests from crawlers with 403 Forbidden. Sites with their
+  own .htaccess merge the new lines by hand; host-redirect lines near the stats and filedownload rules
+  may need to be moved.
+- Updated: version 2.4.0.7 in lib/version.php, kernel/classes/ezpublish.php, kernel/classes/ezinfo.php
+  and documentation/ABOUT.md.
 
 Changes from 2.4.0.5 to 2.4.0.6
 ---------------------------

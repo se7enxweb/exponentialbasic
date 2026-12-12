@@ -1,52 +1,52 @@
 CREATE TABLE eZForm_Form (
-  ID int NOT NULL,
-  Name varchar(255) default NULL,
-  Receiver varchar(255) default NULL,
-  CC varchar(255) default NULL,
-  Sender varchar(255) default NULL,
-  SendAsUser varchar(1) default NULL,
-  CompletedPage varchar(255) default NULL,
-  InstructionPage varchar(255) default NULL,
-  Counter int default NULL,
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(255) DEFAULT NULL,
+  Receiver varchar(255) DEFAULT NULL,
+  CC varchar(255) DEFAULT NULL,
+  Sender varchar(255) DEFAULT NULL,
+  SendAsUser varchar(1) DEFAULT NULL,
+  CompletedPage varchar(255) DEFAULT NULL,
+  InstructionPage varchar(255) DEFAULT NULL,
+  Counter int DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZForm_FormElement (
-  ID int NOT NULL,
-  Name varchar(255) default NULL,
-  Required int default '0',
-  ElementTypeID int default NULL,
-  Size int default '0',	
-  Break int default '0',		
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(255) DEFAULT NULL,
+  Required int DEFAULT 0,
+  ElementTypeID int DEFAULT NULL,
+  Size int DEFAULT 0,
+  Break int DEFAULT 0,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZForm_FormElementDict (
-  ID int NOT NULL,
-  Name varchar(255) default NULL,
-  FormID int default NULL,
-  ElementID int default NULL,
-  Placement int default NULL,
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(255) DEFAULT NULL,
+  FormID int DEFAULT NULL,
+  ElementID int DEFAULT NULL,
+  Placement int DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
-CREATE TABLE eZForm_FormElementType (
-  ID int NOT NULL,
-  Name varchar(255) default NULL,
-  Description text,
+CREATE TABLE eZForm_FormElementFixedValueLink (
+  ID int NOT NULL DEFAULT 0,
+  ElementID int DEFAULT 0,
+  FixedValueID int DEFAULT 0,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZForm_FormElementFixedValues (
-  ID int NOT NULL default '0',
-  Value varchar(80) default NULL,
+  ID int NOT NULL DEFAULT 0,
+  Value varchar(80) DEFAULT NULL,
   PRIMARY KEY (ID)
 );
- 
-CREATE TABLE eZForm_FormElementFixedValueLink (
-  ID int NOT NULL default '0',
-  ElementID int default '0',
-  FixedValueID int default '0',
+
+CREATE TABLE eZForm_FormElementType (
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(255) DEFAULT NULL,
+  Description text DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 

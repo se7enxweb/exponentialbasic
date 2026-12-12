@@ -1,11 +1,12 @@
+DROP TABLE IF EXISTS eZMediaCatalogue_Attribute;
 CREATE TABLE eZMediaCatalogue_Attribute (
-  ID int NOT NULL,
-  TypeID int default NULL,
-  Name varchar(150) default NULL,
-  Created int default NULL,
-  Placement int default '0',
-  Unit varchar(8) default NULL,
-  DefaultValue varchar(100) default NULL,
+  ID int NOT NULL DEFAULT 0,
+  TypeID int DEFAULT NULL,
+  Name varchar(150) DEFAULT NULL,
+  Created int DEFAULT NULL,
+  Placement int DEFAULT 0,
+  Unit varchar(8) DEFAULT NULL,
+  DefaultValue varchar(100) DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
@@ -20,7 +21,7 @@ INSERT INTO eZMediaCatalogue_Attribute VALUES (8,2,'controller',996137641,7,'','
 INSERT INTO eZMediaCatalogue_Attribute VALUES (9,2,'loop',996137662,8,'','false');
 INSERT INTO eZMediaCatalogue_Attribute VALUES (10,2,'autoplay',996137674,9,'','true');
 INSERT INTO eZMediaCatalogue_Attribute VALUES (11,3,'quality',996137872,10,'','high');
-INSERT INTO eZMediaCatalogue_Attribute VALUES (12,3,'pluginspage',996137887,11,'','http://www.macromedia.com/shockwave/download/index.cgi?P1_=Prod_Version=3DShockwaveFlash"');
+INSERT INTO eZMediaCatalogue_Attribute VALUES (12,3,'pluginspage',996137887,11,'','http://www.macromedia.com/shockwave/download/index.cgi?P1_=Prod_Version=3DShockwaveFlash');
 INSERT INTO eZMediaCatalogue_Attribute VALUES (13,3,'type',996137896,12,'','application/x-shockwave-flash');
 INSERT INTO eZMediaCatalogue_Attribute VALUES (14,3,'width',996137906,13,'','');
 INSERT INTO eZMediaCatalogue_Attribute VALUES (15,3,'height',996137917,14,'','');
@@ -30,74 +31,92 @@ INSERT INTO eZMediaCatalogue_Attribute VALUES (18,4,'height',1004640076,17,'',''
 INSERT INTO eZMediaCatalogue_Attribute VALUES (19,4,'controls',1004640087,18,'','ImageWindow');
 INSERT INTO eZMediaCatalogue_Attribute VALUES (20,4,'autostart',1004640100,19,'','true');
 
+DROP TABLE IF EXISTS eZMediaCatalogue_AttributeValue;
+CREATE TABLE eZMediaCatalogue_AttributeValue (
+  ID int NOT NULL,
+  MediaID int DEFAULT NULL,
+  AttributeID int DEFAULT NULL,
+  Value varchar(200) DEFAULT NULL,
+  PRIMARY KEY (ID)
+);
+
+DROP TABLE IF EXISTS eZMediaCatalogue_Category;
 CREATE TABLE eZMediaCatalogue_Category (
-  ID int NOT NULL,
-  Name varchar(100) default NULL,
-  Description text,
-  ParentID int default NULL,
-  UserID int default NULL,
-  WritePermission int default '1',
-  ReadPermission int default '1',
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(100) DEFAULT NULL,
+  Description text DEFAULT NULL,
+  ParentID int DEFAULT NULL,
+  UserID int DEFAULT NULL,
+  WritePermission int DEFAULT 1,
+  ReadPermission int DEFAULT 1,
   PRIMARY KEY (ID)
 );
 
-CREATE TABLE eZMediaCatalogue_Media (
-  ID int NOT NULL,		    
-  Name varchar(100) default NULL,
-  Caption text,
-  Description text,
-  FileName varchar(100) default NULL,
-  OriginalFileName varchar(100) default NULL,
-  ReadPermission int default '1',
-  WritePermission int default '1',
-  UserID int default NULL,
-  PhotographerID int default NULL,
-  Created int default NULL,
-  PRIMARY KEY (ID)
-);
-
+DROP TABLE IF EXISTS eZMediaCatalogue_CategoryPermission;
 CREATE TABLE eZMediaCatalogue_CategoryPermission (
-  ID int NOT NULL,
-  ObjectID int default NULL,
-  GroupID int default NULL,
-  ReadPermission int default '0',
-  WritePermission int default '0',
+  ID int NOT NULL DEFAULT 0,
+  ObjectID int DEFAULT NULL,
+  GroupID int DEFAULT NULL,
+  ReadPermission int DEFAULT 0,
+  WritePermission int DEFAULT 0,
   PRIMARY KEY (ID)
 );
 
+DROP TABLE IF EXISTS eZMediaCatalogue_Media;
+CREATE TABLE eZMediaCatalogue_Media (
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(100) DEFAULT NULL,
+  Caption text DEFAULT NULL,
+  Description text DEFAULT NULL,
+  FileName varchar(100) DEFAULT NULL,
+  OriginalFileName varchar(100) DEFAULT NULL,
+  ReadPermission int DEFAULT 1,
+  WritePermission int DEFAULT 1,
+  UserID int DEFAULT NULL,
+  PhotographerID int DEFAULT NULL,
+  Created int DEFAULT NULL,
+  PRIMARY KEY (ID)
+);
+
+
+DROP TABLE IF EXISTS eZMediaCatalogue_MediaCategoryDefinition;
 CREATE TABLE eZMediaCatalogue_MediaCategoryDefinition (
-  ID int NOT NULL,
-  MediaID int default NULL,
-  CategoryID int default NULL,
+  ID int NOT NULL DEFAULT 0,
+  MediaID int DEFAULT NULL,
+  CategoryID int DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
+DROP TABLE IF EXISTS eZMediaCatalogue_MediaCategoryLink;
 CREATE TABLE eZMediaCatalogue_MediaCategoryLink (
-  ID int NOT NULL,		    
-  CategoryID int default NULL,
-  MediaID int default NULL,
+  ID int NOT NULL DEFAULT 0,
+  CategoryID int DEFAULT NULL,
+  MediaID int DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
+DROP TABLE IF EXISTS eZMediaCatalogue_MediaPermission;
 CREATE TABLE eZMediaCatalogue_MediaPermission (
-  ID int NOT NULL,		    
-  ObjectID int default NULL,
-  GroupID int default NULL,
-  ReadPermission int default '0',
-  WritePermission int default '0',
+  ID int NOT NULL DEFAULT 0,
+  ObjectID int DEFAULT NULL,
+  GroupID int DEFAULT NULL,
+  ReadPermission int DEFAULT 0,
+  WritePermission int DEFAULT 0,
   PRIMARY KEY (ID)
 );
 
+DROP TABLE IF EXISTS eZMediaCatalogue_Type;
 CREATE TABLE eZMediaCatalogue_Type (
-  ID int NOT NULL,		  
-  Name varchar(150) default NULL,
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(150) DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
+DROP TABLE IF EXISTS eZMediaCatalogue_TypeLink;
 CREATE TABLE eZMediaCatalogue_TypeLink (
-  ID int NOT NULL,		  
-  TypeID int default 0,
-  MediaID int default 0,
+  ID int NOT NULL DEFAULT 0,
+  TypeID int DEFAULT 0,
+  MediaID int DEFAULT 0,
   PRIMARY KEY (ID)
 );
 
@@ -106,38 +125,3 @@ INSERT INTO eZMediaCatalogue_Type VALUES (2,'Windows Media Player');
 INSERT INTO eZMediaCatalogue_Type VALUES (3,'ShockWave Flash');
 INSERT INTO eZMediaCatalogue_Type VALUES (4,'Real Player');
 
-CREATE TABLE eZMediaCatalogue_AttributeValue (
-  ID int NOT NULL,
-  MediaID int default NULL,
-  AttributeID int default NULL,
-  Value varchar(200) default NULL,
-  PRIMARY KEY (ID)
-);
-
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (33,1,16,'application/x-mplayer2');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (32,1,10,'true');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (31,1,9,'false');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (30,1,8,'false');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (29,1,7,'300');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (28,1,6,'300');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (7,3,11,'high');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (8,3,12,'http://www.macromedia.com/shockwave/download/index.cgi?P1_P rod_Version=ShockwaveFlash');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (9,3,13,'application/x-shockwave-flash');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (10,3,14,'500');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (11,3,15,'400');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (38,2,15,'400');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (37,2,14,'500');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (36,2,13,'application/x-shockwave-flash');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (35,2,12,'http://www.macromedia.com/shockwave/download/index.cgi?P1_P rod_Version=ShockwaveFlash');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (34,2,11,'high');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (17,4,1,'500');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (18,4,2,'400');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (19,4,3,'video/quicktime');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (20,4,4,'true');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (21,4,5,'true');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (44,5,16,'application/x-mplayer2');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (43,5,10,'true');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (42,5,9,'false');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (41,5,8,'false');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (40,5,7,'300');
-INSERT INTO eZMediaCatalogue_AttributeValue VALUES (39,5,6,'300');

@@ -1,48 +1,47 @@
 CREATE TABLE eZAd_Ad(
-  ID int NOT NULL,
-  Name varchar(150) default NULL,
-  ImageID int default NULL,
-  URL varchar(200) default NULL,
-  Description text,
-  IsActive int not null,
-  ViewPrice float default 0.0,
-  ClickPrice float default 0.0,
-  HTMLBanner text default null,
-  UseHTML int NOT NULL,
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(150) DEFAULT NULL,
+  ImageID int DEFAULT NULL,
+  URL varchar(200) DEFAULT NULL,
+  Description text DEFAULT NULL,
+  IsActive int NOT NULL DEFAULT 0,
+  ViewPrice float DEFAULT 0,
+  ClickPrice float DEFAULT 0,
+  HTMLBanner text DEFAULT NULL,
+  UseHTML int NOT NULL DEFAULT 0,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZAd_AdCategoryLink (
-  ID int NOT NULL,
-  CategoryID int default NULL,
-  AdID int default NULL,
+  ID int NOT NULL DEFAULT 0,
+  CategoryID int DEFAULT NULL,
+  AdID int DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZAd_Category (
-  ID int NOT NULL,
-  Name varchar(150) default NULL,
-  Description text,
-  ParentID int not NULL,
-  ExcludeFromSearch int default '0',
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(150) DEFAULT NULL,
+  Description text DEFAULT NULL,
+  ParentID int NOT NULL DEFAULT 0,
+  ExcludeFromSearch int DEFAULT 0,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZAd_Click (
-  ID int NOT NULL,
-  AdID int default NULL,
-  PageViewID int default NULL,
-  ClickPrice decimal(10,2) default NULL,
+  ID int NOT NULL DEFAULT 0,
+  AdID int DEFAULT NULL,
+  PageViewID int DEFAULT NULL,
+  ClickPrice numeric(10,2) DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZAd_View (
-  ID int NOT NULL,
-  AdID int default NULL,
-  ViewCount int NOT NULL,
-  ViewOffsetCount int NOT NULL,
-  ViewPrice decimal(10,2) NOT NULL,
-  Date int default NULL,
+  ID int NOT NULL DEFAULT 0,
+  AdID int DEFAULT NULL,
+  ViewCount int NOT NULL DEFAULT 0,
+  ViewOffsetCount int NOT NULL DEFAULT 0,
+  ViewPrice numeric(10,2) NOT NULL DEFAULT 0.00,
+  Date int DEFAULT NULL,
   PRIMARY KEY (ID)
 );
-

@@ -1,6 +1,6 @@
 CREATE TABLE eZExample_Test (
-  ID int DEFAULT '0' NOT NULL,
-  Text varchar(255),
-  Created int,
+  ID int NOT NULL DEFAULT 0,
+  Text varchar(255) DEFAULT NULL,
+  Created int DEFAULT NULL,
   PRIMARY KEY (ID)
 );

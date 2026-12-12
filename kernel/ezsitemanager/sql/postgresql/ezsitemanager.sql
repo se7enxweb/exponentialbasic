@@ -1,32 +1,48 @@
+
+CREATE TABLE eZSiteManager_Menu (
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(40) DEFAULT NULL,
+  Link varchar(40) DEFAULT NULL,
+  Type int DEFAULT 1,
+  ParentID int DEFAULT 0,
+  PRIMARY KEY (ID)
+);
+
+CREATE TABLE eZSiteManager_MenuType (
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(30) DEFAULT NULL,
+  PRIMARY KEY (ID)
+);
+
 CREATE TABLE eZSiteManager_Section (
-  ID int NOT NULL,
-  Name varchar(200) default NULL,
-  Created int NOT NULL,
-  Description varchar(255),
-  SiteDesign varchar(30) default NULL,
-  TemplateStyle varchar(30) default NULL,
-  Language varchar(5) default NULL,
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(200) DEFAULT NULL,
+  Description text DEFAULT NULL,
+  SiteDesign varchar(30) DEFAULT NULL,
+  Created int DEFAULT NULL,
+  TemplateStyle varchar(255) DEFAULT NULL,
+  Language varchar(5) DEFAULT NULL,
   PRIMARY KEY (ID)
 );
 
 CREATE TABLE eZSiteManager_SectionFrontPageRow (
-  ID int NOT NULL default '0',
-  SettingID int default '0',
-  CategoryID int default '0',
-  Placement int default '0',
+  ID int NOT NULL DEFAULT 0,
+  SettingID int DEFAULT 0,
+  CategoryID int DEFAULT 0,
+  Placement int DEFAULT 0,
   PRIMARY KEY (ID)
 );
  
 CREATE TABLE eZSiteManager_SectionFrontPageRowLink (
-  ID int NOT NULL default '0',
-  FrontPageID int default '0',
-  SectionID int default '0',
+  ID int NOT NULL DEFAULT 0,
+  FrontPageID int DEFAULT 0,
+  SectionID int DEFAULT 0,
   PRIMARY KEY (ID)
 );
  
 CREATE TABLE eZSiteManager_SectionFrontPageSetting (
-  ID int NOT NULL default '0',
-  Name varchar(30) default NULL,
+  ID int NOT NULL DEFAULT 0,
+  Name varchar(30) DEFAULT NULL,
   PRIMARY KEY (ID)
 );
  
@@ -37,23 +53,16 @@ INSERT INTO eZSiteManager_SectionFrontPageSetting VALUES (4,'1columnProduct');
 INSERT INTO eZSiteManager_SectionFrontPageSetting VALUES (5,'2columnProduct');
 INSERT INTO eZSiteManager_SectionFrontPageSetting VALUES (6,'ad');
 
-INSERT INTO eZSiteManager_Section ( ID,  Name, Created, Description, SiteDesign, TemplateStyle ) VALUES ( 1, 'Standard Section', 1, NULL, 'standard', NULL );
+INSERT INTO eZSiteManager_Section ( ID,  Name, Created, Description, SiteDesign, TemplateStyle, Language) VALUES ( 1, 'Standard Section', 1, NULL, 'standard', NULL, NULL);
 
 
-CREATE TABLE eZSiteManager_Menu (
-  ID int NOT NULL default '0',
-  Name varchar(40) default NULL,
-  Link varchar(40) default NULL,
-  Type int default '1',
-  ParentID int default '0',
-  PRIMARY KEY  (ID)
+
+-- Module view cache generation stamp (eZModuleCache, site.ini [ModuleCache]).
+CREATE TABLE eZModuleCache_Generation (
+  ID int NOT NULL,
+  Generation int NOT NULL DEFAULT 0,
+  Modified int NOT NULL DEFAULT 0,
+  PRIMARY KEY (ID)
 );
 
-CREATE TABLE eZSiteManager_MenuType (
-  ID int NOT NULL default '0',
-  Name varchar(30) default NULL,
-  PRIMARY KEY  (ID)
-);
-
-alter table eZStats_Archive_RefererURL add Language varchar(5) default NULL;
-alter table eZStats_Archive_UniqueVisits add Language varchar(5) default NULL;
+INSERT INTO eZModuleCache_Generation ( ID, Generation, Modified ) VALUES ( 1, 1, 0 );

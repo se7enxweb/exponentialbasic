@@ -1,4 +1,9 @@
 User-agent: *
+# The calendar and the statistics pages produce endless URLs (every day,
+# month and year has its own page); keep crawlers out of them.
+Disallow: /calendar/
+Disallow: /stats/
+Disallow: /*PrintableVersion=
 
 # Replace the following with your own hostname + uri to sitemal route of your web application.
 # 

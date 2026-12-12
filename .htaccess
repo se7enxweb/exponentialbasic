@@ -15,6 +15,14 @@
       # mod_rewrite is not required for operation of Exponential Basic, per say.
       RewriteEngine On
 
+      # robots.txt is served as a file, not routed to index.php by the rules below.
+      RewriteRule ^robots\.txt$ - [L]
+
+      # Crawlers are kept out of the calendar and statistics pages: every day,
+      # month and year has its own URL there, so a crawler never finishes.
+      RewriteCond %{HTTP_USER_AGENT} (bot|crawl|spider|slurp|GPTBot) [NC]
+      RewriteRule ^(calendar|stats)/ - [F,L]
+
       RewriteRule ^stats/store/([^/]+)-(.*)/1x1\.gif$ ezstats/user/storestats.php [L]
       RewriteRule ^/filemanager/filedownload/([^/]+)/(.*)$ ezfilemanager/files/$1 [T="application/oct-stream",L]
 

@@ -11,6 +11,7 @@ vendor/bin/phpunit
 |---|---|
 | `tests/tests/DatabaseDriverTest.php` | `escapeString()` round trips (quotes, backslashes, newlines, UTF-8), `LIMIT`/`OFFSET` paging through `limitSQL()` and the `Limit`/`Offset` parameters, empty strings where a number is expected, and that no module builds MySQL-only `LIMIT offset, count` |
 | `tests/tests/ConnectionSettingsTest.php` | MySQL `Port` and `MySQLSocket`, the PostgreSQL connection string, the SQLite path, and that a missing SQLite database is an error unless `DatabaseSQLiteCreate=enabled` |
+| `tests/tests/EmptyNumberTest.php` | empty strings written into integer and decimal columns end up as 0 on every engine (MySQL in strict mode included), and no module writes an uncast PHP variable into a numeric column |
 | `tests/tests/ModuleCacheTest.php` | `[ModuleCache] TTL`, and the generation stamp that clears module view caches on a second node sharing the database |
 
 ## Database engines

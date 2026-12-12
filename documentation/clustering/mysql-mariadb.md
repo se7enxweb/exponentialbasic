@@ -76,16 +76,20 @@ Exponential Basic's queries were written for MySQL's permissive defaults. Curren
 `STRICT_TRANS_TABLES` by default, which turns some silent conversions (an empty string into an integer column, a
 too-long value) into errors. Since 2.4.0.8 the shipped schema and default content
 (`update/database/content/default/data_mysql.sql`) load without an error in that mode (tested on MariaDB 10.11),
-and the tests in [tests/README.md](../../tests/README.md) run against it. Test the site's own write paths (registration, orders, article edit, forum post) with the
-production `sql_mode`. If a statement fails with `Incorrect integer value` or `Data too long`, either fix the code
-path or relax the mode for the site's user only:
+and the tests in [tests/README.md](../../tests/README.md) run against it.
 
-```sql
--- MariaDB: per account default is not available; set it in the server or per session via init_connect
-SET GLOBAL sql_mode = 'NO_ENGINE_SUBSTITUTION';   -- only if the whole server serves legacy applications
-```
+Since 2.4.0.9 the kernel works with the server's strict mode left on:
 
-Prefer fixing code; relax the server only when it is dedicated to legacy applications.
+- every value the kernel writes into an integer or decimal column is cast to a number first, so an empty value is
+  stored as 0 (the 2.4.0.8 symptom was a 500 page for a link hit without a link ID);
+- if a statement still sends an empty string for a number (code of your own, an extension), the driver runs that
+  one statement again with strict mode off and logs it as a warning (`eZMySQLDB: empty string stored as 0 in a
+  numeric column`); every other statement keeps the server's mode, and other bad values are still refused.
+
+Do not relax `sql_mode` on the server for Exponential Basic 2.4.0.9 or later. On older versions, a statement that
+fails with `Incorrect integer value: ''` needs either a code fix or a relaxed mode for the whole server
+(`SET GLOBAL sql_mode = 'NO_ENGINE_SUBSTITUTION';`), which is acceptable only on a server dedicated to legacy
+applications.
 
 ## 2. Server configuration
 

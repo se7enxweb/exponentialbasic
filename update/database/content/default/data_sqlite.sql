@@ -1848,7 +1848,7 @@ INSERT INTO eZTrade_ProductPermission VALUES(66,40,-1,1,0);
 INSERT INTO eZTrade_ProductPermission VALUES(67,41,1,0,1);
 INSERT INTO eZTrade_ProductPermission VALUES(68,41,-1,1,0);
 INSERT INTO eZTrade_ProductPriceRange VALUES(1,100,1000,3);
-INSERT INTO eZTrade_ProductPriceRange VALUES(2,'','',1);
+INSERT INTO eZTrade_ProductPriceRange VALUES(2,0,0,1);
 INSERT INTO eZTrade_ProductQuantityDict VALUES(9,2);
 INSERT INTO eZTrade_ProductQuantityDict VALUES(10,3);
 INSERT INTO eZTrade_ProductQuantityDict VALUES(4,4);

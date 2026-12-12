@@ -1,4 +1,4 @@
-INSERT INTO eZAddress_Address VALUES (1,'Adminstreet1','Adminstreet2',0,'No Place','42',0,'Default address');
+INSERT INTO eZAddress_Address (ID, Street1, Street2, AddressTypeID, Place, Zip, CountryID, Name) VALUES (1,'Adminstreet1','Adminstreet2',0,'No Place','42',0,'Default address');
 
 CREATE TABLE eZAddress_AddressDefinition (
   UserID int(11) NOT NULL DEFAULT 0,

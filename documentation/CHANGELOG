@@ -1,6 +1,21 @@
 Exponential Basic changelog:
 ---------------------
 
+Changes from 2.4.0.5 to 2.4.0.6
+---------------------------
+
+- Fixed: newly registered users can sign in. eZUser::store() hashed an undefined variable when it
+  inserted a user on SQLite, and on MySQL and MariaDB a password change overwrote the right hash with
+  an md5 hash. The new eZUser::passwordHash() hashes a password the same way, as it was typed, when it
+  is stored and when it is checked, on every engine; existing hashes stay valid.
+- Fixed: the site page cache no longer grows without limit.
+- Fixed: idle sessions are removed instead of piling up in the database.
+- Added: site.ini [eZStatsMain] PageStatistics switches page statistics collection off (default enabled).
+- Updated: anonymous visitors no longer start a session, so their pages can be cached.
+- Updated: the FAQ resets a lost administrator password with SQL that works on every database engine.
+- Updated: version 2.4.0.6 in lib/version.php, kernel/classes/ezpublish.php, kernel/classes/ezinfo.php
+  and documentation/ABOUT.md.
+
 Changes from 2.4.0.4 to 2.4.0.5
 ---------------------------
 

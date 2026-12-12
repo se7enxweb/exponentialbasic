@@ -463,9 +463,9 @@ switch ( $url_array[2] )
         if ( $pageCaching == "enabled" )
         {
             $cachedFile = "kernel/ezarticle/cache/articleview," . $articleID . ",". $pageNumber . "," . $categoryID . "," . ( isset( $printableVersion ) && $printableVersion == "enabled" )  . "," . $groupstr  .".cache";
-            if ( file_exists( $cachedFile ) )
+            if ( eZPBFile::file_exists( $cachedFile ) )
             {
-                include( $cachedFile );
+                include( eZModuleCache::resolve( $cachedFile ) );
                 $showComments = true;
             }
             else if ( eZObjectPermission::hasPermissionWithDefinition( $articleID, "article_article", 'r', false, $definition )
@@ -587,9 +587,9 @@ switch ( $url_array[2] )
         if ( $pageCaching == "enabled" )
         {
              $cachedFile = "kernel/ezarticle/cache/articleprint," . $articleID . ",". $pageNumber . "," . $categoryID . "," . $groupstr  .".cache";
-            if ( file_exists( $cachedFile ) )
+            if ( eZPBFile::file_exists( $cachedFile ) )
             {
-                include( $cachedFile );
+                include( eZModuleCache::resolve( $cachedFile ) );
             }
             else if ( eZObjectPermission::hasPermissionWithDefinition( $articleID, "article_article", 'r', false, $definition )
                       || eZArticle::isAuthor( $user, $articleID ) )
@@ -652,9 +652,9 @@ switch ( $url_array[2] )
         if ( $pageCaching == "enabled" )
         {
             $cachedFile = "kernel/ezarticle/cache/articleview," . $articleID . ",". $pageNumber . "," . $categoryID . "," . $groupstr  .".cache";
-            if ( file_exists( $cachedFile ) )
+            if ( eZPBFile::file_exists( $cachedFile ) )
             {
-                include( $cachedFile );
+                include( eZModuleCache::resolve( $cachedFile ) );
             }
             else if ( eZObjectPermission::hasPermissionWithDefinition( $articleID, "article_article", 'r', false, $definition )
                       || eZArticle::isAuthor( $user, $articleID ) )

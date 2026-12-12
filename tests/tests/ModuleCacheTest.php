@@ -131,10 +131,11 @@ class ModuleCacheTest extends TestCase
         eZModuleCache::beforeClose();
         $this->assertSame( $before + 1, eZModuleCache::readGeneration( $this->db ) );
 
-        // Node a keeps its other caches: it already removed what changed.
+        // Node a clears the rest of its caches at its next request too: an
+        // edit does not always name every file it makes stale.
         eZModuleCache::reset();
-        $this->assertFalse( eZModuleCache::check() );
-        $this->assertFileExists( $keptOnA );
+        $this->assertTrue( eZModuleCache::check() );
+        $this->assertFileDoesNotExist( $keptOnA );
 
         // Node b drops its module view caches and page cache, not other caches.
         $this->useNode( 'b' );
@@ -182,5 +183,30 @@ class ModuleCacheTest extends TestCase
         eZModuleCache::check();
         $this->assertSame( 1, eZModuleCache::readGeneration( $this->db ) );
         $this->assertSame( 1, eZModuleCache::localGeneration() );
+    }
+
+    /*!
+      Module code names its cache files kernel/<module>/cache/...; they are
+      read from var/cache/<module>/cache/, where eZPBFile writes them.
+    */
+    public function testReaderPathIsTheWrittenFile()
+    {
+        $this->useNode( 'a' );
+        $written = $this->writeCache( 'a', 'var/cache/ezarticle/cache/articleview,1,1,1,,1.cache' );
+        $this->assertSame( $written, eZModuleCache::resolve( 'kernel/ezarticle/cache/articleview,1,1,1,,1.cache' ) );
+        $this->assertSame( $this->nodes['a'] . 'var/cache/eznewsfeed/cache/latestnews,0.cache',
+                           eZModuleCache::resolve( 'eznewsfeed/cache/latestnews,0.cache' ) );
+    }
+
+    public function testMissingTableIsMadeAgain()
+    {
+        $this->useNode( 'a' );
+        eZModuleCache::check();
+        $this->db->query( "DROP TABLE IF EXISTS eZModuleCache_Generation" );
+        ob_start();
+        eZModuleCache::check();
+        $output = ob_get_clean();
+        $this->assertSame( '', $output );
+        $this->assertSame( 1, eZModuleCache::readGeneration( $this->db ) );
     }
 }

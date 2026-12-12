@@ -91,8 +91,7 @@ if ( isset( $action ) && $action == "Delete" )
         }
     }
     // clear the menu cache
-    if ( file_exists("kernel/ezpoll/cache/menubox.cache" )  )
-        eZPBFile::unlink( "kernel/ezpoll/cache/menubox.cache" );
+    eZPBFile::unlink( "kernel/ezpoll/cache/menubox.cache" );
 }
 
 $t = new eZTemplate( "kernel/ezpoll/admin/" . $ini->variable( "eZPollMain", "AdminTemplateDir" ),

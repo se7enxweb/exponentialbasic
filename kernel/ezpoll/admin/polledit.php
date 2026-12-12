@@ -106,8 +106,7 @@ if ( isset( $action ) && $action == "Insert" )
         $pollID = $poll->id();
         
         // clear the menu cache
-        if ( file_exists("ezpoll/cache/menubox.cache" )  )
-            eZPBFile::unlink( "ezpoll/cache/menubox.cache" );
+        eZPBFile::unlink( "ezpoll/cache/menubox.cache" );
         
         if ( isset( $choice ) == true  )
         {
@@ -205,8 +204,7 @@ if ( isset( $action ) && $action == "Update" )
         }
     }
     // clear the menu cache
-    if ( file_exists("ezpoll/cache/menubox.cache" )  )
-        eZPBFile::unlink( "ezpoll/cache/menubox.cache" );
+    eZPBFile::unlink( "ezpoll/cache/menubox.cache" );
 
     if( isset( $ok ) )
     {
@@ -226,8 +224,7 @@ if ( isset( $action ) && $action == "Delete" )
     $poll->delete();
 
     // clear the menu cache
-    if ( file_exists("ezpoll/cache/menubox.cache" )  )
-        eZPBFile::unlink( "ezpoll/cache/menubox.cache" );
+    eZPBFile::unlink( "ezpoll/cache/menubox.cache" );
     
     eZHTTPTool::header( "Location: /poll/pollist/" );
     exit();

@@ -46,9 +46,9 @@ switch ( $url_array[2] )
             $categoryID = $url_array[3];
             $cachedFile = "eznewsfeed/cache/latestnews," . $categoryID . ".cache";
 
-            if ( file_exists( $cachedFile ) )
+            if ( eZPBFile::file_exists( $cachedFile ) )
             {
-                include( $cachedFile );
+                include( eZModuleCache::resolve( $cachedFile ) );
             }
             else
             {

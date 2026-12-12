@@ -52,9 +52,9 @@ if ( $pageCaching == "enabled" )
 {
     $menuCachedFile = "kernel/ezarticle/cache/smallarticlelist,". $globalSiteDesign .".cache";
 
-    if ( file_exists( $menuCachedFile ) )
+    if ( eZPBFile::file_exists( $menuCachedFile ) )
     {
-        include( $menuCachedFile );
+        include( eZModuleCache::resolve( $menuCachedFile ) );
     }
     else
     {

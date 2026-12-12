@@ -269,8 +269,7 @@ if ( isset( $action ) && $action == "Delete" )
     $category = new eZProductCategory();
     $category->get( $categoryID );
 
-    if ( file_exists( "kernel/ezarticle/cache/menubox.cache" ) )
-        eZPBFile::unlink( "kernel/ezarticle/cache/menubox.cache" );
+    eZPBFile::unlink( "kernel/ezarticle/cache/menubox.cache" );
 
     // include_once( "classes/ezcachefile.php" );
 
@@ -297,8 +296,7 @@ if ( isset( $action ) && $action == "DeleteCategories" )
 {
     if ( count ( $categoryArrayID ) != 0 )
     {
-        if ( file_exists( "kernel/ezarticle/cache/menubox.cache" ) )
-            eZPBFile::unlink( "kernel/ezarticle/cache/menubox.cache" );
+        eZPBFile::unlink( "kernel/ezarticle/cache/menubox.cache" );
 
         // include_once( "classes/ezcachefile.php" );
         foreach( $categoryArrayID as $id )

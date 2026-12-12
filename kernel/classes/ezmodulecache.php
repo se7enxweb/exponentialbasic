@@ -36,7 +36,8 @@
     once at the end of that request. Every node compares the stamp with the
     one it saw last (var/cache/modulecache-generation) at the start of each
     web request, and when it changed removes its own module view caches and
-    site page cache files. Nodes that share a database therefore never keep
+    site page cache files (the node where the edit was made too, since an
+    edit does not always name every cache file it makes stale). Nodes that share a database therefore never keep
     serving a page another node has invalidated. site.ini [ModuleCache]
     ClusterInvalidation=disabled turns the stamp off.
 
@@ -161,12 +162,9 @@ class eZModuleCache
             if ( $result === false )
                 return false;
 
-            $after = self::readGeneration( $db, false );
-            // This node removed its own files already; keep its caches unless
-            // another node changed the stamp in between.
-            if ( $after !== false && $after == $before + 1 && self::localGeneration() === $before )
-                self::writeLocalGeneration( $after );
-            return $after;
+            // This node clears its caches at its next request too: an edit
+            // does not always name every cache file it makes stale.
+            return self::readGeneration( $db, false );
         }
         catch ( \Throwable $e )
         {
@@ -208,6 +206,10 @@ class eZModuleCache
             // Without a local stamp this node has not seen the table yet:
             // make sure it exists (an upgraded site gets it here).
             $generation = self::readGeneration( $db, $local === null );
+            // The table went missing (a restored or replaced database): make it
+            // again rather than stop checking.
+            if ( $generation === false && $local !== null )
+                $generation = self::readGeneration( $db, true );
             if ( $generation === false || $generation === $local )
                 return false;
 
@@ -255,14 +257,20 @@ class eZModuleCache
     {
         $table = self::TABLE;
         $rows = array();
+        // A driver prints query errors when DebugOutput is enabled; a missing
+        // table is expected here and must not show up in the page.
+        ob_start();
         try
         {
             @$db->array_query( $rows, "SELECT Generation FROM $table WHERE ID=1" );
         }
         catch ( \Throwable $e )
         {
-            return false;
+            $rows = false;
         }
+        ob_end_clean();
+        if ( $rows === false )
+            return false;
         if ( is_array( $rows ) && count( $rows ) > 0 )
             return (int) $rows[0][$db->fieldName( "Generation" )];
         return false;
@@ -276,14 +284,17 @@ class eZModuleCache
     */
     static private function tryQuery( $db, $sql )
     {
+        ob_start();
         try
         {
-            return @$db->query( $sql );
+            $result = @$db->query( $sql );
         }
         catch ( \Throwable $e )
         {
-            return false;
+            $result = false;
         }
+        ob_end_clean();
+        return $result;
     }
 
     /*!
@@ -361,6 +372,16 @@ class eZModuleCache
         if ( $GlobalSiteIni && !empty( $GlobalSiteIni->SiteDir ) && $path[0] != "/" )
             return $GlobalSiteIni->SiteDir . $path;
         return $path;
+    }
+
+    /*!
+      \static
+      The file a module view cache path names (kernel/<module>/cache/... as the
+      modules write it), as eZPBFile maps it under var/cache/.
+    */
+    static public function resolve( $path )
+    {
+        return self::sitePath( eZPBFile::mapPath( $path ) );
     }
 
     /*!

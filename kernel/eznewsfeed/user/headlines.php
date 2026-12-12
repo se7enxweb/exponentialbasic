@@ -109,9 +109,9 @@ $cachedFile = "kernel/eznewsfeed/cache/headlines," . $categoryID . ".cache";
 
 if ( $pageCaching == "enabled" )
 {
-    if ( file_exists( $cachedFile ) )
+    if ( eZPBFile::file_exists( $cachedFile ) )
     {
-        include( $cachedFile );
+        include( eZModuleCache::resolve( $cachedFile ) );
     }
     else
     {

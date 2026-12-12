@@ -41,9 +41,9 @@ if ( $pageCaching == "enabled" )
 {
     $menuCachedFile = "kernel/ezpoll/cache/menubox,". $GlobalSiteDesign .".cache";
     
-    if ( file_exists( $menuCachedFile ) )
+    if ( eZPBFile::file_exists( $menuCachedFile ) )
     {
-        include( $menuCachedFile );
+        include( eZModuleCache::resolve( $menuCachedFile ) );
     }
     else
     {

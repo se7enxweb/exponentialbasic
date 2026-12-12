@@ -121,67 +121,25 @@ class eZUser
 
             $nextID = $db->nextID( "eZUser_User", "ID" );
 
-            // backwards compatible passwords
-            if ( $db->isA() == "mysql" )
-            {
-                $db->query( "INSERT INTO eZUser_User SET
-                                 ID='$nextID',
-                                 Login='$login',
-                                 Password=PASSWORD('$this->Password'),
-                                 Email='$email',
-                                 InfoSubscription='$this->InfoSubscription',
-                                 FirstName='$firstname',
-                                 LastName='$lastname',
-                                 Signature='$signature',
-                                 CookieLogin='$this->CookieLogin',
-                                 AccountNumber='$account_number',
-                                 SimultaneousLogins='$this->SimultaneousLogins'" );
-                $this->ID = $nextID;
-            }
-            elseif ( $db->isA() == "sqlite" )
-            {
-                // Calculate MySQL-style hash in PHP so SQLite can just compare strings
-                $hash = '*' . strtoupper( sha1( hex2bin( sha1( $password ) ) ) );
+            // The stored hash depends on the database engine; see passwordHash().
+            $password = eZUser::passwordHash( $this->Password, $db );
 
-                $db->query( "INSERT INTO eZUser_User
-                ( ID, Login, Password, Email, InfoSubscription, FirstName, LastName, Signature, CookieLogin, AccountNumber,SimultaneousLogins )
-                VALUES
-                ( '$nextID',
-                  '$login',
-                  '$hash',
-                  '$email',
-                  '$this->InfoSubscription',
-                  '$firstname',
-                  '$lastname',
-                  '$signature',
-                  '$this->CookieLogin',
-                  '$account_number',
-                  '$this->SimultaneousLogins')" );
+            $db->query( "INSERT INTO eZUser_User
+            ( ID, Login, Password, Email, InfoSubscription, FirstName, LastName, Signature, CookieLogin, AccountNumber,SimultaneousLogins )
+            VALUES
+            ( '$nextID',
+              '$login',
+              '$password',
+              '$email',
+              '$this->InfoSubscription',
+              '$firstname',
+              '$lastname',
+              '$signature',
+              '$this->CookieLogin',
+              '$account_number',
+              '$this->SimultaneousLogins')" );
 
-                $this->ID = $nextID;             
-            }
-            else
-            {
-                $password = md5( $this->Password );
-
-                $db->query( "INSERT INTO eZUser_User
-                ( ID, Login, Password, Email, InfoSubscription, FirstName, LastName, Signature, CookieLogin, AccountNumber,SimultaneousLogins )
-                VALUES
-                ( '$nextID',
-                  '$login',
-                  '$password',
-                  '$email',
-                  '$this->InfoSubscription',
-                  '$firstname',
-                  '$lastname',
-                  '$signature',
-                  '$this->CookieLogin',
-                  '$account_number',
-                  '$this->SimultaneousLogins')" );
-
-                $this->ID = $nextID;
-            }
-
+            $this->ID = $nextID;
         }
         else
         {
@@ -200,30 +158,11 @@ class eZUser
             // update password if set.
             if ( isset( $this->Password ) )
             {
-                // backwards compatible passwords
-                if ( $db->isA() == "mysql" )
-                {
-                    $db->query( "UPDATE eZUser_User SET
-                                 Password=PASSWORD('$this->Password')
-                                 WHERE ID='$this->ID'" );
-                }
-                // backwards compatible passwords
-                if ( $db->isA() == "sqlite" )
-                {
-                    // Calculate MySQL-style hash in PHP so SQLite can just compare strings
-                    $hash = '*' . strtoupper( sha1( hex2bin( sha1( $this->Password ) ) ) );
-                    $db->query( "UPDATE eZUser_User SET
-                                 Password='$hash'
-                                 WHERE ID='$this->ID'" );
-                }
-                else
-                {
-                    $password = md5( $this->Password );
+                $password = eZUser::passwordHash( $this->Password, $db );
 
-                    $db->query( "UPDATE eZUser_User SET
-                                 Password='$password'
-                                 WHERE ID='$this->ID'" );
-                }
+                $db->query( "UPDATE eZUser_User SET
+                             Password='$password'
+                             WHERE ID='$this->ID'" );
             }
         }
 
@@ -508,35 +447,12 @@ class eZUser
         $user_array = array();
 
         $login = $db->escapeString( $login );
-        $password = $db->escapeString( $password );
+        // Hash the password as it was typed, exactly as store() does; the hash is hex only.
+        $password = eZUser::passwordHash( $password, $db );
 
-
-        if ( $db->isA() == "mysql" )
-        {
-	        $sqlQuery = "SELECT * FROM eZUser_User
-                WHERE Login='$login'
-                AND Password=CONCAT('*', UPPER(SHA1(UNHEX(SHA1('$password')))));";
-            $db->array_query( $user_array, $sqlQuery );
-	    }
-        elseif ( $db->isA() == "sqlite" )
-        {
-            // Calculate MySQL-style hash in PHP so SQLite can just compare strings
-            $hash = '*' . strtoupper( sha1( hex2bin( sha1( $password ) ) ) );
-
-            $sqlQuery = "SELECT *
-                        FROM eZUser_User
-                        WHERE Login='$login'
-                        AND Password = '$hash'";
-            $db->array_query( $user_array, $sqlQuery );
-        }
-        else
-        {
-            $password = md5( $password );
-
-            $db->array_query( $user_array, "SELECT * FROM eZUser_User
-                                                    WHERE Login='$login'
-                                                    AND Password='$password'" );
-        }
+        $db->array_query( $user_array, "SELECT * FROM eZUser_User
+                                        WHERE Login='$login'
+                                        AND Password='$password'" );
 
         if ( count( $user_array ) == 1 )
         {
@@ -702,6 +618,31 @@ class eZUser
        $this->Login = $value;
     }
 
+
+    /*!
+      \static
+      Returns the hash stored in eZUser_User.Password for the clear text password \a $password.
+
+      MySQL, MariaDB and SQLite keep the MySQL 4.1 PASSWORD() format ('*' followed by
+      40 upper case hex digits), so the hashes of existing users stay valid. It is
+      computed in PHP, as MySQL 8 no longer has PASSWORD(). Every other engine
+      (PostgreSQL, Informix, MongoDB) keeps an md5 hash.
+
+      store() and validateUser() both use this, so a password is always hashed the
+      same way when it is saved and when it is checked.
+    */
+    static function passwordHash( $password, $db = false )
+    {
+        if ( !$db )
+            $db = eZDB::globalDatabase();
+
+        $password = (string) $password;
+
+        if ( $db->isA() == "mysql" || $db->isA() == "sqlite" )
+            return '*' . strtoupper( sha1( sha1( $password, true ) ) );
+
+        return md5( $password );
+    }
 
     /*!
       Sets the password.

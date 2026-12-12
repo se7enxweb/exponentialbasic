@@ -189,10 +189,25 @@ as "admin" and with the password "publish".
 4.2 Forgot Password Doesn't Work For Admin
 
 You probably failed to change the default e-mail address of the
-administrator, and thus you don't get the e-mails. Use this SQL to cahnge
-the password of the administrator user through the mysql client:
+administrator, and thus you don't get the e-mails. Use this SQL to change
+the password of the administrator user through your database client.
+The stored hash depends on the database engine (see eZUser::passwordHash()):
 
-    INSERT INTO eZUser_User SET Password=PASSWORD('publish') WHERE Login='admin';
+    MySQL or MariaDB:
+    UPDATE eZUser_User SET Password=CONCAT('*', UPPER(SHA1(UNHEX(SHA1('publish'))))) WHERE Login='admin';
+
+    PostgreSQL:
+    UPDATE eZUser_User SET Password=md5('publish') WHERE Login='admin';
+
+    SQLite has no SHA1() function; compute the hash in PHP and store it:
+    php -r "echo '*' . strtoupper( sha1( sha1( 'publish', true ) ) ), PHP_EOL;"
+    UPDATE eZUser_User SET Password='<the printed hash>' WHERE Login='admin';
+
+Since Exponential Basic 2.4.0.6 a password is hashed the same way when it
+is stored and when it is checked, on every engine. Users registered on
+SQLite with an earlier 2.4.0.x release were stored with the hash of an
+empty password and cannot sign in: ask them to use "Forgot your
+password?", or set a new password for them in the admin.
 
 5. Misc questions
 

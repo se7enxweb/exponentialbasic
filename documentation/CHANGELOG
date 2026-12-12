@@ -1,6 +1,22 @@
 Exponential Basic changelog:
 ---------------------
 
+Changes from 2.4.0.8 to 2.4.0.9
+---------------------------
+
+- Fixed: values for integer and decimal columns are cast to numbers ((int) or (float)) before they are
+  written, in 1,343 INSERT and UPDATE values of 146 module classes; an empty value is stored as 0 on every
+  engine instead of failing on MySQL/MariaDB in strict mode or PostgreSQL (a link hit without a link ID gave
+  a 500 page).
+- Fixed: on MySQL/MariaDB in strict mode a statement still refused with "Incorrect integer value: ''" is
+  run once more with strict mode off for that statement only, and logged as a warning.
+- Fixed: eZHit escapes the remote address and its update() no longer fails.
+- Fixed: the banner ad class no longer declares $URL twice (a fatal error on PHP 8).
+- Added: tests/tests/EmptyNumberTest.php, run on SQLite, MariaDB in strict mode and PostgreSQL.
+- Updated: the MySQL/MariaDB clustering guide says strict mode stays on.
+- Updated: version 2.4.0.9 in lib/version.php, kernel/classes/ezpublish.php, kernel/classes/ezinfo.php
+  and documentation/ABOUT.md.
+
 Changes from 2.4.0.7 to 2.4.0.8
 ---------------------------
 

@@ -91,16 +91,16 @@ class eZAd
                            HTMLBanner,
                            UseHTML )
                           VALUES
-                          ( '$nextID',
+                          ( '" . (int) $nextID . "',
                             '$name',
                             '$description',
-                            '$this->ImageID',
-                            '$this->IsActive',
+                            '" . (int) $this->ImageID . "',
+                            '" . (int) $this->IsActive . "',
                             '$url',
-                            '$this->ClickPrice',
-                            '$this->ViewPrice',
+                            '" . (float) $this->ClickPrice . "',
+                            '" . (float) $this->ViewPrice . "',
                             '$htmlbanner',
-                            '$this->UseHTML' )
+                            '" . (int) $this->UseHTML . "' )
                                  ";
 
             $res = $db->query( $queryText );
@@ -115,13 +115,13 @@ class eZAd
              $res = $db->query( "UPDATE eZAd_Ad SET
 		                         Name='$name',
 		                         Description='$description',
-                                 ImageID='$this->ImageID',
-                                 IsActive='$this->IsActive',
+                                 ImageID='" . (int) $this->ImageID . "',
+                                 IsActive='" . (int) $this->IsActive . "',
                                  URL='$url',
-                                 ClickPrice='$this->ClickPrice',
-                                 ViewPrice='$this->ViewPrice',
+                                 ClickPrice='" . (float) $this->ClickPrice . "',
+                                 ViewPrice='" . (float) $this->ViewPrice . "',
                                  HTMLBanner='$htmlbanner',
-                                 UseHTML='$this->UseHTML'
+                                 UseHTML='" . (int) $this->UseHTML . "'
                                  WHERE ID='$this->ID'
                                  " );
         }
@@ -503,12 +503,12 @@ class eZAd
                            ViewPrice,
                            Date )
                          VALUES
-                         ( '$nextID',
-                           '$this->ID',
+                         ( '" . (int) $nextID . "',
+                           '" . (int) $this->ID . "',
                            '1',
-                           '$offs',
-                           '$this->ViewPrice',
-                           '$timeStamp' )" );
+                           '" . (int) $offs . "',
+                           '" . (float) $this->ViewPrice . "',
+                           '" . (int) $timeStamp . "' )" );
         }
         else
         {
@@ -607,10 +607,6 @@ class eZAd
 
     /// Indicates if the banner should be viewed by date or by clicks.
     var $ViewRule;
-
-    /// The URL to go to when the banner is clicked
-    var $URL;
-
 }
 
 ?>

@@ -39,7 +39,7 @@
   // create a select 
   $query_str = "SELECT ID FROM MyTable WHERE (" .
              $query->buildQuery()  .
-             ") ORDER BY SomeColumn LIMIT $offset, $limit";
+             ") ORDER BY SomeColumn" . $db->limitSQL( $limit, $offset );
 
   // do the query
   $db->array_query( $message_array, $query_str );

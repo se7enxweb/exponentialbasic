@@ -466,7 +466,7 @@ class eZMongoDBDB
 
         if ( $limit != -1 )
         {
-            $sql .= " LIMIT $offset, $limit ";
+            $sql .= $this->limitSQL( $limit, $offset );
         }
 
         $results = $this->query( $sql );
@@ -612,6 +612,15 @@ class eZMongoDBDB
             return $result[0]['maxId'] + 1;
         else
             return 1;
+    }
+
+    /*!
+      Returns the LIMIT clause for $limit rows starting at row $offset, in the
+      "LIMIT offset, count" form this driver's SQL translation reads.
+    */
+    function limitSQL( $limit, $offset = 0 )
+    {
+        return " LIMIT " . max( 0, (int) $offset ) . ", " . max( 0, (int) $limit ) . " ";
     }
 
     /*!

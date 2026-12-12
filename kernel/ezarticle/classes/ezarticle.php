@@ -1179,7 +1179,7 @@ class eZArticle
         $limit_sql = "";
         if ( !is_bool( $offset ) and $max > 0 )
         {
-            $limit_sql = "LIMIT $offset, $max";
+            $limit_sql = $db->limitSQL( $max, $offset );
         }
 
         $user = eZUser::currentUser();
@@ -2764,7 +2764,7 @@ class eZArticle
                 }
                 case "category":
                 {
-                    $sort_text = "ORDER BY C.Name";
+                    $sort_text = "ORDER BY CategoryName";
                     break;
                 }
                 default:
@@ -2799,7 +2799,7 @@ class eZArticle
         }
         $loggedInSQL = "( $currentUserSQL ( ( $groupSQL P.GroupID='-1' AND CP.GroupID='-1' ) AND P.ReadPermission='1' AND CP.ReadPermission='1' ) ) ";
 
-        $query = "SELECT A.ID, A.Name, Author.Name as AuthorName, A.Published, C.ID as CategoryID, C.Name as CategoryName
+        $query = "SELECT A.ID, A.Name, MIN(Author.Name) as AuthorName, A.Published, MIN(C.ID) as CategoryID, MIN(C.Name) as CategoryName
                      FROM
 eZArticle_Article AS A,
 eZArticle_Category as C,

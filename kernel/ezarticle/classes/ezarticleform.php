@@ -172,7 +172,7 @@ class eZArticleForm
         {
             $db->array_query( $formArray, "SELECT ID
                                            FROM eZArticle_ArticleFormDict
-                                           LIMIT $offset, $limit" );
+                                           ORDER BY ID" . $db->limitSQL( $limit, $offset ) );
         }
 
         for ( $i=0; $i < count($formArray); $i++ )

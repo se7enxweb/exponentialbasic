@@ -172,7 +172,7 @@ class eZProductForm
         {
             $db->array_query( $formArray, "SELECT ID
                                            FROM eZTrade_ProductFormDict
-                                           LIMIT $offset, $limit" );
+                                           ORDER BY ID" . $db->limitSQL( $limit, $offset ) );
         }
 
         for ( $i=0; $i < count($formArray); $i++ )

@@ -687,7 +687,7 @@ class eZBug
 
         $query_str =  "SELECT ID FROM eZBug_Bug WHERE (" .
              $query->buildQuery()  .
-             ") ORDER BY Name LIMIT $offset, $limit";
+             ") ORDER BY Name" . $db->limitSQL( $limit, $offset );
 
         $db->array_query( $bug_array, $query_str );
         $ret = array();

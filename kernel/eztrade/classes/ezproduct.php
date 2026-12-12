@@ -2077,7 +2077,7 @@ class eZProduct
         $queryString = "SELECT eZTrade_Product.ID as PID
                         FROM eZTrade_Product, eZTrade_ProductCategoryLink $table_from
                         WHERE $table_sql $price $text AND
-                        eZTrade_Product.ID = $first_table.ProductID GROUP BY PID LIMIT $offset, $limit";
+                        eZTrade_Product.ID = $first_table.ProductID GROUP BY PID" . $db->limitSQL( $limit, $offset );
 
         $db->array_query( $res_array, $queryString );
 

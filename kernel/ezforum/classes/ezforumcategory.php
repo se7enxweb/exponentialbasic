@@ -189,7 +189,7 @@ class eZForumCategory
        {
            $forumQuery = "SELECT ForumID FROM eZForum_ForumCategoryLink WHERE CategoryID='$this->ID'";
        } else {
-	         $forumQuery = "SELECT * FROM ( SELECT eZForum_ForumCategoryLink.ForumID as ForumID, eZForum_ForumCategoryLink.CategoryID FROM eZForum_ForumCategoryLink, eZForum_Forum, eZForum_Message WHERE eZForum_ForumCategoryLink.CategoryID='$this->ID' AND eZForum_Forum.ID = eZForum_ForumCategoryLink.ForumID AND eZForum_Message.ForumID = eZForum_Forum.ID GROUP BY eZForum_ForumCategoryLink.ForumID ) as tmpForumTable ORDER BY ForumID asc";
+	         $forumQuery = "SELECT * FROM ( SELECT eZForum_ForumCategoryLink.ForumID as ForumID, eZForum_ForumCategoryLink.CategoryID FROM eZForum_ForumCategoryLink, eZForum_Forum, eZForum_Message WHERE eZForum_ForumCategoryLink.CategoryID='$this->ID' AND eZForum_Forum.ID = eZForum_ForumCategoryLink.ForumID AND eZForum_Message.ForumID = eZForum_Forum.ID GROUP BY eZForum_ForumCategoryLink.ForumID, eZForum_ForumCategoryLink.CategoryID ) as tmpForumTable ORDER BY ForumID asc";
        }
     
        $db->array_query( $forum_array, $forumQuery, array( "Limit" => $limit, "Offset" => $offset ) );
@@ -212,7 +212,7 @@ class eZForumCategory
       if ( $this->ID == 1 && $this->ID == 3 ) {
           $forumQuery = "SELECT ForumID FROM eZForum_ForumCategoryLink WHERE CategoryID='$this->ID'";
       } else {
-          $forumQuery = "SELECT * FROM ( SELECT eZForum_ForumCategoryLink.ForumID as ForumID, eZForum_ForumCategoryLink.CategoryID FROM eZForum_ForumCategoryLink, eZForum_Forum, eZForum_Message WHERE eZForum_ForumCategoryLink.CategoryID='$this->ID' AND eZForum_Forum.ID = eZForum_ForumCategoryLink.ForumID AND eZForum_Message.ForumID = eZForum_Forum.ID GROUP BY eZForum_ForumCategoryLink.ForumID ) as tmpForumTable ORDER BY ForumID asc";
+          $forumQuery = "SELECT * FROM ( SELECT eZForum_ForumCategoryLink.ForumID as ForumID, eZForum_ForumCategoryLink.CategoryID FROM eZForum_ForumCategoryLink, eZForum_Forum, eZForum_Message WHERE eZForum_ForumCategoryLink.CategoryID='$this->ID' AND eZForum_Forum.ID = eZForum_ForumCategoryLink.ForumID AND eZForum_Message.ForumID = eZForum_Forum.ID GROUP BY eZForum_ForumCategoryLink.ForumID, eZForum_ForumCategoryLink.CategoryID ) as tmpForumTable ORDER BY ForumID asc";
        }
 
       $db->array_query( $forum_array, "$forumQuery" );

@@ -246,7 +246,7 @@ class eZMySQLDB
 
         if ( $limit != -1 )
         {
-            $sql .= " LIMIT $offset, $limit ";
+            $sql .= $this->limitSQL( $limit, $offset );
         }
         $result = $this->query( $sql );
 
@@ -380,6 +380,15 @@ class eZMySQLDB
         if( is_null( $str ) )
             return false;
         return mysqli_real_escape_string( $this->Database, $str );
+    }
+
+    /*!
+      Returns the LIMIT clause for $limit rows starting at row $offset,
+      in the form MySQL, PostgreSQL and SQLite all accept.
+    */
+    function limitSQL( $limit, $offset = 0 )
+    {
+        return " LIMIT " . max( 0, (int) $limit ) . " OFFSET " . max( 0, (int) $offset ) . " ";
     }
 
     /*!

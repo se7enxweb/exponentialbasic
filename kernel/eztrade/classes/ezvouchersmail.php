@@ -202,8 +202,7 @@ class eZVoucherSMail
         {
             $db->array_query( $quizArray, "SELECT ID
                                            FROM eZTrade_VoucherSMail
-                                           ORDER BY StartDate DESC
-                                           LIMIT $offset, $limit" );
+                                           ORDER BY StartDate DESC" . $db->limitSQL( $limit, $offset ) );
         }
 
         for ( $i=0; $i < count($quizArray); $i++ )

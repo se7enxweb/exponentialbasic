@@ -457,7 +457,7 @@ class eZBugModule
                 $privateSQL
                 AND
                 eZBug_Module.ID='$this->ID'
-                GROUP BY eZBug_Bug.ID ORDER BY $OrderBy LIMIT $offset,$limit" );
+                GROUP BY eZBug_Bug.ID, eZBug_Module.ID, eZBug_Module.Name ORDER BY $OrderBy" . $db->limitSQL( $limit, $offset ) );
 
         for ( $i=0; $i < count( $bug_array ); $i++ )
         {

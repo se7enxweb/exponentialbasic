@@ -206,7 +206,7 @@ class eZQuizScore
         $scoreArray = array();
 
         $db->array_query( $scoreArray, "SELECT ID FROM eZQuiz_Score
-                          DESC LIMIT $offset, $limit" );
+                          ORDER BY ID DESC" . $db->limitSQL( $limit, $offset ) );
 
         for ( $i = 0; $i < count( $scoreArray ); $i++ )
         {

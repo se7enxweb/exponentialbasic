@@ -254,6 +254,16 @@ class eZInformixDB
     }
 
     /*!
+      Returns the LIMIT clause for $limit rows starting at row $offset, in the
+      standard form the other drivers use. Informix itself pages with
+      SELECT SKIP n FIRST m, which cannot be appended to a statement.
+    */
+    function limitSQL( $limit, $offset = 0 )
+    {
+        return " LIMIT " . max( 0, (int) $limit ) . " OFFSET " . max( 0, (int) $offset ) . " ";
+    }
+
+    /*!
       Will escape a string so it's ready to be inserted in the database.
     */
     function escapeString( $str )

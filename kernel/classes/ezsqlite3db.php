@@ -391,7 +391,7 @@ class eZSQLite3DB
 
         if ( $limit != -1 )
         {
-            $sql .= " LIMIT $offset, $limit ";
+            $sql .= $this->limitSQL( $limit, $offset );
         }
         $GLOBALS['_db_query_count'] = ( $GLOBALS['_db_query_count'] ?? 0 ) + 1;
         $_t = hrtime( true );
@@ -553,6 +553,15 @@ class eZSQLite3DB
             }
         }
         return $id;
+    }
+
+    /*!
+      Returns the LIMIT clause for $limit rows starting at row $offset,
+      in the form SQLite, MySQL and PostgreSQL all accept.
+    */
+    function limitSQL( $limit, $offset = 0 )
+    {
+        return " LIMIT " . max( 0, (int) $limit ) . " OFFSET " . max( 0, (int) $offset ) . " ";
     }
 
     /*!

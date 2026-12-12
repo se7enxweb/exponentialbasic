@@ -800,8 +800,10 @@ class eZProductCategory
        if ( !$fetchDiscontinued )
            $discontinuedCode = " eZTrade_Product.Discontinued='0' AND";
 
+       // Every column ORDER BY may use is selected: SELECT DISTINCT needs it.
        $query = "SELECT DISTINCT eZTrade_Product.ID AS ProductID, eZTrade_Product.Name,
-                       eZTrade_Category.ID, eZTrade_Category.Name
+                       eZTrade_Category.ID, eZTrade_Category.Name,
+                       eZTrade_Product.Published, eZTrade_ProductCategoryLink.Placement
                 FROM eZTrade_Product, eZTrade_Category,
                      eZTrade_ProductCategoryLink $permissionTableSQL
                 WHERE

@@ -423,7 +423,7 @@ class eZArticleCategory
                     $PermGroupBy = "Permission.ObjectID, ";
 
                     $permissionSQL = "( ($groupSQL Permission.GroupID='-1') ) AND ";
-                    $having_str = "HAVING MaxWritePerm=1 AND MaxReadPerm=1 ";
+                    $having_str = "HAVING MAX(Permission.WritePermission)=1 AND MAX(Permission.ReadPermission)=1 ";
                 }
                 else
                     $permissionSQL = "( ($groupSQL Permission.GroupID='-1') AND Permission.ReadPermission='1' ) AND ";
@@ -515,7 +515,7 @@ class eZArticleCategory
                 {
                     $permissionSQL = "( ($groupSQL Permission.GroupID='-1') ) AND ";
                     $sel_str = "max( Permission.ReadPermission ) AS MaxRead, max( Permission.WritePermission ) AS MaxWrite ";
-                    $having_str = "GROUP BY Permission.ObjectID HAVING MaxRead='1' AND MaxWrite='1'";
+                    $having_str = "GROUP BY Permission.ObjectID HAVING MAX(Permission.ReadPermission)='1' AND MAX(Permission.WritePermission)='1'";
                 }
                 else
                     $permissionSQL = "( ($groupSQL Permission.GroupID='-1') AND Permission.ReadPermission='1' ) AND ";
@@ -1259,7 +1259,7 @@ class eZArticleCategory
                $PermGroupBy = "Permission.ObjectID, ";
 
                $permissionSQL = "( $loggedInSQL ( $groupSQL Permission.GroupID='-1' AND CategoryPermission.GroupID='-1' ) ) ";
-               $having_str = "HAVING MaxReadPerm='1' AND MaxWritePerm='1' AND CatMaxReadPerm='1' AND CatMaxWritePerm='1'";
+               $having_str = "HAVING MAX(Permission.ReadPermission)='1' AND MAX(Permission.WritePermission)='1' AND MAX(CategoryPermission.ReadPermission)='1' AND MAX(CategoryPermission.WritePermission)='1'";
            }
            else
                $permissionSQL = "( $loggedInSQL ( $groupSQL Permission.GroupID='-1' AND CategoryPermission.GroupID='-1' )
@@ -1404,7 +1404,7 @@ class eZArticleCategory
  max( CategoryPermission.ReadPermission ) AS CatMaxRead, max( CategoryPermission.WritePermission ) AS CatMaxWrite ";
                 $permissionSQL = "( ( $loggedInSQL ($groupSQL Permission.GroupID='-1' AND CategoryPermission.GroupID='-1' ) ) ) ";
                 $group_str = "GROUP BY Article.ID";
-                $having_str = "HAVING MaxRead='1' AND MaxWrite='1' AND CatMaxRead='1' AND CatMaxWrite='1' ";
+                $having_str = "HAVING MAX(Permission.ReadPermission)='1' AND MAX(Permission.WritePermission)='1' AND MAX(CategoryPermission.ReadPermission)='1' AND MAX(CategoryPermission.WritePermission)='1' ";
             }
             else
                 $permissionSQL = "( ( $loggedInSQL ($groupSQL Permission.GroupID='-1' AND CategoryPermission.GroupID='-1' ) AND Permission.ReadPermission='1' AND CategoryPermission.ReadPermission='1') ) ";

@@ -287,8 +287,7 @@ class eZForum
                                 ( eZForum_Message.ID=eZForum_MessageWordLink.MessageID
                                 AND eZForum_MessageWordLink.WordID=eZForum_Word.ID ) AND
                                 eZForum_Message.ForumID=eZForum_Forum.ID AND
-                                ($groupString)
-                                ORDER BY eZForum_MessageWordLink.Frequency";
+                                ($groupString)";
 
                 $db->query( $queryString );
                 // check if this is a stop word
@@ -301,7 +300,7 @@ class eZForum
             }
             $count -= 1;
 
-            $queryString = "SELECT MessageID, Count(*) AS Count FROM eZForum_SearchTemp GROUP BY MessageID HAVING Count='$count'";
+            $queryString = "SELECT MessageID, Count(*) AS Count FROM eZForum_SearchTemp GROUP BY MessageID HAVING COUNT(*)='$count'";
 
             $db->array_query( $message_array, $queryString );
             $SearchTotalCount = count( $message_array );
@@ -311,7 +310,7 @@ class eZForum
         }
         else
         {
-            $queryString = "SELECT DISTINCT eZForum_Message.ID AS MessageID
+            $queryString = "SELECT eZForum_Message.ID AS MessageID
                             FROM eZForum_Message,
                             eZForum_MessageWordLink,
                             eZForum_Word,
@@ -323,7 +322,8 @@ class eZForum
                             AND eZForum_MessageWordLink.WordID=eZForum_Word.ID )
                             AND eZForum_Message.ForumID=eZForum_Forum.ID AND
                             ($groupString)
-                            ORDER BY eZForum_MessageWordLink.Frequency";
+                            GROUP BY eZForum_Message.ID
+                            ORDER BY MAX(eZForum_MessageWordLink.Frequency)";
 
             $db->array_query( $message_array, $queryString );
             $SearchTotalCount = count( $message_array );

@@ -1087,7 +1087,7 @@ class eZArticle
         $firstLetterSQL = "";
         if ( $firstLetter != false )
         {
-            $firstLetterSQL = " HAVING Letter='$firstLetter' ";
+            $firstLetterSQL = " HAVING SUBSTRING( ArtKey.Keyword from 1 for 1 )='$firstLetter' ";
         }
         $db = eZDB::globalDatabase();
         $db->array_query( $keywords, "SELECT ArtKey.Keyword AS Keyword, SUBSTRING( ArtKey.Keyword from 1 for 1 ) AS Letter
@@ -2129,7 +2129,7 @@ class eZArticle
             }
             $count -= 1;
 
-            $queryString = "SELECT ArticleID, Count(*) AS Count FROM eZArticle_SearchTemp GROUP BY ArticleID HAVING Count>='$count'";
+            $queryString = "SELECT ArticleID, Count(*) AS Count FROM eZArticle_SearchTemp GROUP BY ArticleID HAVING COUNT(*)>='$count'";
 
             $db->array_query( $article_array, $queryString );
 

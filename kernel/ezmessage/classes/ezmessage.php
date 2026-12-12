@@ -186,7 +186,7 @@ class eZMessage
         $return_array = array();
         $message_array = array();
 
-$query = "SELECT DISTINCT eZMessage_Message.ID, eZMessage_MessageDefinition.ToUserID, eZMessage_MessageDefinition.FromUserID
+$query = "SELECT DISTINCT eZMessage_Message.ID, eZMessage_MessageDefinition.ToUserID, eZMessage_MessageDefinition.FromUserID, eZMessage_Message.Created
 	FROM eZMessage_Message
         LEFT JOIN eZMessage_MessageDefinition ON 
         ( eZMessage_MessageDefinition.MessageID = eZMessage_Message.ID )
@@ -213,7 +213,7 @@ $query = "SELECT DISTINCT eZMessage_Message.ID, eZMessage_MessageDefinition.ToUs
         $return_array = array();
         $message_array = array();
 
-$query = "SELECT DISTINCT eZMessage_Message.ID, eZMessage_MessageDefinition.ToUserID, eZMessage_MessageDefinition.FromUserID
+$query = "SELECT DISTINCT eZMessage_Message.ID, eZMessage_MessageDefinition.ToUserID, eZMessage_MessageDefinition.FromUserID, eZMessage_Message.Created
 	FROM eZMessage_Message 
 	LEFT JOIN eZMessage_MessageDefinition ON 
 	( eZMessage_MessageDefinition.MessageID = eZMessage_Message.ID )

@@ -667,7 +667,7 @@ class eZImageCategory
   MAX(CategoryPermission.WritePermission) AS MaxCatWritePerm, MAX(CategoryPermission.ReadPermission) AS MaxCatReadPerm,
  MAX(CategoryPermission.UploadPermission) AS MaxCatUploadPerm";
                 $having_str = "GROUP BY Image.ID
- HAVING MaxWritePerm=1 AND MaxReadPerm=1 AND MaxCatWritePerm=1 AND MaxCatReadPerm=1 AND MaxCatUploadPerm=1 ";
+ HAVING MAX(Permission.WritePermission)=1 AND MAX(Permission.ReadPermission)=1 AND MAX(CategoryPermission.WritePermission)=1 AND MAX(CategoryPermission.ReadPermission)=1 AND MAX(CategoryPermission.UploadPermission)=1 ";
             }
             else
                 $permissionSQL = "( ( $groupSQL Permission.GroupID='-1' AND CategoryPermission.GroupID='-1' ) AND
@@ -774,7 +774,7 @@ class eZImageCategory
  AND Image.ID = Permission.ObjectID
  AND eZImageCatalogue_Category.ID = CategoryPermission.ObjectID
  AND ";
-               $having_str = "HAVING MaxWritePerm=1 AND MaxReadPerm=1 AND MaxCatWritePerm=1 AND MaxCatReadPerm=1 AND MaxCatUploadPerm=1 ";
+               $having_str = "HAVING MAX(Permission.WritePermission)=1 AND MAX(Permission.ReadPermission)=1 AND MAX(CategoryPermission.WritePermission)=1 AND MAX(CategoryPermission.ReadPermission)=1 AND MAX(CategoryPermission.UploadPermission)=1 ";
            }
            else
                $permissionSQL = "( ( $groupSQL Permission.GroupID='-1' AND CategoryPermission.GroupID='-1' ) AND " .

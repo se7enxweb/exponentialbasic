@@ -19,14 +19,14 @@ curl -s -D - -o /dev/null --resolve www.example.com:443:10.0.0.11 https://www.ex
 | Signed out at random | active/active with per-node SQLite and no stickiness; a failover; the load balancer sticks on a cookie the site does not set | stick on `eZSessionCookie` ([Load balancers](load-balancers.md#6-sticky-sessions)); check the backend's server history for failovers |
 | Cart empties | same as above (carts are bound to the session); session cleaned after 48 h idle | as above |
 | Signed-in visitor sees the anonymous page (login box) | a front cache ignoring `eZSessionCookie`; a site older than 2.4.0.7 with `SiteCache=enabled` | bypass the cache on the two session cookies ([Sessions and caching](sessions-and-caching.md#52-rules-for-the-front-cache)); upgrade |
-| Old article text on some reloads | module view caches stale on another node; page cache on one node | [Sessions and caching, section 3](sessions-and-caching.md#3-module-view-caches-across-nodes); clear `kernel/*/cache/*.cache` and `var/cache/classes/site-*.php` on the stale node |
+| Old article text on some reloads | module view caches stale on another node (before 2.4.0.8, or `[ModuleCache] ClusterInvalidation=disabled`); page cache on one node | [Sessions and caching, section 3](sessions-and-caching.md#3-module-view-caches-across-nodes); on the stale node clear `var/cache/*/cache/*`, `var/cache/*/user/cache/*` and `var/cache/classes/site-*.php` |
 | Image broken on one node only | storage not shared, or the share not mounted there | marker file on that node; `ls -l var/site/storage/ezimagecatalogue/<file>` on each node |
 | Image broken for a minute after upload, then fine | NFS directory attribute cache on the other node | expected (up to about 60 s); open by name revalidates |
 | All images broken, pages fine | NFS server down with `soft` mounts | [Disaster recovery, section 5](disaster-recovery.md#5-nfs-server-lost) |
 | Whole site hangs | NFS down with `hard` mounts; database unreachable (each request waits up to about 20 s of driver retries); PHP-FPM pool exhausted | `ps -eo stat,cmd \| grep '^D'`; database reachability from the node; FPM status page |
 | 503 from the load balancer | every server DOWN: real outage, or checks failing together under load | stats page; if nodes answer directly, the check is too strict or depends on PHP ([Load balancers](load-balancers.md#22-the-correlated-failure-trap)); add the floor |
-| Page says "Couldn't connect to database" | database down or unreachable; wrong `Server`; mysqli connecting to the wrong port or socket | from the node: `mariadb -h <Server> -u <User> -p` or `psql`; check `mysqli.default_port`/`default_socket` ([Runtime reference](runtime-reference.md#14-mysql-and-mariadb-driver-ezmysqldb)) |
-| Site shows no content, admin login fails, no errors | SQLite path wrong or missing: the driver created an empty database | `ls -l` the path from `DatabaseSQLitePath` + `DatabaseSQLiteFile` (trailing slash!); look for a new small `.db` file |
+| Page says "Couldn't connect to database" | database down or unreachable; wrong `Server`; mysqli connecting to the wrong port or socket | from the node: `mariadb -h <Server> -P <Port> -u <User> -p` or `psql`; check `Port` and `MySQLSocket` in `site.ini` (since 2.4.0.8; before that `mysqli.default_port`/`default_socket`) ([Runtime reference](runtime-reference.md#14-mysql-and-mariadb-driver-ezmysqldb)) |
+| Page says "Database not available" (503) on an SQLite site | the SQLite file is missing: wrong `DatabaseSQLitePath`/`DatabaseSQLiteFile`, or the directory is not mounted (since 2.4.0.8 the driver no longer creates an empty database) | the PHP error log names the full path; `ls -l` it; set `DatabaseSQLiteCreate=enabled` only to create a new database on purpose |
 | Garbled accented characters after a migration | connection, table and locale character sets disagree | [MySQL and MariaDB, section 1.4](mysql-mariadb.md#14-character-set) |
 
 ## Writes
@@ -37,7 +37,7 @@ curl -s -D - -o /dev/null --resolve www.example.com:443:10.0.0.11 https://www.ex
 | `ERROR 1290 ... --read-only` (MySQL) | writes reaching a replica or a fenced old primary | proxy configuration; which server has `read_only=0` |
 | Inserts fail with `LOCK TABLES` or access denied | application user lacks `LOCK TABLES` | grant it ([MySQL and MariaDB, section 2.3](mysql-mariadb.md#23-users)) |
 | Duplicate key errors on insert | two writable databases (split brain), or rows copied between nodes' SQLite files | stop writes; [Disaster recovery, section 7](disaster-recovery.md#7-split-brain) |
-| PostgreSQL: errors on texts with apostrophes, on paged lists | driver escaping and `LIMIT` syntax | [PostgreSQL, section 2](postgresql.md#2-making-a-site-production-ready-on-postgresql) |
+| PostgreSQL: errors on texts with apostrophes, on paged lists, `invalid input syntax for type integer: ""` | a site older than 2.4.0.8 | upgrade; [PostgreSQL, section 2](postgresql.md#2-postgresql-fixes-in-2408) |
 | Upload fails with permission denied on one node | uid differs, no squash, ACL lost in a copy | [Shared files over NFS, section 4](shared-files-nfs.md#4-ownership-and-uid-mapping) |
 
 ## Operations

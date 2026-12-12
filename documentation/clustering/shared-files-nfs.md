@@ -17,8 +17,8 @@ private network. Site root `/var/www/example.com`, site user `exbasic`.
 | `var/site/storage/` (`ezimagecatalogue/`, `ezimagecatalogue/variations/`, `ezfilemanager/`, `ezmediacatalogue/`) | **yes** | uploaded content must be identical on every node |
 | `var/site/import/` | optional | only if imports run on more than one node |
 | `var/site/db/` (SQLite) | **never** | locking and shared memory do not work across hosts: [SQLite](sqlite.md#2-never-over-nfs) |
-| `var/cache/` (page, INI, class caches) | **never** | high churn, rebuilt on demand, written in place without locks; over NFS every page pays network latency, and two nodes overwrite each other's files |
-| `kernel/<module>/cache/` | **never** | same as above |
+| `var/cache/` (page, module view, INI, class caches) | **never** | high churn, rebuilt on demand, written in place without locks; over NFS every page pays network latency, and two nodes overwrite each other's files |
+| `kernel/<module>/cache/` (used by no current code; 2.4 maps these paths to `var/cache/<module>/`) | **never** | same as above |
 | `var/log/` | **never** | appends from several hosts interleave; a stalled mount blocks every request that logs |
 | sessions | n/a | in the database, not in files |
 | code (`kernel/`, `lib/`, `design/`, `vendor/`) | **never** | every request reads dozens of files; OPcache revalidation over NFS is slow, and a stalled mount stops the whole site; deploy code to local disk |

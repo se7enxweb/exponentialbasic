@@ -39,14 +39,19 @@ this application.
 
 ### 1.3 Reaching the writer
 
-The driver connects to `Server` on PHP's `mysqli.default_port` (or `mysqli.default_socket` for `localhost`); the
-`Port` setting is not read. Three practical layouts:
+Since 2.4.0.8 the driver passes `Server`, `Port` and `MySQLSocket` from `site.ini` to mysqli: `Port` (or
+`Server=host:port`) chooses the TCP port, and `MySQLSocket` the Unix socket used with `Server=localhost`. Three
+practical layouts:
 
-| Layout | `site.ini` `Server` | PHP setting | Notes |
-|---|---|---|---|
-| Direct to a writer address | `10.0.0.20` (a floating or DNS name that follows the primary) | none (3306) | simplest; failover must move the address |
-| Local proxy on each node, default port | `127.0.0.1` | none; proxy listens on 3306 | node keeps working when the proxy's backend changes; requires no local MySQL on 3306 |
-| Local proxy on another port | `127.0.0.1` | `mysqli.default_port = 6033` in the site's FPM pool (`php_admin_value[mysqli.default_port] = 6033`) | the port setting applies to every mysqli connection of that pool |
+| Layout | `site.ini` | Notes |
+|---|---|---|
+| Direct to a writer address | `Server=10.0.0.20` (a floating or DNS name that follows the primary), `Port=3306` | simplest; failover must move the address |
+| Local proxy on each node | `Server=127.0.0.1`, `Port=6033` (the proxy's port) | node keeps working when the proxy's backend changes |
+| Local server through its socket | `Server=localhost`, `MySQLSocket=/run/mysqld/mysqld.sock` | no TCP; the socket path of that server |
+
+Sites older than 2.4.0.8 ignore `Port` and `MySQLSocket`; for them set `mysqli.default_port` or
+`mysqli.default_socket` in the site's FPM pool (`php_admin_value[mysqli.default_port] = 6033`), which applies to
+every mysqli connection of that pool.
 
 Use `127.0.0.1`, not `localhost`, to reach a TCP proxy: `localhost` makes mysqli use the Unix socket.
 
@@ -69,7 +74,9 @@ After a migration, open an article with accented characters and compare it with 
 
 Exponential Basic's queries were written for MySQL's permissive defaults. Current MariaDB and MySQL enable
 `STRICT_TRANS_TABLES` by default, which turns some silent conversions (an empty string into an integer column, a
-too-long value) into errors. Test the site's write paths (registration, orders, article edit, forum post) with the
+too-long value) into errors. Since 2.4.0.8 the shipped schema and default content
+(`update/database/content/default/data_mysql.sql`) load without an error in that mode (tested on MariaDB 10.11),
+and the tests in [tests/README.md](../../tests/README.md) run against it. Test the site's own write paths (registration, orders, article edit, forum post) with the
 production `sql_mode`. If a statement fails with `Incorrect integer value` or `Data too long`, either fix the code
 path or relax the mode for the site's user only:
 
@@ -206,8 +213,8 @@ SAVE MYSQL SERVERS TO DISK;  SAVE MYSQL USERS TO DISK;  SAVE MYSQL VARIABLES TO 
   correct and needs no tuning.
 - The monitor user needs `REPLICATION CLIENT` (to read `read_only`).
 - Keep ProxySQL's users in sync with the database's users; a password change must reach every ProxySQL.
-- If ProxySQL listens on 3306, the site uses `Server=127.0.0.1` with no PHP change; on 6033, set
-  `mysqli.default_port` for the site's pool (section 1.3).
+- The site uses `Server=127.0.0.1` and `Port=` the port ProxySQL listens on (6033 by default); sites older than
+  2.4.0.8 need `mysqli.default_port` for the site's pool instead (section 1.3).
 
 ### 4.2 HAProxy in TCP mode
 
@@ -396,7 +403,7 @@ and replay the other side's changes by hand, table by table, with new IDs. Preve
    User=exbasic
    Password=...
    ```
-8. **Clear caches** (`var/cache/` contents, the module caches under `kernel/*/cache/`) and reload PHP-FPM.
+8. **Clear caches** (`var/cache/` contents, the module view caches under `var/cache/<module>/cache/`) and reload PHP-FPM.
 9. **Test**: front page, an article with non-ASCII characters, an image, a product, sign-in, a cart, an admin edit,
    a new registration (exercises `LOCK TABLES` and `nextID()`).
 10. **Resume traffic.** Keep `migrate.db` and the original SQLite file until the first MySQL backup has been

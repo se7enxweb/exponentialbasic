@@ -4,7 +4,7 @@
 database choices (SQLite, MySQL/MariaDB, PostgreSQL), shared files, load balancing, sessions and caches,
 deployment, operations, disaster recovery and long-term maintenance. Every page states its own scope at the top.
 
-**Applies to:** Exponential Basic 2.4 (verified against 2.4.0.7). Statements about the application's behavior name
+**Applies to:** Exponential Basic 2.4 (verified against 2.4.0.8). Statements about the application's behavior name
 the file or setting they come from, so they can be re-checked against any later release.
 
 ---

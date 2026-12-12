@@ -35,12 +35,14 @@ No. Exponential Basic uses `LOCK TABLES` and `MAX(ID)+1` IDs, which need a singl
 [MySQL and MariaDB, section 1.1](mysql-mariadb.md#11-one-writer).
 
 **How do I set a MySQL port other than 3306?**
-The `Port` setting is not read. Set `mysqli.default_port` in the site's PHP configuration, or let the proxy listen
-on 3306. See [MySQL and MariaDB, section 1.3](mysql-mariadb.md#13-reaching-the-writer).
+Since 2.4.0.8 set `Port` in `settings/override/site.ini.append` (or write `Server=host:port`) with a TCP host such
+as `Server=127.0.0.1`; with `Server=localhost` mysqli uses the socket (`MySQLSocket`). Older versions ignore `Port`
+and need `mysqli.default_port` in the site's PHP configuration. See
+[MySQL and MariaDB, section 1.3](mysql-mariadb.md#13-reaching-the-writer).
 
 **Does Exponential Basic run on PostgreSQL?**
-The driver and schema ship; release testing covers SQLite and MySQL/MariaDB. Production use needs the escaping
-and `LIMIT` changes described in [PostgreSQL, section 2](postgresql.md#2-making-a-site-production-ready-on-postgresql).
+Yes, since 2.4.0.8, with the server's default settings: the driver, schema and default content ship, and the tests
+run on PostgreSQL. Older versions need the fixes listed in [PostgreSQL, section 2](postgresql.md#2-postgresql-fixes-in-2408).
 
 **Where are sessions stored? Can I use Redis or Valkey?**
 In the database (`eZSession_Session`, `eZSession_SessionVariable`). There is no setting for another store; with a
@@ -56,7 +58,9 @@ Bypass the cache when `eZSessionCookie` or `eZUser_AutoCookieLogin` is present. 
 [Sessions and caching, section 5](sessions-and-caching.md#5-front-caches-and-cdns).
 
 **Why does another node show an old article after an edit?**
-Module view caches are deleted only on the node where the edit happened. See
+Before 2.4.0.8 module view caches were deleted only on the node where the edit happened. Since 2.4.0.8 an edit
+raises a generation stamp in the database and every node clears its own copies at its next request
+(`[ModuleCache] ClusterInvalidation`), and cache files expire after `[ModuleCache] TTL`. See
 [Sessions and caching, section 3](sessions-and-caching.md#3-module-view-caches-across-nodes).
 
 **What goes on NFS?**

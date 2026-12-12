@@ -80,17 +80,27 @@ Please note that thr installation of required PHP software packages via [compose
 
 - Then load the MySQL Schema SQL file generated from: ```mysql -u user databaseName -p < ./update/generated/publish_mysql.sql;``
 
-- Then load the SQLite Schmea SQL SQL file generated from: ```sqlite3 var/site/db/site.db < ./update/generated/publish_sqlite.sql;``
+- Then load the SQLite Schema SQL file generated from: ```sqlite3 var/site/db/site.db < ./update/generated/publish_sqlite.sql;```
+
+- Or load the PostgreSQL Schema SQL file generated from: ```psql -v ON_ERROR_STOP=1 databaseName -f ./update/generated/publish_postgresql.sql```
 
 2.1 Install Default Content Database Data and Image File Content into a Mysql Database
-- Then load the MySQL Default Data SQL file from: ```mysql -u user databaseName -p < ./update/database/content/data_mysql.sql;```
+- Then load the MySQL Default Data SQL file from: ```mysql -u user databaseName -p < ./update/database/content/default/data_mysql.sql;```
 - Then uncompress the Default File Data tar.gz file from: ```tar -vzxf ./share/data/data.tar.gz;```
 - Then finally run permissions assignment the script from: ```./bin/shell/modfix.sh;```
 
 2.1 Install Default Content Database Data and Image File Content into a SQLite Database
-- Then load the MySQL Default Data SQL file from: ```sqlite3 var/site/db/site.db < ./update/database/content/data_sqlite.sql;```
+- Then load the SQLite Default Data SQL file from: ```sqlite3 var/site/db/site.db < ./update/database/content/default/data_sqlite.sql;```
 - Then uncompress the Default File Data tar.gz file from: ```tar -vzxf ./share/data/data.tar.gz;```
 - Then finally run permissions assignment the script from: ```./bin/shell/modfix.sh;```
+
+2.1 Install Default Content Database Data and Image File Content into a PostgreSQL Database
+- Then load the PostgreSQL Default Data SQL file from: ```psql -v ON_ERROR_STOP=1 databaseName -f ./update/database/content/default/data_postgresql.sql```
+- Then uncompress the Default File Data tar.gz file from: ```tar -vzxf ./share/data/data.tar.gz;```
+- Then finally run permissions assignment the script from: ```./bin/shell/modfix.sh;```
+- Set `DatabaseImplementation=postgresql`; give the port inside `Server` (for example `Server=127.0.0.1 port=5432`).
+
+Note for SQLite: the site never creates its database file. If the file named by `DatabaseSQLitePath` and `DatabaseSQLiteFile` is missing, the site answers "Database not available" and logs the path. Create the database with `sqlite3` as above, or set `DatabaseSQLiteCreate=enabled` only while installing.
 
 3. Update settings files
 
@@ -166,9 +176,13 @@ This is fixed in the current source tree in `kernel/ezimagecatalogue/classes/ezi
 ## Database / 500 errors after install
 
 1. Check `var/log/error.log` for the exact error.
-2. Verify `settings/override/site.ini.append` contains the correct `Database`, `User`, `Password`, `Server`, `Port`, and `DatabaseImplementation` for your environment.
+2. Verify `settings/override/site.ini.append` contains the correct `Database`, `User`, `Password`, `Server`, `Port`, and `DatabaseImplementation` for your environment. For MySQL/MariaDB, `Server=localhost` connects through the socket (`MySQLSocket`); use `Server=127.0.0.1` with `Port` for TCP.
 3. Run `./clear` after any INI, class, or template change.
 4. If you add or rename classes, regenerate autoloads with `php bin/shell/php/ezpgenerateautoloads.php -k` (or your local alias).
+
+## Tests
+
+Run the kernel tests with `vendor/bin/phpunit` after `composer install`. They use SQLite by default and can run against a throwaway MySQL/MariaDB or PostgreSQL database; see [tests/README.md](tests/README.md).
 
 ## Admin or user site does not load at the expected hostname
 

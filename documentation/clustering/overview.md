@@ -90,7 +90,8 @@ Both nodes receive traffic at the same time.
   database is never written by visitors or editors, which is rare: sessions, carts, poll votes and statistics are
   writes.
 - **Requires shared uploaded files.**
-- **Requires a plan for the module view caches**, which are deleted only on the node where an editor saved
+- **Module view caches follow edits on every node** since 2.4.0.8: an edit raises a generation stamp in the shared
+  database and each node clears its own copies at its next request
   (see [Sessions and caching](sessions-and-caching.md#3-module-view-caches-across-nodes)).
 - Sticky sessions are optional with a shared database, but they keep each visitor on warm caches.
 
@@ -113,7 +114,7 @@ This table is the core of every design. The reasons are in the linked pages.
 | SQLite database (`var/site/db/`) | **local**, one file per node | SQLite's locking does not work across machines |
 | Sessions | wherever the database is | stored in the database tables `eZSession_*` |
 | Page cache (`var/cache/classes/site-*.php`) | local | cheap to rebuild, high churn, expires by time |
-| Module view caches (`kernel/<module>/cache/`) | local | rebuilt on demand; invalidation needs a plan in active/active |
+| Module view caches (`var/cache/<module>/cache/`) | local | rebuilt on demand; expire after `[ModuleCache] TTL`; cleared on every node after an edit (2.4.0.8) |
 | INI and class caches (`var/cache/`) | local | rebuilt on demand |
 | Logs (`var/log/`) | local, shipped to a central log host | concurrent appends over NFS interleave and slow every request |
 | Temporary files (`var/tmp/`) | local | |

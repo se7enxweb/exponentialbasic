@@ -31,7 +31,7 @@
 | **Litestream** | A tool that streams SQLite WAL changes to object storage or SFTP and restores to any point in time. |
 | **LTX** | Litestream 0.5's file format for replicated page sets. |
 | **Mixed-version window** | The minutes of a rolling deploy in which nodes run different releases against one database. |
-| **Module view cache** | Exponential Basic's rendered fragments under `kernel/<module>/cache/`, deleted on edit on the editing node only. |
+| **Module view cache** | Exponential Basic's rendered fragments under `var/cache/<module>/cache/` and `var/cache/<module>/user/cache/`; since 2.4.0.8 they expire after `[ModuleCache] TTL` and an edit clears them on every node through a generation stamp in the database. |
 | **Node** | A server that runs the site's PHP code. |
 | **Node-specific file** | A file that legitimately differs per node and that deploys never overwrite. |
 | **Page cache** | Exponential Basic's whole-page cache in `var/cache/classes/site-*.php` (`SiteCache`). |

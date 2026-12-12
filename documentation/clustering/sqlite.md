@@ -6,7 +6,7 @@ continuously with Litestream and restore it to any point in time, what a failove
 and the advanced topics: WAL checkpoints, busy timeouts, online backups and integrity checks.
 
 **Facts used here** about Exponential Basic's SQLite driver (WAL on connect, 30 s busy timeout, statement retries,
-auto-created files): [Runtime reference, section 1.3](runtime-reference.md#13-sqlite-driver-ezsqlite3db).
+missing file is an error): [Runtime reference, section 1.3](runtime-reference.md#13-sqlite-driver-ezsqlite3db).
 
 ---
 
@@ -75,10 +75,12 @@ corruption is often the only fix.
 
 ### 2.4 The missing-mount trap in Exponential Basic
 
-If the directory named by `DatabaseSQLitePath` is missing, the driver creates it; if the file is missing, it
-creates an empty one. On a network mount that is not mounted, the site would start on a new empty database **on
-the local disk under the mount point**, and later, when the mount returns, that local file is hidden under the
-mount. Keep the database on local disk, and make any shared mount that the site needs fail loudly when it is
+Since 2.4.0.8 a missing database file is an error: the site answers "Database not available" with status 503,
+and the full path goes to the PHP error log (on the command line: to STDERR, exit code 1). The file and its
+directory are created only with `DatabaseSQLiteCreate=enabled`, which belongs in an installation, not in a running
+site. Sites older than 2.4.0.8 created the directory and an **empty** database instead: on a network mount that
+was not mounted, such a site started on a new empty database on the local disk under the mount point, hidden again
+when the mount returned. Keep the database on local disk, and make any shared mount that the site needs fail loudly when it is
 missing (see [Shared files over NFS](shared-files-nfs.md#53-the-error-on-missing-mount-rule)).
 
 ## 3. One SQLite file per node

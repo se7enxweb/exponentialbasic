@@ -96,8 +96,8 @@ For each node, one at a time:
 2. **Drain** the node on the load balancer and wait until it has no active sessions (or 30 to 60 seconds).
 3. **Copy** the release (section 4).
 4. **Clear** what the release changes: `var/cache/ini/` after settings changes, `var/cache/classes/site-*.php` after
-   template changes that affect anonymous pages, module caches (`kernel/*/cache/*.cache`) after template changes of
-   those modules.
+   template changes that affect anonymous pages, module view caches (`var/cache/*/cache/*` and `var/cache/*/user/cache/*`) after template
+   changes of those modules.
 5. **Reload PHP-FPM** gracefully (section 6).
 6. **Probe the node directly**: front page 200 with the right title, one article, one product, the admin login
    page, the health endpoint.

@@ -182,9 +182,11 @@ check cannot.
 
 ### 3.4 Admin host on the primary only
 
-In active/active with a shared database, editors can use any node, but module view caches are cleared only on the
-node where the edit happened (see [Sessions and caching](sessions-and-caching.md#3-module-view-caches-across-nodes)).
-Sending the admin host to one node keeps an editor's view consistent and makes cache invalidation simpler:
+In active/active with a shared database, editors can use any node. Since 2.4.0.8 an edit clears the module view
+caches on every node at its next request (see
+[Sessions and caching](sessions-and-caching.md#3-module-view-caches-across-nodes)); on older versions they were
+cleared only on the node where the edit happened. Sending the admin host to one node still keeps uploads,
+imports and an editor's view on one machine:
 
 ```haproxy
     use_backend be_example_admin if { req.hdr(host),field(1,:) -i admin.example.com }

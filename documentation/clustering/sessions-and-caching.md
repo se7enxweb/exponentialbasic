@@ -79,33 +79,58 @@ with central invalidation.
 
 With `PageCaching=enabled` in a module's section (`[eZArticleMain]`, `[eZTradeMain]`, `[eZForumMain]`,
 `[eZLinkMain]`, `[eZNewsFeedMain]`, `[eZPollMain]`, `[eZQuizMain]`), rendered fragments are stored under
-`kernel/<module>/cache/` (and `kernel/<module>/user/cache/` for some modules). They have **no expiry**: the admin
-code deletes the matching files when an editor saves, for example `eZArticleTool` removes an article's list and view
-caches when it is published.
+`var/cache/<module>/cache/` (and `var/cache/<module>/user/cache/` for some modules); code that names
+`kernel/<module>/cache/` is mapped there by `eZPBFile::mapPath()`. The admin code deletes the matching files when an
+editor saves, for example `eZArticleTool` removes an article's list and view caches when it is published.
 
-The deletion happens **only on the node that handled the edit**. In a cluster:
+### 3.1 Expiry and cluster-wide invalidation (2.4.0.8)
 
-| Topology | Effect | What to do |
-|---|---|---|
-| Active/passive, SQLite per node | edits happen on the primary; the backup's database does not have them anyway | nothing; after re-seeding the backup, clear its module caches |
-| Active/passive, shared database | the backup's caches are stale when it takes over | clear module caches on the backup as part of failover, or keep them disabled there |
-| Active/active, shared database | the other node keeps serving the old article list and view **until its cache files are removed** | choose one of the strategies below |
+Two settings in `site.ini` control the caches since 2.4.0.8:
 
-Strategies for active/active, from simplest to most complete:
+```ini
+[ModuleCache]
+# Seconds a module view cache file is used before it is built again. 0 = no age limit.
+TTL=3600
+# enabled: an edit on one node clears module view caches on every node sharing the database.
+ClusterInvalidation=enabled
+```
 
-1. **Disable module page caching** (`PageCaching=disabled` in each module section) and rely on a front cache for
-   anonymous traffic. Simple and correct; costs PHP time for signed-in visitors and cache misses.
-2. **Clear on every node after an edit.** A small hook or job that, after editors work, removes the module cache
-   files on all nodes (`find kernel/*/cache kernel/*/*/cache -type f -name '*.cache' -delete` run on each node over
-   SSH, or a timer every few minutes on each node that deletes cache files older than N minutes). Bounded staleness
-   with little effort.
-3. **Route the admin to one node and expire caches elsewhere by age.** Editors always see their own changes
-   immediately; other nodes run a timer that removes module cache files older than, say, 5 minutes.
-4. **Do not put the caches on NFS** to "share" them: the cache files are written in place without locks, every read
-   becomes a network round trip, and an NFS stall stops page rendering.
+- **TTL.** A cache file older than `TTL` seconds counts as missing: `eZPBFile::file_exists()` and
+  `eZCacheFile::exists()` report it as absent and remove it, so the page is rendered and stored again.
+- **Generation stamp.** When a request removes a module view cache file (through `eZPBFile::unlink()` or
+  `eZCacheFile::delete()`), it raises a counter in the database table `eZModuleCache_Generation` once, just before
+  the kernel closes its database connection. The removal counts even when this node did not hold the file, because
+  another node may. At the start of every web request each node compares the counter with the value it saw last
+  (`var/cache/modulecache-generation`, local to the node). When they differ, the node removes all its module view
+  cache files and its site page cache files (`var/cache/classes/site-*.php`), then remembers the new value. This
+  includes the node that made the edit: an edit does not always name every cache file it makes stale (a list
+  showing the article, a menu box), so every node starts from empty caches.
+- **Readers.** Module code reads the cache files through `eZPBFile::file_exists()` and `eZModuleCache::resolve()`,
+  so the TTL applies to all of them, including the article view and print pages, the small article list, the poll
+  vote box and the news feed headlines. Files that versions before the move to `var/cache/` left in
+  `kernel/<module>/cache/` are no longer read and can be removed. The poll and trade admin screens raise the stamp
+  for every edit as well.
+- **Cost.** One single-row `SELECT` per request and one small file read. The table is created by the first request
+  of an upgraded site; new installations get it from the schema.
 
-Always exclude `kernel/*/cache/` and `kernel/*/*/cache/` from code deployments, so a deploy neither ships one node's
-caches to another nor deletes them mid-request.
+What this means per topology:
+
+| Topology | Effect |
+|---|---|
+| Active/passive, SQLite per node | edits happen on the primary; the backup's database does not have them anyway. After re-seeding the backup its counter differs from the one it saw, so its caches are cleared at its first request |
+| Active/passive, shared database | the backup sees the counter the primary raised and clears its caches at its first request after taking over |
+| Active/active, shared database | every node clears its caches at its next request after an edit on any node |
+
+**What remains.** A request that rendered a page from the old data while the edit was being saved can store that
+page after the other nodes have cleared their caches; it is served until `TTL` expires. Keep `TTL` short (the
+default hour, or minutes on busy editorial sites) when that matters. With `ClusterInvalidation=disabled`, or on
+sites older than 2.4.0.8, caches are removed only on the node that handled the edit; then either disable
+`PageCaching` and rely on a front cache, or remove the files on every node after edits
+(`find var/cache/*/cache var/cache/*/user/cache -type f -delete` on each node).
+
+Do not put the caches on NFS to "share" them: the cache files are written in place without locks, every read
+becomes a network round trip, and an NFS stall stops page rendering. Exclude `var/` (which holds them) from code
+deployments, so a deploy neither ships one node's caches to another nor deletes them mid-request.
 
 ## 4. INI and class caches
 
@@ -202,8 +227,8 @@ under `var/site/storage/` can be cached much longer at the CDN; set their `Cache
 |---|---|---|
 | Browser | `max-age` | `AnonymousCacheMaxAge` (anonymous only) |
 | Front cache / CDN | TTL from origin, or purge | `AnonymousCacheMaxAge`, or until purged |
-| Site page cache (per node) | time only | `SiteCacheTimeout` minutes |
-| Module view caches (per node) | deletion on the editing node | unbounded on other nodes unless cleared (section 3) |
+| Site page cache (per node) | time; cleared with the module view caches when the generation stamp changes (2.4.0.8) | `SiteCacheTimeout` minutes |
+| Module view caches (per node) | deletion on the editing node; generation stamp on the other nodes (2.4.0.8) | the next request on each node, at most `[ModuleCache] TTL` (section 3) |
 
 ## Related
 

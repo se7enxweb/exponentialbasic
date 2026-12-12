@@ -653,6 +653,16 @@ try
             $SiteCache = "disabled";
         }
 
+        // The site page cache is shared by every visitor and keyed only by
+        // the address, so it may only hold and serve anonymous pages. A
+        // signed-in visitor (or one with a session) neither reads it, which
+        // would show them the anonymous login box, nor writes it, which
+        // would show their page to everyone else.
+        if ( self::visitorHasSession( $user ) )
+        {
+            $SiteCache = "disabled";
+        }
+
         //This is horrible!!
         if ( $_SERVER['REQUEST_METHOD'] == "POST" ||
             $url_array[1] == "forum" ||
@@ -814,7 +824,10 @@ try
             // Only a successful page is stored: an error page or a redirect
             // would otherwise be replayed for the whole cache lifetime.
             $siteCacheStatus = http_response_code();
-            if ( $StoreSiteCache == true && ( $siteCacheStatus === false || $siteCacheStatus == 200 ) )
+            // Nor a page whose request started a session or set a cookie
+            // (signed in while rendering): it belongs to that visitor only.
+            if ( $StoreSiteCache == true && ( $siteCacheStatus === false || $siteCacheStatus == 200 ) &&
+                 !self::visitorHasSession() && !self::responseSetsCookie() )
             {
                 $cacheDir = dirname( $SiteCacheFile );
                 if ( ! is_dir( $cacheDir ) )
@@ -1828,6 +1841,46 @@ $ini = eZINI::instance();
     }
 
     /**
+     * Whether this visitor has a session of their own: signed in, or carrying
+     * a session or auto-login cookie, or given a session by this request.
+     *
+     * Such a visitor's page may show who they are (the login box, the
+     * cart), so it is never taken from or written to a cache shared with
+     * anonymous visitors: neither the site page cache (site.ini [site]
+     * SiteCache) nor a shared HTTP cache.
+     *
+     * @param eZUser|false|null $user The current user, if already known
+     * @return bool
+     */
+    public static function visitorHasSession( $user = null )
+    {
+        if ( $user === null && isset( $GLOBALS['eZCurrentUserObject'] ) )
+            $user = $GLOBALS['eZCurrentUserObject'];
+        if ( $user instanceof eZUser && $user->id() )
+            return true;
+
+        $session = isset( $GLOBALS['eZSessionObject'] ) ? $GLOBALS['eZSessionObject'] : null;
+        return ( $session instanceof eZSession && $session->isStored() ) ||
+               isset( $_COOKIE['eZSessionCookie'] ) ||
+               isset( $_COOKIE['eZUser_AutoCookieLogin'] );
+    }
+
+    /**
+     * Whether the response so far sets a cookie.
+     *
+     * @return bool
+     */
+    public static function responseSetsCookie()
+    {
+        foreach ( headers_list() as $header )
+        {
+            if ( stripos( $header, 'Set-Cookie:' ) === 0 )
+                return true;
+        }
+        return false;
+    }
+
+    /**
      * Replaces the no-cache headers sent at the start of the request once the
      * page is rendered and it is known whether the visitor has a session.
      *
@@ -1843,10 +1896,7 @@ $ini = eZINI::instance();
         if ( headers_sent() )
             return;
 
-        $session = isset( $GLOBALS['eZSessionObject'] ) ? $GLOBALS['eZSessionObject'] : null;
-        if ( ( $session instanceof eZSession && $session->isStored() ) ||
-             isset( $_COOKIE['eZSessionCookie'] ) ||
-             isset( $_COOKIE['eZUser_AutoCookieLogin'] ) )
+        if ( self::visitorHasSession() )
         {
             header( 'Cache-Control: private, no-cache, must-revalidate' );
             return;

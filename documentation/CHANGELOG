@@ -1,6 +1,15 @@
 Exponential Basic changelog:
 ---------------------
 
+Unreleased
+---------------------------
+
+- Fixed: the site page cache (site.ini [site] SiteCache=enabled) no longer shows a signed-in visitor the
+  anonymous page, with its login box, nor an anonymous visitor a signed-in page. Only anonymous visitors
+  without a session read and write it: a visitor who is signed in, or carries a session or auto-login
+  cookie, gets the page rendered for them, and a page that starts a session or sets a cookie is not
+  stored. The new ezpbKernelWeb::visitorHasSession() is the one test, also used for the HTTP cache headers.
+
 Changes from 2.4.0.5 to 2.4.0.6
 ---------------------------
 

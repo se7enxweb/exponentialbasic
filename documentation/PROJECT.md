@@ -13,6 +13,9 @@ For information about how to translate Exponential Basic consult the file [TRANS
 
 For installation information consult the file [INSTALL.txt](INSTALL.txt)
 
+For running Exponential Basic on more than one server (clustering, replication, load balancing, backups and
+disaster recovery) consult the [clustering documentation](clustering/README.md).
+
 NOTE: There are structural changes in the database that might make your old articles unavailable when you upgrade. 
 There are some SQL sentences in the [SQL_UPDATES](SQL_UPDATES) file to fix this. To fix please read the comments.
 

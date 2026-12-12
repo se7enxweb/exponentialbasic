@@ -180,6 +180,12 @@ Further documentation can be read from the [documentation](https://github.com/se
 
 More information can be found at our [project website](https://basic.exponential.earth)
 
+## Clustering and high availability
+
+Running Exponential Basic on more than one server (load balancers, SQLite with Litestream, shared files over NFS,
+MySQL/MariaDB and PostgreSQL clusters, deployment, operations and disaster recovery) is documented in
+[documentation/clustering](documentation/clustering/README.md).
+
 Older documentation on the core of our framework design fundamentals should be studied at the [Older v2 Era Documentation @ Wayback Machine](http://web.archive.org/web/20060901154601/http://doc22.ez.no/)
 
 This includes the following key documentation (from the above doc link archive):

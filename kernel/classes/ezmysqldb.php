@@ -150,12 +150,8 @@ class eZMySQLDB
         if ( $debug == true )
         {
             echo "Executing SQL: $sql<hr>";
-            $result = mysqli_query( $this->Database, $sql );
         }
-        else
-        {
-            $result = mysqli_query( $this->Database, $sql );
-        }
+        $result = $this->execute( $sql );
 
         $GLOBALS['_db_query_ms'] = ( $GLOBALS['_db_query_ms'] ?? 0.0 ) + ( hrtime( true ) - $_t ) / 1e6;
 
@@ -187,6 +183,61 @@ class eZMySQLDB
             return false;
         }
         mysqli_free_result( $result );
+    }
+
+    /*!
+      \private
+      Runs one statement and returns mysqli_query()'s result.
+
+      The kernel was written for MySQL without strict mode, which stores an
+      empty string given for a number as 0. MySQL 5.7+ and MariaDB 10.2+ run
+      in strict mode by default (STRICT_TRANS_TABLES) and refuse such a
+      statement with error 1366 ("Incorrect integer value: ''"). Only then the
+      statement is run once more with strict mode switched off for that one
+      statement, which stores 0 as MySQL always did; every other statement
+      keeps the server's mode. The statement is logged as a warning, so the
+      code that sends it can be found and corrected.
+    */
+    private function execute( $sql )
+    {
+        try
+        {
+            $result = mysqli_query( $this->Database, $sql );
+            if ( $result !== false || !eZMySQLDB::isEmptyNumberError( mysqli_errno( $this->Database ), mysqli_error( $this->Database ) ) )
+                return $result;
+        }
+        catch ( \mysqli_sql_exception $e )
+        {
+            if ( !eZMySQLDB::isEmptyNumberError( $e->getCode(), $e->getMessage() ) )
+                throw $e;
+        }
+
+        $mode = mysqli_query( $this->Database, "SELECT @@SESSION.sql_mode" );
+        $mode = $mode ? mysqli_fetch_row( $mode )[0] : "";
+        $relaxed = implode( ",", array_diff( explode( ",", $mode ), array( "STRICT_TRANS_TABLES", "STRICT_ALL_TABLES" ) ) );
+        mysqli_query( $this->Database, "SET SESSION sql_mode='" . mysqli_real_escape_string( $this->Database, $relaxed ) . "'" );
+        try
+        {
+            $result = mysqli_query( $this->Database, $sql );
+        }
+        finally
+        {
+            mysqli_query( $this->Database, "SET SESSION sql_mode='" . mysqli_real_escape_string( $this->Database, $mode ) . "'" );
+        }
+        if ( class_exists( "eZPBLog" ) )
+            eZPBLog::writeWarning( "eZMySQLDB: empty string stored as 0 in a numeric column: " . substr( preg_replace( '/\s+/', ' ', $sql ), 0, 300 ) );
+        return $result;
+    }
+
+    /*!
+      \static
+      Whether a MySQL error is strict mode refusing an empty string where a
+      number is expected (error 1366 with the value '').
+    */
+    static function isEmptyNumberError( $number, $message )
+    {
+        return (int) $number == 1366 &&
+               preg_match( "/^Incorrect (integer|decimal|double) value: '' for column/", (string) $message );
     }
 
     /*!

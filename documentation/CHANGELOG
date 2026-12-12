@@ -1,6 +1,33 @@
 Exponential Basic changelog:
 ---------------------
 
+Changes from 2.4.0.7 to 2.4.0.8
+---------------------------
+
+- Fixed: PostgreSQL runs with its default settings: escapeString() uses pg_escape_string(); every driver
+  has limitSQL( $limit, $offset ) writing LIMIT <count> OFFSET <offset>, used by the drivers' Limit/Offset
+  parameters and the nine module queries that wrote LIMIT <offset>, <count>; an empty string where a number
+  is expected is read as 0 as on MySQL; queries that grouped, ordered a SELECT DISTINCT or used HAVING the
+  MySQL way are standard SQL; the connection string quotes its values.
+- Fixed: the MySQL/MariaDB driver connects to site.ini [site] Port (or Server=host:port) and through
+  MySQLSocket, passed to mysqli_real_connect(); a failed attempt no longer throws, so the retries run.
+- Fixed: a missing SQLite database file stops the site with "Database not available" (503) and logs the
+  path, instead of creating an empty database; [site] DatabaseSQLiteCreate=enabled creates it for an
+  installation. DatabaseSQLitePath without a trailing slash is joined with one.
+- Added: site.ini [ModuleCache] TTL (default 3600 seconds) expires module view caches, and
+  [ModuleCache] ClusterInvalidation (default enabled) clears them and the site page cache on every node
+  sharing the database after an edit, through a generation stamp in eZModuleCache_Generation checked once
+  per request.
+- Fixed: article, poll and news feed caches are read from var/cache/<module>/ where they are written; the
+  poll and trade admin screens remove their caches again.
+- Added: PostgreSQL schema for every module and default content (data_postgresql.sql), generated from the
+  MySQL files by bin/shell/php/mysqltopostgresql.php.
+- Fixed: the MySQL schema of eZLink_Link; the default content loads in MySQL's strict mode.
+- Added: PHPUnit tests (vendor/bin/phpunit, tests/README.md) for SQLite, MySQL/MariaDB and PostgreSQL.
+- Updated: the clustering documentation and README describe the fixes and the PostgreSQL installation.
+- Updated: version 2.4.0.8 in lib/version.php, kernel/classes/ezpublish.php, kernel/classes/ezinfo.php
+  and documentation/ABOUT.md.
+
 Changes from 2.4.0.6 to 2.4.0.7
 ---------------------------
 

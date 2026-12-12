@@ -148,16 +148,16 @@ class eZGroupEvent
                               RecurFreq, RepeatForever, RepeatTimes, RepeatUntilDate,
                               RecurFinishDate, EMailNotice, IsPrivate, Priority, EventTypeID, GroupID)
                       VALUES
-                             ('$this->ID', '$Name', '$Description', '$this->Date', '$this->Duration',
-                              '$this->Url', '$this->Status', '$this->Location',
-                              '$this->EventAlarmNotice', '$this->EventCategoryID',
-                              '$this->IsRecurring', '$recurExceptions',
+                             ('" . (int) $this->ID . "', '$Name', '$Description', '$this->Date', '$this->Duration',
+                              '$this->Url', '" . (int) $this->Status . "', '$this->Location',
+                              '" . (int) $this->EventAlarmNotice . "', '" . (int) $this->EventCategoryID . "',
+                              '" . (int) $this->IsRecurring . "', '$recurExceptions',
                               '$this->RecurDay', '$this->RecurMonthlyType',
                               '$this->RecurMonthlyTypeInfo', '$this->RecurType',
-                              '$this->RecurFreq', '$this->RepeatForever', '$this->RepeatTimes',
+                              '" . (int) $this->RecurFreq . "', '" . (int) $this->RepeatForever . "', '" . (int) $this->RepeatTimes . "',
                               '$this->RepeatUntilDate', '$this->RecurFinishDate',
-                              '$this->EMailNotice', '$this->IsPrivate', '$this->Priority',
-                              '$this->EventTypeID', '$this->GroupID')";
+                              '" . (int) $this->EMailNotice . "', '" . (int) $this->IsPrivate . "', '" . (int) $this->Priority . "',
+                              '" . (int) $this->EventTypeID . "', '" . (int) $this->GroupID . "')";
 
 	          $this->Database->query( $query );
         }
@@ -169,26 +169,26 @@ class eZGroupEvent
                              Date='$this->Date',
                              Duration='$this->Duration',
                              Url='$this->Url',
-                             Status='$this->Status',
+                             Status='" . (int) $this->Status . "',
                              Location='$this->Location',
-                             EventAlarmNotice='$this->EventAlarmNotice',
-                             EventCategoryID='$this->EventCategoryID',
-                             IsRecurring='$this->IsRecurring',
+                             EventAlarmNotice='" . (int) $this->EventAlarmNotice . "',
+                             EventCategoryID='" . (int) $this->EventCategoryID . "',
+                             IsRecurring='" . (int) $this->IsRecurring . "',
                              RecurExceptions='$recurExceptions',
                              RecurDay='$this->RecurDay',
                              RecurMonthlyType='$this->RecurMonthlyType',
                              RecurMonthlyTypeInfo='$this->RecurMonthlyTypeInfo',
                              RecurType='$this->RecurType',
-                             RecurFreq='$this->RecurFreq',
-                             RepeatForever='$this->RepeatForever',
-                             RepeatTimes='$this->RepeatTimes',
+                             RecurFreq='" . (int) $this->RecurFreq . "',
+                             RepeatForever='" . (int) $this->RepeatForever . "',
+                             RepeatTimes='" . (int) $this->RepeatTimes . "',
                              RepeatUntilDate='$this->RepeatUntilDate',     
                              RecurFinishDate='$this->RecurFinishDate',                            
-                             EMailNotice='$this->EMailNotice',
-                             IsPrivate='$this->IsPrivate',
-                             Priority='$this->Priority',
-                             EventTypeID='$this->EventTypeID',
-                             GroupID='$this->GroupID'
+                             EMailNotice='" . (int) $this->EMailNotice . "',
+                             IsPrivate='" . (int) $this->IsPrivate . "',
+                             Priority='" . (int) $this->Priority . "',
+                             EventTypeID='" . (int) $this->EventTypeID . "',
+                             GroupID='" . (int) $this->GroupID . "'
                              WHERE ID='$this->ID'";
 
 	          $this->Database->query( $query );
@@ -1486,7 +1486,7 @@ class eZGroupEvent
     //print("INSERT INTO eZGroupEventCalendar_EventFileLink 	 
   	 
         $res = $db->query( "INSERT INTO eZGroupEventCalendar_EventFileLink 	 
-                         ( ID, EventID, FileID, Created ) VALUES ( '$nextID', '$this->ID', '$fileID', '$timeStamp' )" ); 	 
+                         ( ID, EventID, FileID, Created ) VALUES ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $fileID . "', '" . (int) $timeStamp . "' )" ); 	 
   	 
         $db->unlock(); 	 
   	 
@@ -1550,7 +1550,7 @@ class eZGroupEvent
             $res = $db->query( "INSERT INTO eZGroupEventCalendar_EventForumLink
                                 ( ID, EventID, ForumID )
                                 VALUES
-                                ( '$nextID', '$this->ID', '$forumID' )" );
+                                ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $forumID . "' )" );
             $db->unlock();
             if ( $res == false )
 	      $db->rollback( );

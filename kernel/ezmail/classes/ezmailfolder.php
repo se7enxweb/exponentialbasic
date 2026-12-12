@@ -94,11 +94,11 @@ class eZMailFolder
 
             $result = $db->query( "INSERT INTO eZMail_Folder (ID, UserID, ParentID, Name, FolderType )
                                  VALUES (
-                                 '$nextID',
-		                         '$this->UserID',
-		                         '$this->ParentID',
+                                 '" . (int) $nextID . "',
+		                         '" . (int) $this->UserID . "',
+		                         '" . (int) $this->ParentID . "',
                                  '$name',
-                                 '$this->FolderType' )
+                                 '" . (int) $this->FolderType . "' )
                                  " );
             $db->unlock();
 			$this->ID = $nextID;
@@ -107,10 +107,10 @@ class eZMailFolder
         else
         {
             $result = $db->query( "UPDATE eZMail_Folder SET
-		                         UserID='$this->UserID',
-		                         ParentID='$this->ParentID',
+		                         UserID='" . (int) $this->UserID . "',
+		                         ParentID='" . (int) $this->ParentID . "',
                                  Name='$name',
-                                 FolderType='$this->FolderType'
+                                 FolderType='" . (int) $this->FolderType . "'
                                  WHERE ID='$this->ID'
                                  " );
         }
@@ -254,7 +254,7 @@ class eZMailFolder
            $results[] = $db->query( "DELETE FROM eZMail_MailFolderLink WHERE MailID='$mail'" );
 
        $query = "INSERT INTO eZMail_MailFolderLink ( FolderID, MailID ) VALUES
-                       ( '$this->ID', '$mail' )";
+                       ( '" . (int) $this->ID . "', '" . (int) $mail . "' )";
 
        $results[] = $db->query( $query );
        $res = in_array( false, $results ) ? false : true;
@@ -518,9 +518,9 @@ class eZMailFolder
 
         $result = $db->query( "INSERT INTO eZMail_Folder (ID, FolderType, UserID, ParentID, Name )
                    VALUES (
-                          '$nextID',
-                          '$specialType',
-                          '$userid',
+                          '" . (int) $nextID . "',
+                          '" . (int) $specialType . "',
+                          '" . (int) $userid . "',
                           '0',
                           '$folderName' )
                      " );

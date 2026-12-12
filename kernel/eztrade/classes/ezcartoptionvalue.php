@@ -74,7 +74,7 @@ class eZCartOptionValue
 
             $res = $db->query( "INSERT INTO eZTrade_CartOptionValue
                              ( ID, CartItemID, OptionID, RemoteID, OptionValueID, Count )
-                             VALUES ( '$nextID','$this->CartItemID','$this->OptionID','$this->RemoteID','$this->OptionValueID', '$this->Count' )
+                             VALUES ( '" . (int) $nextID . "','" . (int) $this->CartItemID . "','" . (int) $this->OptionID . "','$this->RemoteID','" . (int) $this->OptionValueID . "', '" . (int) $this->Count . "' )
                              " );
             $db->unlock();
 
@@ -83,10 +83,10 @@ class eZCartOptionValue
         else
         {
             $res = $db->query( "UPDATE eZTrade_CartOptionValue SET
-		                         CartItemID='$this->CartItemID',
-		                         OptionID='$this->OptionID',
-		                         OptionValueID='$this->OptionValueID',
-		                         Count='$this->Count'
+		                         CartItemID='" . (int) $this->CartItemID . "',
+		                         OptionID='" . (int) $this->OptionID . "',
+		                         OptionValueID='" . (int) $this->OptionValueID . "',
+		                         Count='" . (int) $this->Count . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

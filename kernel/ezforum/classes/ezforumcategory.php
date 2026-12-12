@@ -72,11 +72,11 @@ class eZForumCategory
             $res = $db->query( "INSERT INTO eZForum_Category
                          ( ID,  Name, Description, IsPrivate, SectionID )
                          VALUES
-                         ( '$nextID',
+                         ( '" . (int) $nextID . "',
                            '$name',
                            '$description',
-                           '$this->IsPrivate',
-                           '$this->SectionID')" );
+                           '" . (int) $this->IsPrivate . "',
+                           '" . (int) $this->SectionID . "')" );
 
 			      $this->ID = $nextID;
         }
@@ -85,8 +85,8 @@ class eZForumCategory
             $res = $db->query( "UPDATE eZForum_Category SET
 		                         Name='$name',
 		                         Description='$description',
-		                         IsPrivate='$this->IsPrivate',
-                                 SectionID='$this->SectionID'
+		                         IsPrivate='" . (int) $this->IsPrivate . "',
+                                 SectionID='" . (int) $this->SectionID . "'
                                  WHERE ID='$this->ID'
                                  " );
         }
@@ -240,7 +240,7 @@ class eZForumCategory
                                eZForum_ForumCategoryLink
                                ( ID, CategoryID, ForumID )
                                VALUES
-                               ( '$nextID', '$this->ID', '$forumID' )" );
+                               ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $forumID . "' )" );
            $db->unlock();
 
            if ( $res == false )

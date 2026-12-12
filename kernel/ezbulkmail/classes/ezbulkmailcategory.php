@@ -75,9 +75,9 @@ class eZBulkMailCategory
             $result = $db->query( "INSERT INTO eZBulkMail_Category
                                 ( ID, Name, IsPublic, Description )
                                 VALUES
-                                ( '$nextID',
+                                ( '" . (int) $nextID . "',
                                   '$name',
-                                  '$this->IsPublic',
+                                  '" . (int) $this->IsPublic . "',
                                   '$description'
                                 ) " );
 			$this->ID = $nextID;
@@ -86,7 +86,7 @@ class eZBulkMailCategory
         {
             $result = $db->query( "UPDATE eZBulkMail_Category SET
 		                         Name='$name',
-                                 IsPublic='$this->IsPublic',
+                                 IsPublic='" . (int) $this->IsPublic . "',
                                  Description='$description'
                                  WHERE ID='$this->ID'" );
         }
@@ -280,7 +280,7 @@ class eZBulkMailCategory
         $result = $db->query( "INSERT INTO eZBulkMail_GroupCategoryLink
                                (CategoryID, GroupID)
                                VALUES
-                               ('$this->ID', '$groupID')" );
+                               ('" . (int) $this->ID . "', '" . (int) $groupID . "')" );
 
         if ( $result == false )
             $db->rollback( );
@@ -581,11 +581,11 @@ class eZBulkMailCategory
             $result = $db->query( "INSERT INTO eZBulkMail_CategoryDelay
                          ( ID, CategoryID, AddressID, Delay, MailID )
                          VALUES
-                         ( '$nextID',
-                           '$categoryID',
-                           '$addressID',
-                           '$delay',
-                           '$mailID') " );
+                         ( '" . (int) $nextID . "',
+                           '" . (int) $categoryID . "',
+                           '" . (int) $addressID . "',
+                           '" . (int) $delay . "',
+                           '" . (int) $mailID . "') " );
 
             $db->unlock();
             if ( $result == false )
@@ -606,11 +606,11 @@ class eZBulkMailCategory
             $result = $db->query( "INSERT INTO eZBulkMail_UserCategoryDelay
                          ( ID, CategoryID, UserID, Delay, MailID )
                          VALUES
-                         ( '$nextID',
-                           '$categoryID',
-                           '$userID',
-                           '$delay',
-                           '$mailID' ) " );
+                         ( '" . (int) $nextID . "',
+                           '" . (int) $categoryID . "',
+                           '" . (int) $userID . "',
+                           '" . (int) $delay . "',
+                           '" . (int) $mailID . "' ) " );
 
             $db->unlock();
             if ( $result == false )
@@ -637,7 +637,7 @@ class eZBulkMailCategory
             $result = $db->query( "INSERT INTO eZBulkMail_UserCategoryLink
                                    (CategoryID, UserID)
                                    VALUES
-                                   ('$categoryID', '$userID') " );
+                                   ('" . (int) $categoryID . "', '" . (int) $userID . "') " );
 
             if ( $result == false )
                 $db->rollback( );

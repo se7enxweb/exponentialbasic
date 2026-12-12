@@ -75,7 +75,7 @@ class eZGroupNoShow
         else
         {
             $this->Database->query( "UPDATE eZGroupEventCalendar_GroupNoShow SET
-									GroupID = '$this->GroupID'
+									GroupID = '" . (int) $this->GroupID . "'
 									WHERE ID='$this->ID'" );
         }
         

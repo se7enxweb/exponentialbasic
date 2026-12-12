@@ -72,9 +72,9 @@ class eZTopic
 	    $res = $db->query( "INSERT INTO eZArticle_Topic
 			 ( ID, Name, Created, Description )
 			 VALUES
-			 ( '$nextID',
+			 ( '" . (int) $nextID . "',
 				   '$name',
-			   '$timeStamp',
+			   '" . (int) $timeStamp . "',
 			   '$description' )
 		       " );
 

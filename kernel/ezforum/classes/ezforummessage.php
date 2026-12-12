@@ -121,19 +121,19 @@ class eZForumMessage
                                    PostingTime,
                                    UserName )
                                  VALUES
-                                 ( '$nextID',
-                                   '$this->ForumID',
+                                 ( '" . (int) $nextID . "',
+                                   '" . (int) $this->ForumID . "',
                                    '$topic',
                                    '$body',
-                                   '$this->UserID',
-                                   '$this->ParentID',
-                                   '$this->TreeID',
-                                   '$this->ThreadID',
-                                   '$this->Depth',
-                                   '$this->EmailNotice',
-                                   '$this->IsApproved',
-                                   '$this->IsTemporary',
-                                   '$timeStamp',
+                                   '" . (int) $this->UserID . "',
+                                   '" . (int) $this->ParentID . "',
+                                   '" . (int) $this->TreeID . "',
+                                   '" . (int) $this->ThreadID . "',
+                                   '" . (int) $this->Depth . "',
+                                   '" . (int) $this->EmailNotice . "',
+                                   '" . (int) $this->IsApproved . "',
+                                   '" . (int) $this->IsTemporary . "',
+                                   '" . (int) $timeStamp . "',
                                    '$this->UserName' )
                                  ";
 
@@ -189,19 +189,19 @@ class eZForumMessage
                                    PostingTime,
                                    UserName )
                                  VALUES
-                                 ( '$nextID',
-                                   '$this->ForumID',
+                                 ( '" . (int) $nextID . "',
+                                   '" . (int) $this->ForumID . "',
                                    '$topicSlash',
                                    '$bodySlash',
-                                   '$this->UserID',
-                                   '$this->ParentID',
-                                   '$this->TreeID',
-                                   '$this->ThreadID',
-                                   '$this->Depth',
-                                   '$this->EmailNotice',
-                                   '$this->IsApproved',
-                                   '$this->IsTemporary',
-                                   '$timeStamp',
+                                   '" . (int) $this->UserID . "',
+                                   '" . (int) $this->ParentID . "',
+                                   '" . (int) $this->TreeID . "',
+                                   '" . (int) $this->ThreadID . "',
+                                   '" . (int) $this->Depth . "',
+                                   '" . (int) $this->EmailNotice . "',
+                                   '" . (int) $this->IsApproved . "',
+                                   '" . (int) $this->IsTemporary . "',
+                                   '" . (int) $timeStamp . "',
                                    '$this->UserName' )
                                  " );
 					$this->ID = $nextID;
@@ -218,14 +218,14 @@ class eZForumMessage
             $topicSlash = $db->escapeString( $this->Topic );
 
             $res = $db->query( "UPDATE eZForum_Message SET
-		                         ForumID='$this->ForumID',
+		                         ForumID='" . (int) $this->ForumID . "',
 		                         Topic='$topicSlash',
 		                         Body='$bodySlash',
-		                         UserID='$this->UserID',
-		                         Parent='$this->ParentID',
-		                         EmailNotice='$this->EmailNotice',
-		                         IsApproved='$this->IsApproved',
-		                         IsTemporary='$this->IsTemporary',
+		                         UserID='" . (int) $this->UserID . "',
+		                         Parent='" . (int) $this->ParentID . "',
+		                         EmailNotice='" . (int) $this->EmailNotice . "',
+		                         IsApproved='" . (int) $this->IsApproved . "',
+		                         IsTemporary='" . (int) $this->IsTemporary . "',
                                  PostingTime=PostingTime,
                                  UserName='$this->UserName'
                                  WHERE ID='$this->ID'
@@ -441,13 +441,13 @@ class eZForumMessage
                         $wordFreq = ( $wordUsageCount + 1 )  / $messageCount;
 
                     // update word frequency
-                    $ret[] = $db->query( "UPDATE  eZForum_Word SET Frequency='$wordFreq' WHERE ID='$wordID'" );
+                    $ret[] = $db->query( "UPDATE  eZForum_Word SET Frequency='" . (float) $wordFreq . "' WHERE ID='$wordID'" );
 
 
                     $ret[] = $db->query( "INSERT INTO eZForum_MessageWordLink ( MessageID, WordID, Frequency ) VALUES
-                                      ( '$this->ID',
-                                        '$wordID',
-                                        '$freq' )" );
+                                      ( '" . (int) $this->ID . "',
+                                        '" . (int) $wordID . "',
+                                        '" . (float) $freq . "' )" );
                 }
                 else
                 {
@@ -460,15 +460,15 @@ class eZForumMessage
                     // new word, create word
                     $nextID = $db->nextID( "eZForum_Word", "ID" );
                     $ret[] = $db->query( "INSERT INTO eZForum_Word ( ID, Word, Frequency ) VALUES
-                                      ( '$nextID',
+                                      ( '" . (int) $nextID . "',
                                         '$indexWord',
-                                        '$wordFreq' )" );
+                                        '" . (float) $wordFreq . "' )" );
                     $db->unlock();
 
                     $ret[] = $db->query( "INSERT INTO eZForum_MessageWordLink ( MessageID, WordID, Frequency ) VALUES
-                                      ( '$this->ID',
-                                        '$nextID',
-                                        '$freq' )" );
+                                      ( '" . (int) $this->ID . "',
+                                        '" . (int) $nextID . "',
+                                        '" . (float) $freq . "' )" );
 
                 }
             }

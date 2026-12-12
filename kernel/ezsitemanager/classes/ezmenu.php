@@ -80,11 +80,11 @@ class eZMenu
             $query = "INSERT INTO eZSiteManager_Menu
                       ( ID, Name, Link, Type, ParentID )
                       VALUES
-                      ( '$nextID',
+                      ( '" . (int) $nextID . "',
                         '$name',
                         '$link',
-                        '$this->Type',
-                        '$this->ParentID'
+                        '" . (int) $this->Type . "',
+                        '" . (int) $this->ParentID . "'
                          )
                      ";
 
@@ -97,8 +97,8 @@ class eZMenu
             $res = $db->query( "UPDATE eZSiteManager_Menu SET
                                      Name='$name',
                                      Link='$link',
-                                     Type='$this->Type',
-                                     ParentID='$this->ParentID'
+                                     Type='" . (int) $this->Type . "',
+                                     ParentID='" . (int) $this->ParentID . "'
                                      WHERE ID='$this->ID'" );
         }
         $db->unlock();

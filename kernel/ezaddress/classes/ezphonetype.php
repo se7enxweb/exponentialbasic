@@ -81,9 +81,9 @@ class eZPhoneType
 
             $result = $db->query( "INSERT INTO eZAddress_PhoneType
                          ( ID, Name, ListOrder )
-                         VALUES ( '$nextID',
+                         VALUES ( '" . (int) $nextID . "',
                                   '$name',
-                                  '$this->ListOrder') " );
+                                  '" . (int) $this->ListOrder . "') " );
 
             $db->unlock();
 			$this->ID = $nextID;
@@ -91,7 +91,7 @@ class eZPhoneType
         }
         else
         {
-            $result = $db->query( "UPDATE eZAddress_PhoneType set Name='$name', ListOrder='$this->ListOrder' WHERE ID='$this->ID'" );
+            $result = $db->query( "UPDATE eZAddress_PhoneType set Name='$name', ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$this->ID'" );
         }
         
 
@@ -262,8 +262,8 @@ class eZPhoneType
         $listid = $qry[$db->fieldName("ID")];
 
         $db->begin();
-        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
     }
 
@@ -280,8 +280,8 @@ class eZPhoneType
         $listid = $qry[$db->fieldName("ID")];
 
         $db->begin();
-        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZAddress_PhoneType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
     }
 

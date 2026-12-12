@@ -85,12 +85,12 @@ class eZVoucherUsed
             $res = $db->query( "INSERT INTO eZTrade_VoucherUsed
                       ( ID, Used, Price, VoucherID, OrderID, UserID )
                       VALUES
-                      ( '$nextID',
-                        '$timeStamp',
-                        '$this->Price',
-                        '$this->VoucherID',
-                        '$this->OrderID',
-                        '$this->UserID'
+                      ( '" . (int) $nextID . "',
+                        '" . (int) $timeStamp . "',
+                        '" . (float) $this->Price . "',
+                        '" . (int) $this->VoucherID . "',
+                        '" . (int) $this->OrderID . "',
+                        '" . (int) $this->UserID . "'
                             )" );
 
 			$this->ID = $nextID;
@@ -99,10 +99,10 @@ class eZVoucherUsed
         {
             $res = $db->query( "UPDATE eZTrade_VoucherUsed SET
                                      Used=Used,
-                                     Price='$this->Price',
-                                     VoucherID='$this->VoucherID',
-                                     OrderID='$this->OrderID',
-                                     UserID='$this->UserID'
+                                     Price='" . (float) $this->Price . "',
+                                     VoucherID='" . (int) $this->VoucherID . "',
+                                     OrderID='" . (int) $this->OrderID . "',
+                                     UserID='" . (int) $this->UserID . "'
                                      WHERE ID='$this->ID'" );
         }
         $db->unlock();

@@ -75,10 +75,10 @@ class eZPollChoice
             
             $res = $db->query( "INSERT INTO eZPoll_PollChoice
             ( ID, Name, PollID, Offs ) VALUES
-            ( '$nextID',
+            ( '" . (int) $nextID . "',
               '$name',
-              '$this->PollID',
-              '$this->Offset' ) ");
+              '" . (int) $this->PollID . "',
+              '" . (int) $this->Offset . "' ) ");
 
 			$this->ID = $nextID;
         }
@@ -86,7 +86,7 @@ class eZPollChoice
         {
             $res = $db->query( "UPDATE eZPoll_PollChoice SET
                                  Name='$name',
-                                 Offs='$this->Offset' WHERE ID='$this->ID'" );
+                                 Offs='" . (int) $this->Offset . "' WHERE ID='$this->ID'" );
         }
 
         $db->unlock();

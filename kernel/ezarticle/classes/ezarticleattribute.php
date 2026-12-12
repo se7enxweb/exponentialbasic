@@ -90,11 +90,11 @@ class eZArticleAttribute
             $res = $db->query( "INSERT INTO eZArticle_Attribute
                          ( ID, Name, TypeID, Placement, Created )
                          VALUES
-                         ( '$nextID',
+                         ( '" . (int) $nextID . "',
                           '$name',
-		                  '$this->TypeID',
-		                  '$place',
-                          '$timeStamp' )" );
+		                  '" . (int) $this->TypeID . "',
+		                  '" . (int) $place . "',
+                          '" . (int) $timeStamp . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -102,7 +102,7 @@ class eZArticleAttribute
         {
             $res = $db->query( "UPDATE eZArticle_Attribute SET
 		                        Name='$name',
-		                        TypeID='$this->TypeID' WHERE ID='$this->ID'" );
+		                        TypeID='" . (int) $this->TypeID . "' WHERE ID='$this->ID'" );
         }
 
 
@@ -283,9 +283,9 @@ class eZArticleAttribute
                $res = $db->query( "INSERT INTO eZArticle_AttributeValue
                                    ( ID, ArticleID, AttributeID, Value )
                                    VALUES
-                                   ( '$nextID',
-                                      '$articleID',
-                                      '$this->ID',
+                                   ( '" . (int) $nextID . "',
+                                      '" . (int) $articleID . "',
+                                      '" . (int) $this->ID . "',
                                       '$value' )" );
            }
 
@@ -361,8 +361,8 @@ class eZArticleAttribute
             $listid = $qry[$db->fieldName("ID")];
         }
 
-        $db->query( "UPDATE eZArticle_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $db->query( "UPDATE eZArticle_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $db->query( "UPDATE eZArticle_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $db->query( "UPDATE eZArticle_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
     }
 
     /*!
@@ -396,8 +396,8 @@ class eZArticleAttribute
             $listid = $qry[$db->fieldName("ID")];
         }
 
-        $db->query( "UPDATE eZArticle_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $db->query( "UPDATE eZArticle_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $db->query( "UPDATE eZArticle_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $db->query( "UPDATE eZArticle_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
     }
 
 

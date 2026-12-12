@@ -77,8 +77,8 @@ class eZOrderOptionValue
 		                         RemoteID,
 		                         ValueName )
                                VALUES
-                               ( '$nextID',
-		                         '$this->OrderItemID',
+                               ( '" . (int) $nextID . "',
+		                         '" . (int) $this->OrderItemID . "',
 		                         '$this->OptionName',
 		                         '$this->RemoteID',
 		                         '$this->ValueName' )" );
@@ -89,7 +89,7 @@ class eZOrderOptionValue
         else
         {
             $ret[] = $db->query( "UPDATE eZTrade_OrderOptionValue SET
-		                         OrderItemID='$this->OrderItemID',
+		                         OrderItemID='" . (int) $this->OrderItemID . "',
 		                         OptionName='$this->OptionName',
 		                         RemoteID='$this->RemoteID',
 		                         ValueName='$this->ValueName'

@@ -95,17 +95,17 @@ class eZWishList
             $res = $db->query( "INSERT INTO eZTrade_WishList
                                   ( ID, UserID, IsPublic )
                                   VALUES
-                                  ( '$nextID',
-                                    '$this->UserID',
-                                    '$this->IsPublic' )" );
+                                  ( '" . (int) $nextID . "',
+                                    '" . (int) $this->UserID . "',
+                                    '" . (int) $this->IsPublic . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
         else
         {
             $res = $db->query( "UPDATE eZTrade_WishList SET
-		                         UserID='$this->UserID',
-		                         IsPublic='$this->IsPublic'
+		                         UserID='" . (int) $this->UserID . "',
+		                         IsPublic='" . (int) $this->IsPublic . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

@@ -80,12 +80,12 @@ class eZOrderStatus
                       Comment,
                       OrderID)
                       VALUES
-                      ('$nextID',
-                      '$this->StatusID',
-                      '$timestamp',
-                      '$this->AdminID',
+                      ('" . (int) $nextID . "',
+                      '" . (int) $this->StatusID . "',
+                      '" . (int) $timestamp . "',
+                      '" . (int) $this->AdminID . "',
                       '$this->Comment',
-                      '$this->OrderID')";
+                      '" . (int) $this->OrderID . "')";
 
             $ret[] = $db->query( $query );
             $db->unlock();
@@ -94,11 +94,11 @@ class eZOrderStatus
         else
         {
             $ret[] = $db->query( "UPDATE eZTrade_OrderStatus SET
-		                          StatusID='$this->StatusID',
-                                  Altered='$timestamp',
-		                          AdminID='$this->AdminID',
+		                          StatusID='" . (int) $this->StatusID . "',
+                                  Altered='" . (int) $timestamp . "',
+		                          AdminID='" . (int) $this->AdminID . "',
 		                          Comment='$this->Comment',
-		                          OrderID='$this->OrderID'
+		                          OrderID='" . (int) $this->OrderID . "'
                                   WHERE ID='$this->ID'
                                  " );
         }

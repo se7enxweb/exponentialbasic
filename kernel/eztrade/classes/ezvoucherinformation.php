@@ -99,19 +99,19 @@ class eZVoucherInformation
             $res = $db->query( "INSERT INTO eZTrade_VoucherInformation
                       ( ID, VoucherID, OnlineID, ToAddressID, FromAddressID, Description, PreOrderID, MailMethod, FromName, ToName, FromOnlineID, Price, ProductID )
                       VALUES
-                      ( '$nextID',
-                        '$this->VoucherID',
-                        '$this->OnlineID',
-                        '$this->ToAddressID',
-                        '$this->FromAddressID',
+                      ( '" . (int) $nextID . "',
+                        '" . (int) $this->VoucherID . "',
+                        '" . (int) $this->OnlineID . "',
+                        '" . (int) $this->ToAddressID . "',
+                        '" . (int) $this->FromAddressID . "',
                         '$description',
-                        '$this->PreOrderID',
-                        '$this->MailMethod',
+                        '" . (int) $this->PreOrderID . "',
+                        '" . (int) $this->MailMethod . "',
                         '$fromName',
                         '$toName',
-                        '$this->FromOnlineID',
-                        '$this->Price',
-                        '$this->ProductID'
+                        '" . (int) $this->FromOnlineID . "',
+                        '" . (int) $this->Price . "',
+                        '" . (int) $this->ProductID . "'
                          )
                      " );
 
@@ -120,18 +120,18 @@ class eZVoucherInformation
         elseif ( is_numeric( $this->ID ) )
         {
             $res = $db->query( "UPDATE eZTrade_VoucherInformation SET
-                                     VoucherID='$this->VoucherID',
-                                     OnlineID='$this->OnlineID',
-                                     ToAddressID='$this->ToAddressID',
-                                     FromAddressID='$this->FromAddressID',
+                                     VoucherID='" . (int) $this->VoucherID . "',
+                                     OnlineID='" . (int) $this->OnlineID . "',
+                                     ToAddressID='" . (int) $this->ToAddressID . "',
+                                     FromAddressID='" . (int) $this->FromAddressID . "',
                                      Description='$description',
-                                     PreOrderID='$this->PreOrderID',
-                                     MailMethod='$this->MailMethod',
+                                     PreOrderID='" . (int) $this->PreOrderID . "',
+                                     MailMethod='" . (int) $this->MailMethod . "',
                                      FromName='$toName',
                                      ToName='$fromName',
-                                     FromOnlineID='$this->FromOnlineID',
-                                     Price='$this->Price',
-                                     ProductID='$this->ProductID'
+                                     FromOnlineID='" . (int) $this->FromOnlineID . "',
+                                     Price='" . (int) $this->Price . "',
+                                     ProductID='" . (int) $this->ProductID . "'
                                      WHERE ID='$this->ID'" );
         }
         $db->unlock();

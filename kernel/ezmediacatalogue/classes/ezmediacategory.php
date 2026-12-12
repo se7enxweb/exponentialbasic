@@ -88,7 +88,7 @@ class eZMediaCategory
 
             $db->query( "INSERT INTO eZMediaCatalogue_Category
                                      ( ID, Name, Description, UserID, ParentID ) VALUES
-                                     ( '$this->ID', '$name', '$description', '$this->UserID', '$this->ParentID' )" );
+                                     ( '" . (int) $this->ID . "', '$name', '$description', '" . (int) $this->UserID . "', '" . (int) $this->ParentID . "' )" );
             $db->unlock();
         }
         else
@@ -96,8 +96,8 @@ class eZMediaCategory
             $db->query( "UPDATE eZMediaCatalogue_Category SET
                                      Name='$name',
                                      Description='$description',
-                                     UserID='$this->UserID',
-                                     ParentID='$this->ParentID' WHERE ID='$this->ID'" );
+                                     UserID='" . (int) $this->UserID . "',
+                                     ParentID='" . (int) $this->ParentID . "' WHERE ID='$this->ID'" );
         }
 
 
@@ -527,7 +527,7 @@ class eZMediaCategory
        $nextID = $db->nextID( "eZMediaCatalogue_MediaCategoryLink", "ID" );
 
        $query = "INSERT INTO eZMediaCatalogue_MediaCategoryLink ( ID, CategoryID, MediaID )
-                 VALUES ( '$nextID', '$categoryid', '$mediaID' )";
+                 VALUES ( '" . (int) $nextID . "', '" . (int) $categoryid . "', '" . (int) $mediaID . "' )";
 
        $res = $db->query( $query );
 

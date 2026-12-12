@@ -107,15 +107,15 @@ class eZLink
                   ImageID,
                   Accepted )
                 VALUES
-                ( '$nextID',
+                ( '" . (int) $nextID . "',
                   '$name',
                   '$description',
                   '$keywords',
-                  '$timeStamp',
-                  '$timeStamp',
+                  '" . (int) $timeStamp . "',
+                  '" . (int) $timeStamp . "',
                   '$url',
-                  '$this->ImageID',
-                  '$this->Accepted' )" );
+                  '" . (int) $this->ImageID . "',
+                  '" . (int) $this->Accepted . "' )" );
 
             $this->ID = $nextID;
 
@@ -127,10 +127,10 @@ class eZLink
                 Name='$name',
                 Description='$description',
                 KeyWords='$keywords',
-                Modified='$timeStamp',
+                Modified='" . (int) $timeStamp . "',
                 Url='$url',
-                ImageID='$this->ImageID',
-                Accepted='$this->Accepted'
+                ImageID='" . (int) $this->ImageID . "',
+                Accepted='" . (int) $this->Accepted . "'
                 WHERE ID='$this->ID'" );
         }
 
@@ -169,9 +169,9 @@ class eZLink
             $query = "INSERT INTO eZLink_TypeLink
                       (ID, TypeID, LinkID)
                       VALUES
-                      ('$nextID',
-                       '$typeID',
-                       '$this->ID')";
+                      ('" . (int) $nextID . "',
+                       '" . (int) $typeID . "',
+                       '" . (int) $this->ID . "')";
 
             $res[] = $db->query( $query );
 
@@ -241,10 +241,10 @@ class eZLink
                 Name='$name',
                 Description='$description',
                 KeyWords='$keywords',
-                Modified='$timeStamp',
+                Modified='" . (int) $timeStamp . "',
                 Url='$url',
-                ImageID='$this->ImageID',
-                Accepted='$this->Accepted'
+                ImageID='" . (int) $this->ImageID . "',
+                Accepted='" . (int) $this->Accepted . "'
                 WHERE ID='$this->ID'" );
 
 
@@ -506,7 +506,7 @@ class eZLink
         $nextID = $db->nextID( "eZLink_LinkCategoryDefinition", "ID" );
         $res[] = $db->query( "INSERT INTO eZLink_LinkCategoryDefinition
                            (ID, LinkID, CategoryID) VALUES
-                           ('$nextID','$this->ID','$categoryID')" );
+                           ('" . (int) $nextID . "','" . (int) $this->ID . "','" . (int) $categoryID . "')" );
         $db->unlock();
         eZDB::finish( $res, $db );
     }

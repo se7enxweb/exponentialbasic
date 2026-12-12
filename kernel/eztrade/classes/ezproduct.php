@@ -199,31 +199,31 @@ class eZProduct
 								  FlatUSPS,
 								  FlatCombine )
                                   VALUES
-                                  ( '$nextID',
+                                  ( '" . (int) $nextID . "',
 		                            '$name',
                                     '$contents',
                                     '$keywords',
                                     '$productNumber',
                                      $price,
 									 $listPrice,
-                                    '$showPrice',
-                                    '$showProduct',
-                                    '$discontinued',
+                                    '" . (int) $showPrice . "',
+                                    '" . (int) $showProduct . "',
+                                    '" . (int) $discontinued . "',
                                     '$this->ExternalLink',
                                     '$this->RemoteID',
-                                    '$this->IsHotDeal',
-									'$this->Weight',
-                                    '$this->VATTypeID',
-									'$this->BoxTypeID',
-                                    '$this->ProductType',
-                                    '$this->ShippingGroupID',
-                                    '$timeStamp',
-                                    '$this->ExpiryTime',
-									'$this->StockDate',
-                                    '$this->IncludesVAT',
+                                    '" . (int) $this->IsHotDeal . "',
+									'" . (int) $this->Weight . "',
+                                    '" . (int) $this->VATTypeID . "',
+									'" . (int) $this->BoxTypeID . "',
+                                    '" . (int) $this->ProductType . "',
+                                    '" . (int) $this->ShippingGroupID . "',
+                                    '" . (int) $timeStamp . "',
+                                    '" . (int) $this->ExpiryTime . "',
+									'" . (int) $this->StockDate . "',
+                                    '" . (int) $this->IncludesVAT . "',
 									'$this->FlatUPS',
 									'$this->FlatUSPS',
-									'$this->FlatCombine' )";
+									'" . (int) $this->FlatCombine . "' )";
 
             $res = $db->query( $query );
             $db->unlock();
@@ -239,23 +239,23 @@ class eZProduct
                                  CatalogNumber='$catalogNumber',
                                  Price=$price,
 								 ListPrice=$listPrice,
-                                 ShowPrice='$showPrice',
-                                 ShowProduct='$showProduct',
-                                 Discontinued='$discontinued',
+                                 ShowPrice='" . (int) $showPrice . "',
+                                 ShowProduct='" . (int) $showProduct . "',
+                                 Discontinued='" . (int) $discontinued . "',
                                  ExternalLink='$this->ExternalLink',
-                                 IsHotDeal='$this->IsHotDeal',
-								 Weight='$this->Weight',
-                                 VATTypeID='$this->VATTypeID',
-								 BoxTypeID='$this->BoxTypeID',
-                                 ShippingGroupID='$this->ShippingGroupID',
-                                 ProductType='$this->ProductType',
+                                 IsHotDeal='" . (int) $this->IsHotDeal . "',
+								 Weight='" . (int) $this->Weight . "',
+                                 VATTypeID='" . (int) $this->VATTypeID . "',
+								 BoxTypeID='" . (int) $this->BoxTypeID . "',
+                                 ShippingGroupID='" . (int) $this->ShippingGroupID . "',
+                                 ProductType='" . (int) $this->ProductType . "',
                                  Published=Published,
-                                 ExpiryTime='$this->ExpiryTime',
-								 StockDate='$this->StockDate',
-                                 IncludesVAT='$this->IncludesVAT',
+                                 ExpiryTime='" . (int) $this->ExpiryTime . "',
+								 StockDate='" . (int) $this->StockDate . "',
+                                 IncludesVAT='" . (int) $this->IncludesVAT . "',
                                  FlatUPS='$this->FlatUPS',
                                  FlatUSPS='$this->FlatUSPS',
-								 FlatCombine='$this->FlatCombine'
+								 FlatCombine='" . (int) $this->FlatCombine . "'
                                  WHERE ID='$this->ID'
                                  ";
 
@@ -1012,10 +1012,10 @@ class eZProduct
 
         $db->lock( "eZTrade_Quantity" );
         $nextQuantityID = $db->nextID( "eZTrade_Quantity", "ID" );
-        $res[] = $db->query( "INSERT INTO eZTrade_Quantity ( ID, Quantity ) VALUES ('$nextQuantityID','$quantity')" );
+        $res[] = $db->query( "INSERT INTO eZTrade_Quantity ( ID, Quantity ) VALUES ('" . (int) $nextQuantityID . "','" . (int) $quantity . "')" );
         $q_id = $nextQuantityID;
         $db->lock( "eZTrade_ProductQuantityDict" );
-        $res[] = $db->query( "INSERT INTO eZTrade_ProductQuantityDict ( ProductID, QuantityID ) VALUES ('$id','$q_id')" );
+        $res[] = $db->query( "INSERT INTO eZTrade_ProductQuantityDict ( ProductID, QuantityID ) VALUES ('" . (int) $id . "','" . (int) $q_id . "')" );
 
         $db->unlock();
 
@@ -1496,7 +1496,7 @@ class eZProduct
             $db->lock( "eZTrade_ProductOptionLink" );
             $nextID = $db->nextID( "eZTrade_ProductOptionLink", "ID" );
             $res = $db->query( "delete from eZTrade_ProductOptionLink where ProductID='$this->ID' AND OptionID='$optionID'" );
-            $res = $db->query( "INSERT INTO eZTrade_ProductOptionLink ( ID, ProductID, OptionID ) VALUES ( '$nextID', '$this->ID', '$optionID' )" );
+            $res = $db->query( "INSERT INTO eZTrade_ProductOptionLink ( ID, ProductID, OptionID ) VALUES ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $optionID . "' )" );
             $db->unlock();
             if ( $res == false )
             {
@@ -1569,7 +1569,7 @@ class eZProduct
                     for ( $i=0; $i < count($image_array); $i++ )
                     {
                         $imageLinkID = $image_array[$i][$db->fieldName("ID")];
-                        $db->query( "UPDATE eZTrade_ProductImageLink SET Placement='$placement' WHERE ID='$imageLinkID'" );
+                        $db->query( "UPDATE eZTrade_ProductImageLink SET Placement='" . (int) $placement . "' WHERE ID='$imageLinkID'" );
                         $image_array[$i][$db->fieldName("Placement")] = $placement;
                         $placement++;
                     }
@@ -1583,7 +1583,7 @@ class eZProduct
             $res = $db->query( "INSERT INTO eZTrade_ProductImageLink
                          ( ID, ProductID, ImageID, Created, Placement )
                          VALUES
-                         ( '$nextID',  '$this->ID', '$value', '$timeStamp', '$placement' )" );
+                         ( '" . (int) $nextID . "',  '" . (int) $this->ID . "', '" . (int) $value . "', '" . (int) $timeStamp . "', '" . (int) $placement . "' )" );
 
             $db->unlock();
 
@@ -1637,7 +1637,7 @@ class eZProduct
                 for ( $i=0; $i < count($image_array); $i++ )
                 {
                     $imageLinkID = $image_array[$i][$db->fieldName("ID")];
-                    $db->query( "UPDATE eZTrade_ProductImageLink SET Placement='$placement' WHERE ID='$imageLinkID'" );
+                    $db->query( "UPDATE eZTrade_ProductImageLink SET Placement='" . (int) $placement . "' WHERE ID='$imageLinkID'" );
 
                     $image_array[$i][$db->fieldName("Placement")] = $placement;
                     $placement++;
@@ -1675,7 +1675,7 @@ class eZProduct
             {
                 $res[] = $db->query( "UPDATE eZTrade_ProductImageDefinition
                                          SET
-                                         MainImageID='$imageID'
+                                         MainImageID='" . (int) $imageID . "'
                                          WHERE
                                          ProductID='$this->ID'" );
             }
@@ -1684,7 +1684,7 @@ class eZProduct
                 $db->lock( "eZTrade_ProductImageDefinition" );
                 $res[] = $db->query( "INSERT INTO eZTrade_ProductImageDefinition
                                    ( ProductID, MainImageID )
-                                   VALUES ( '$this->ID', '$imageID' )
+                                   VALUES ( '" . (int) $this->ID . "', '" . (int) $imageID . "' )
                                    " );
                 $db->unlock();
             }
@@ -1733,7 +1733,7 @@ class eZProduct
             {
                 $res[] = $db->query( "UPDATE eZTrade_ProductImageDefinition
                                          SET
-                                         ThumbnailImageID='$imageID'
+                                         ThumbnailImageID='" . (int) $imageID . "'
                                          WHERE
                                          ProductID='$this->ID'" );
             }
@@ -1744,8 +1744,8 @@ class eZProduct
                 $res[] = $db->query( "INSERT INTO eZTrade_ProductImageDefinition
                                    ( ProductID, ThumbnailImageID )
                                    VALUES
-                                     ( '$this->ID',
-                                     '$imageID' )" ) ;
+                                     ( '" . (int) $this->ID . "',
+                                     '" . (int) $imageID . "' )" ) ;
                 $db->unlock();
             }
         }
@@ -2328,9 +2328,9 @@ class eZProduct
                     CategoryID,
                     ProductID )
                     VALUES
-                    ( '$nextID',
-                    '$categoryID',
-                    '$this->ID' )";
+                    ( '" . (int) $nextID . "',
+                    '" . (int) $categoryID . "',
+                    '" . (int) $this->ID . "' )";
 
            $res[] = $db->query( $query );
 
@@ -2426,17 +2426,17 @@ class eZProduct
                            TypeID,
                            ProductID )
                          VALUES
-                         ( '$nextID',
-                           '$typeID',
-                           '$this->ID' )";
+                         ( '" . (int) $nextID . "',
+                           '" . (int) $typeID . "',
+                           '" . (int) $this->ID . "' )";
                 $db->unlock();
                 $res[] = $db->query( $query );
             }
             else
             {
                 $res[] = $db->query( "UPDATE eZTrade_ProductTypeLink SET
-                                TypeID='$typeID',
-                                ProductID='$this->ID'
+                                TypeID='" . (int) $typeID . "',
+                                ProductID='" . (int) $this->ID . "'
                                 WHERE ID='" . $typeArray[0][$db->fieldName( "ID" )] . "'" );
             }
 
@@ -2775,7 +2775,7 @@ class eZProduct
 
             $query = "INSERT INTO eZTrade_ProductFormDict
                       ( ID, ProductID, FormID )
-                      VALUES ( '$nextID', '$ProductID', '$FormID' )
+                      VALUES ( '" . (int) $nextID . "', '" . (int) $ProductID . "', '" . (int) $FormID . "' )
                       ";
             $res = $db->query( $query );
 
@@ -3034,7 +3034,7 @@ class eZProduct
             $res = $db->query( "INSERT INTO eZTrade_ProductForumLink
                                 ( ID, ProductID, ForumID )
                                 VALUES
-                                ( '$nextID', '$this->ID', '$forumID' )" );
+                                ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $forumID . "' )" );
 
             $db->unlock();
 
@@ -3111,7 +3111,7 @@ class eZProduct
         $timeStamp = eZDateTime::timeStamp( true );
 
         $res = $db->query( "INSERT INTO eZTrade_ProductFileLink
-                         ( ID, ProductID, FileID, Created ) VALUES ( '$nextID', '$this->ID', '$fileID', '$timeStamp' )" );
+                         ( ID, ProductID, FileID, Created ) VALUES ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $fileID . "', '" . (int) $timeStamp . "' )" );
 
         $db->unlock();
 

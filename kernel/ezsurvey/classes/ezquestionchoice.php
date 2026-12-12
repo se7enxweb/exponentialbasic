@@ -55,8 +55,8 @@
                 $res[] = $db->query( "INSERT INTO eZSurvey_QuestionChoice
                                    (ID, QuestionID, Content, Value)
                                    VALUES (
-                                    '$this->ID',
-                                    '$this->QuestionID',
+                                    '" . (int) $this->ID . "',
+                                    '" . (int) $this->QuestionID . "',
                                     '$this->Content',
                                     '$this->Value'
                                    )");
@@ -68,8 +68,8 @@
                 // update
                 $db->lock( "eZSurvey_QuestionChoice" );
                 $res[] = $db->query( "UPDATE eZSurvey_QuestionChoice set
-                                      ID = '$this->ID',
-                                      QuestionID = '$this->QuestionID',
+                                      ID = '" . (int) $this->ID . "',
+                                      QuestionID = '" . (int) $this->QuestionID . "',
                                       Content = '$this->Content',
                                       Value = '$this->Value'
                                       WHERE ID = '$this->ID'");

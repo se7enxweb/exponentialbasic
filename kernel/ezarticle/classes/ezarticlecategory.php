@@ -88,18 +88,18 @@ class eZArticleCategory
               SortMode, Placement, OwnerID, SectionID,
               ImageID, ParentID, EditorGroupID, ListLimit )
             VALUES
-            ( '$nextID',
+            ( '" . (int) $nextID . "',
               '$name',
               '$description',
-              '$this->ExcludeFromSearch',
-              '$this->SortMode',
-              '$nextID',
-              '$this->OwnerID',
-              '$this->SectionID',
-              '$this->ImageID',
-              '$this->ParentID',
-              '$this->EditorGroupID',
-              '$this->ListLimit')" );
+              '" . (int) $this->ExcludeFromSearch . "',
+              '" . (int) $this->SortMode . "',
+              '" . (int) $nextID . "',
+              '" . (int) $this->OwnerID . "',
+              '" . (int) $this->SectionID . "',
+              '" . (int) $this->ImageID . "',
+              '" . (int) $this->ParentID . "',
+              '" . (int) $this->EditorGroupID . "',
+              '" . (int) $this->ListLimit . "')" );
 
             $db->unlock();
 			$this->ID = $nextID;
@@ -109,15 +109,15 @@ class eZArticleCategory
             $query = "UPDATE eZArticle_Category SET
 		                         Name='$name',
                                  Description='$description',
-                                 ExcludeFromSearch='$this->ExcludeFromSearch',
-                                 SortMode='$this->SortMode',
-                                 Placement='$this->Placement',
-                                 OwnerID='$this->OwnerID',
-                                 SectionID='$this->SectionID',
-                                 ImageID='$this->ImageID',
-                                 EditorGroupID='$this->EditorGroupID',
-                                 ParentID='$this->ParentID',
-                                 ListLimit='$this->ListLimit'
+                                 ExcludeFromSearch='" . (int) $this->ExcludeFromSearch . "',
+                                 SortMode='" . (int) $this->SortMode . "',
+                                 Placement='" . (int) $this->Placement . "',
+                                 OwnerID='" . (int) $this->OwnerID . "',
+                                 SectionID='" . (int) $this->SectionID . "',
+                                 ImageID='" . (int) $this->ImageID . "',
+                                 EditorGroupID='" . (int) $this->EditorGroupID . "',
+                                 ParentID='" . (int) $this->ParentID . "',
+                                 ListLimit='" . (int) $this->ListLimit . "'
                                  WHERE ID='$this->ID'";
 
             $res = $db->query( $query );
@@ -1105,7 +1105,7 @@ class eZArticleCategory
         $query = "INSERT INTO eZArticle_ArticleCategoryLink
                   ( ID,  CategoryID, ArticleID, Placement  )
                   VALUES
-                  ( '$nextID', '$categoryid', '$articleID', '$place' )";
+                  ( '" . (int) $nextID . "', '" . (int) $categoryid . "', '" . (int) $articleID . "', '" . (int) $place . "' )";
 
         $res = $db->query( $query );
 
@@ -1496,8 +1496,8 @@ class eZArticleCategory
 
             if ( is_numeric( $listid ) )
             {
-                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='$newPlacement' WHERE ID='$linkID'" );
-                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='$placement' WHERE ID='$listid'" );
+                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='" . (int) $newPlacement . "' WHERE ID='$linkID'" );
+                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='" . (int) $placement . "' WHERE ID='$listid'" );
             }
         }
     }
@@ -1529,8 +1529,8 @@ class eZArticleCategory
 
             if ( is_numeric( $listid ) )
             {
-                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='$newPlacement' WHERE ID='$linkID'" );
-                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='$placement' WHERE ID='$listid'" );
+                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='" . (int) $newPlacement . "' WHERE ID='$linkID'" );
+                $db->query( "UPDATE eZArticle_ArticleCategoryLink SET Placement='" . (int) $placement . "' WHERE ID='$listid'" );
             }
         }
     }
@@ -1554,8 +1554,8 @@ class eZArticleCategory
 
             if ( is_numeric( $swapCatPlacement ) )
             {
-                $db->query( "UPDATE eZArticle_Category SET Placement='$swapCatPlacement' WHERE ID='$this->ID'" );
-                $db->query( "UPDATE eZArticle_Category SET Placement='$this->Placement' WHERE ID='$swapCatID'" );
+                $db->query( "UPDATE eZArticle_Category SET Placement='" . (int) $swapCatPlacement . "' WHERE ID='$this->ID'" );
+                $db->query( "UPDATE eZArticle_Category SET Placement='" . (int) $this->Placement . "' WHERE ID='$swapCatID'" );
             }
         }
         else
@@ -1572,7 +1572,7 @@ class eZArticleCategory
                 if ( is_numeric( $swapCatPlacement ) )
                 {
                     $db->query( "UPDATE eZArticle_Category SET Placement=Placement-1 WHERE ParentID='$this->ParentID'" );
-                    $db->query( "UPDATE eZArticle_Category SET Placement='$swapCatPlacement' WHERE ID='$this->ID'" );
+                    $db->query( "UPDATE eZArticle_Category SET Placement='" . (int) $swapCatPlacement . "' WHERE ID='$this->ID'" );
                 }
             }
         }
@@ -1595,8 +1595,8 @@ class eZArticleCategory
 
             if ( is_numeric( $swapCatPlacement ) )
             {
-                $db->query( "UPDATE eZArticle_Category SET Placement='$swapCatPlacement' WHERE ID='$this->ID'" );
-                $db->query( "UPDATE eZArticle_Category SET Placement='$this->Placement' WHERE ID='$swapCatID'" );
+                $db->query( "UPDATE eZArticle_Category SET Placement='" . (int) $swapCatPlacement . "' WHERE ID='$this->ID'" );
+                $db->query( "UPDATE eZArticle_Category SET Placement='" . (int) $this->Placement . "' WHERE ID='$swapCatID'" );
             }
         }
         else
@@ -1613,7 +1613,7 @@ class eZArticleCategory
                 if ( is_numeric( $swapCatPlacement ) )
                 {
                     $db->query( "UPDATE eZArticle_Category SET Placement=Placement+1 WHERE ParentID='$this->ParentID'" );
-                    $db->query( "UPDATE eZArticle_Category SET Placement='$swapCatPlacement' WHERE ID='$this->ID'" );
+                    $db->query( "UPDATE eZArticle_Category SET Placement='" . (int) $swapCatPlacement . "' WHERE ID='$this->ID'" );
                 }
             }
         }

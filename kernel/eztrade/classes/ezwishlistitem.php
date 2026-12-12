@@ -89,11 +89,11 @@ class eZWishListItem
             $res = $db->query( "INSERT INTO eZTrade_WishListItem
                                   ( ID, ProductID, WishListID, Count, IsBought )
                                   VALUES
-                                  ( '$nextID',
-		                            '$this->ProductID',
-		                            '$this->WishListID',
- 		                            '$this->Count',
-		                            '$this->IsBought' )
+                                  ( '" . (int) $nextID . "',
+		                            '" . (int) $this->ProductID . "',
+		                            '" . (int) $this->WishListID . "',
+ 		                            '" . (int) $this->Count . "',
+		                            '" . (int) $this->IsBought . "' )
                                   " );
             $db->unlock();
 			$this->ID = $nextID;
@@ -101,10 +101,10 @@ class eZWishListItem
         else
         {
             $res = $db->query( "UPDATE eZTrade_WishListItem SET
-		                         ProductID='$this->ProductID',
-		                         WishListID='$this->WishListID',
-		                         Count='$this->Count',
-		                         IsBought='$this->IsBought'
+		                         ProductID='" . (int) $this->ProductID . "',
+		                         WishListID='" . (int) $this->WishListID . "',
+		                         Count='" . (int) $this->Count . "',
+		                         IsBought='" . (int) $this->IsBought . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

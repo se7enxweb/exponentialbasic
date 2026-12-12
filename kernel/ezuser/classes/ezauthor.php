@@ -72,7 +72,7 @@ class eZAuthor
             $res = $db->query( "INSERT INTO eZUser_Author
                          ( ID, Name, EMail )
                          VALUES 
-		                 ( '$nextID', '$name', '$email' )" );
+		                 ( '" . (int) $nextID . "', '$name', '$email' )" );
             
 			$this->ID = $nextID;
         }

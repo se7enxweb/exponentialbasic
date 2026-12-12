@@ -35,18 +35,18 @@ class eZMessageDefinition
                          FromUserID,
                          ToUserID )
                        VALUES
-                       ( '$nextID',
-                         '$this->MessageID',
-                         '$this->FromUserID',
-                         '$this->ToUserID' )" );
+                       ( '" . (int) $nextID . "',
+                         '" . (int) $this->MessageID . "',
+                         '" . (int) $this->FromUserID . "',
+                         '" . (int) $this->ToUserID . "' )" );
 			$this->ID = $nextID;
         }
         else
         {
             $res[] = $db->query( "UPDATE eZMessage_MessageDefinition SET
-            		         MessageID='$this->MessageID',
-                         FromUserID='$this->FromUserID',
-                         ToUserID='$this->ToUserID'
+            		         MessageID='" . (int) $this->MessageID . "',
+                         FromUserID='" . (int) $this->FromUserID . "',
+                         ToUserID='" . (int) $this->ToUserID . "'
                          WHERE ID='$this->ID'" );
         }
 

@@ -64,7 +64,7 @@ class eZImageVariationGroup
         $this->ID = $db->nextID( "eZImageCatalogue_ImageVariationGroup", "ID" );
         
         $res = $db->query( "INSERT INTO eZImageCatalogue_ImageVariationGroup 
-                                 ( ID, Width, Height ) VALUES ( '$this->ID', '$this->Width', '$this->Height' )" );
+                                 ( ID, Width, Height ) VALUES ( '" . (int) $this->ID . "', '" . (int) $this->Width . "', '" . (int) $this->Height . "' )" );
 
         $db->unlock();
     

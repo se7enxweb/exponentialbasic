@@ -101,13 +101,13 @@ class eZMailFilterRule
             $result = $db->query( "INSERT INTO eZMail_FilterRule ( ID, UserID, HeaderType, CheckType,
                                     MatchValue, FolderID, IsActive )
                                  VALUES (
-                                 '$nextID',
-		                         '$this->UserID',
-                                 '$this->HeaderType',
-                                 '$this->CheckType',
+                                 '" . (int) $nextID . "',
+		                         '" . (int) $this->UserID . "',
+                                 '" . (int) $this->HeaderType . "',
+                                 '" . (int) $this->CheckType . "',
                                  '$match',
-                                 '$this->FolderID',
-                                 '$this->IsActive' )
+                                 '" . (int) $this->FolderID . "',
+                                 '" . (int) $this->IsActive . "' )
                                  " );
             $db->unlock();
 			$this->ID = $nextID;
@@ -115,12 +115,12 @@ class eZMailFilterRule
         else
         {
             $result = $db->query( "UPDATE eZMail_FilterRule SET
-		                         UserID='$this->UserID',
-                                 HeaderType='$this->HeaderType',
-                                 CheckType='$this->CheckType',
+		                         UserID='" . (int) $this->UserID . "',
+                                 HeaderType='" . (int) $this->HeaderType . "',
+                                 CheckType='" . (int) $this->CheckType . "',
                                  MatchValue='$match',
-                                 FolderID='$this->FolderID',
-                                 IsActive='$this->IsActive'
+                                 FolderID='" . (int) $this->FolderID . "',
+                                 IsActive='" . (int) $this->IsActive . "'
                                  WHERE ID='$this->ID'
                                  " );
 

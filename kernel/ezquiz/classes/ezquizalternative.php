@@ -83,15 +83,15 @@ class eZQuizAlternative
             $res[] = $db->query( "INSERT INTO eZQuiz_Alternative
                                   (ID, Name, QuestionID, IsCorrect)
                                   VALUES
-                                  ('$this->ID', '$name', '$questionID', '$this->IsCorrect')" );
+                                  ('" . (int) $this->ID . "', '$name', '" . (int) $questionID . "', '" . (int) $this->IsCorrect . "')" );
             $db->unlock();
         }
         elseif ( is_numeric( $this->ID ) )
         {
             $res[] = $db->query( "UPDATE eZQuiz_Alternative SET
                                      Name='$name',
-                                     QuestionID='$questionID',
-                                     IsCorrect='$this->IsCorrect'
+                                     QuestionID='" . (int) $questionID . "',
+                                     IsCorrect='" . (int) $this->IsCorrect . "'
                                      WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );

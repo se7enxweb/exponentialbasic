@@ -180,22 +180,22 @@ class eZArticle
                                  Created,
                                  ImportID )
                                  VALUES
-                                 ( '$nextID',
+                                 ( '" . (int) $nextID . "',
 		                           '$name',
                                     $contentsStr,
-                                   '$this->AuthorID',
+                                   '" . (int) $this->AuthorID . "',
                                    '$linktext',
-                                   '$this->PageCount',
-                                   '$this->IsPublished',
+                                   '" . (int) $this->PageCount . "',
+                                   '" . (int) $this->IsPublished . "',
                                    '$keywords',
-                                   '$this->Discuss',
-                                   '$this->ContentsWriterID',
-                                   '$this->TopicID',
-                                   '$startDate',
-                                   '$stopDate',
-                                   '$timeStamp',
-                                   '$published',
-                                   '$timeStamp',
+                                   '" . (int) $this->Discuss . "',
+                                   '" . (int) $this->ContentsWriterID . "',
+                                   '" . (int) $this->TopicID . "',
+                                   '" . (int) $startDate . "',
+                                   '" . (int) $stopDate . "',
+                                   '" . (int) $timeStamp . "',
+                                   '" . (int) $published . "',
+                                   '" . (int) $timeStamp . "',
                                    '$importID' )
                                  " );
 
@@ -246,17 +246,17 @@ class eZArticle
 		                         Name='$name',
                                  $contentsStr
                                  LinkText='$linktext',
-                                 PageCount='$this->PageCount',
-                                 AuthorID='$this->AuthorID',
-                                 IsPublished='$this->IsPublished',
+                                 PageCount='" . (int) $this->PageCount . "',
+                                 AuthorID='" . (int) $this->AuthorID . "',
+                                 IsPublished='" . (int) $this->IsPublished . "',
                                  Keywords='$keywords',
-                                 Discuss='$this->Discuss',
-                                 ContentsWriterID='$this->ContentsWriterID',
-                                 TopicID='$this->TopicID',
-                                 StartDate='$startDate',
-                                 StopDate='$stopDate',
-                                 Published='$published',
-                                 Modified='$timeStamp',
+                                 Discuss='" . (int) $this->Discuss . "',
+                                 ContentsWriterID='" . (int) $this->ContentsWriterID . "',
+                                 TopicID='" . (int) $this->TopicID . "',
+                                 StartDate='" . (int) $startDate . "',
+                                 StopDate='" . (int) $stopDate . "',
+                                 Published='" . (int) $published . "',
+                                 Modified='" . (int) $timeStamp . "',
                                  ImportID='$importID'
                                  WHERE ID='$this->ID'
                                  ";
@@ -280,17 +280,17 @@ class eZArticle
 		                         Name='$name',
                                  $contentsStr
                                  LinkText='$linktext',
-                                 PageCount='$this->PageCount',
-                                 AuthorID='$this->AuthorID',
-                                 IsPublished='$this->IsPublished',
+                                 PageCount='" . (int) $this->PageCount . "',
+                                 AuthorID='" . (int) $this->AuthorID . "',
+                                 IsPublished='" . (int) $this->IsPublished . "',
                                  Keywords='$keywords',
-                                 Discuss='$this->Discuss',
-                                 ContentsWriterID='$this->ContentsWriterID',
-                                 TopicID='$this->TopicID',
-                                 Published='$published',
-                                 StartDate='$startDate',
-                                 StopDate='$stopDate',
-                                 Modified='$timeStamp',
+                                 Discuss='" . (int) $this->Discuss . "',
+                                 ContentsWriterID='" . (int) $this->ContentsWriterID . "',
+                                 TopicID='" . (int) $this->TopicID . "',
+                                 Published='" . (int) $published . "',
+                                 StartDate='" . (int) $startDate . "',
+                                 StopDate='" . (int) $stopDate . "',
+                                 Modified='" . (int) $timeStamp . "',
                                  ImportID='$importID'
                                  WHERE ID='$this->ID'
                                  ";
@@ -845,13 +845,13 @@ class eZArticle
                     $wordFreq = ( $wordUsageCount + 1 )  / $articleCount;
 
                     // update word frequency
-                    $ret[] = $db->query( "UPDATE  eZArticle_Word SET Frequency='$wordFreq' WHERE ID='$wordID'" );
+                    $ret[] = $db->query( "UPDATE  eZArticle_Word SET Frequency='" . (float) $wordFreq . "' WHERE ID='$wordID'" );
 
 
                     $ret[] = $db->query( "INSERT INTO eZArticle_ArticleWordLink ( ArticleID, WordID, Frequency ) VALUES
-                                      ( '$this->ID',
-                                        '$wordID',
-                                        '$freq' )" );
+                                      ( '" . (int) $this->ID . "',
+                                        '" . (int) $wordID . "',
+                                        '" . (float) $freq . "' )" );
                 }
                 else
                 {
@@ -863,15 +863,15 @@ class eZArticle
                     // new word, create word
                     $nextID = $db->nextID( "eZArticle_Word", "ID" );
                     $ret[] = $db->query( "INSERT INTO eZArticle_Word ( ID, Word, Frequency ) VALUES
-                                      ( '$nextID',
+                                      ( '" . (int) $nextID . "',
                                         '$indexWord',
-                                        '$wordFreq' )" );
+                                        '" . (float) $wordFreq . "' )" );
                     $db->unlock();
 
                     $ret[] = $db->query( "INSERT INTO eZArticle_ArticleWordLink ( ArticleID, WordID, Frequency ) VALUES
-                                      ( '$this->ID',
-                                        '$nextID',
-                                        '$freq' )" );
+                                      ( '" . (int) $this->ID . "',
+                                        '" . (int) $nextID . "',
+                                        '" . (float) $freq . "' )" );
 
                 }
             }
@@ -932,8 +932,8 @@ class eZArticle
                          Keyword,
                          Automatic )
                          VALUES
-                        ( '$nextID',
-                          '$this->ID',
+                        ( '" . (int) $nextID . "',
+                          '" . (int) $this->ID . "',
                           '$keyword',
                          '0' )" );
 
@@ -959,7 +959,7 @@ class eZArticle
                          ( ID,
                          Letter )
                          VALUES
-                        ( '$nextID',
+                        ( '" . (int) $nextID . "',
                           '$letter' )" );
             }
 
@@ -1355,7 +1355,7 @@ class eZArticle
                     for ( $i=0; $i < count($image_array); $i++ )
                     {
                         $imageLinkID = $image_array[$i][$db->fieldName("ID")];
-                        $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='$placement' WHERE ID='$imageLinkID'" );
+                        $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='" . (int) $placement . "' WHERE ID='$imageLinkID'" );
                         $image_array[$i][$db->fieldName("Placement")] = $placement;
                         $placement++;
                     }
@@ -1369,7 +1369,7 @@ class eZArticle
             $res = $db->query( "INSERT INTO eZArticle_ArticleImageLink
                          ( ID, ArticleID, ImageID, Created, Placement )
                          VALUES
-                         ( '$nextID',  '$this->ID', '$value', '$timeStamp', '$placement' )" );
+                         ( '" . (int) $nextID . "',  '" . (int) $this->ID . "', '" . (int) $value . "', '" . (int) $timeStamp . "', '" . (int) $placement . "' )" );
 
             $db->unlock();
 
@@ -1422,7 +1422,7 @@ class eZArticle
                 for ( $i=0; $i < count($image_array); $i++ )
                 {
                     $imageLinkID = $image_array[$i][$db->fieldName("ID")];
-                    $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='$placement' WHERE ID='$imageLinkID'" );
+                    $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='" . (int) $placement . "' WHERE ID='$imageLinkID'" );
 
                     $image_array[$i][$db->fieldName("Placement")] = $placement;
                     $placement++;
@@ -1471,8 +1471,8 @@ class eZArticle
 
            if ( is_numeric( $listid ) )
            {
-               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='$newPlacement' WHERE ID='$linkID'" );
-               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='$placement' WHERE ID='$listid'" );
+               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='" . (int) $newPlacement . "' WHERE ID='$linkID'" );
+               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='" . (int) $placement . "' WHERE ID='$listid'" );
            }
        }
     }
@@ -1506,8 +1506,8 @@ class eZArticle
 
            if ( is_numeric( $listid ) )
            {
-               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='$newPlacement' WHERE ID='$linkID'" );
-               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='$placement' WHERE ID='$listid'" );
+               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='" . (int) $newPlacement . "' WHERE ID='$linkID'" );
+               $db->query( "UPDATE eZArticle_ArticleImageLink SET Placement='" . (int) $placement . "' WHERE ID='$listid'" );
            }
        }
     }
@@ -1534,7 +1534,7 @@ class eZArticle
             {
                 $db->query( "UPDATE eZArticle_ArticleImageDefinition
                                          SET
-                                         ThumbnailImageID='$imageID'
+                                         ThumbnailImageID='" . (int) $imageID . "'
                                          WHERE
                                          ArticleID='$this->ID'" );
             }
@@ -1546,7 +1546,7 @@ class eZArticle
                 $query = "INSERT INTO eZArticle_ArticleImageDefinition
                                          ( ID, ArticleID, ThumbnailImageID, ForumID )
                                          VALUES
-                                         ( '$nextID', '$this->ID', '$imageID', '$forumID' )";
+                                         ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $imageID . "', '" . (int) $forumID . "' )";
 
                 $res = $db->query( $query );
                 $db->unlock();
@@ -1628,7 +1628,7 @@ class eZArticle
             $res = $db->query( "INSERT INTO eZArticle_ArticleMediaLink
                          ( ID, ArticleID, MediaID, Created )
                          VALUES
-                         ( '$nextID',  '$this->ID', '$value', '$timeStamp' )" );
+                         ( '" . (int) $nextID . "',  '" . (int) $this->ID . "', '" . (int) $value . "', '" . (int) $timeStamp . "' )" );
 
             $db->unlock();
 
@@ -1705,7 +1705,7 @@ class eZArticle
         $timeStamp = (new eZDateTime())->timeStamp( true );
 
         $res = $db->query( "INSERT INTO eZArticle_ArticleFileLink
-                         ( ID, ArticleID, FileID, Created ) VALUES ( '$nextID', '$this->ID', '$fileID', '$timeStamp' )" );
+                         ( ID, ArticleID, FileID, Created ) VALUES ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $fileID . "', '" . (int) $timeStamp . "' )" );
 
         $db->unlock();
 
@@ -2499,9 +2499,9 @@ class eZArticle
                            eZArticle_ArticleCategoryDefinition
                            ( ID, CategoryID, ArticleID )
                       VALUES
-                           ( '$nextID',
-                             '$categoryID',
-                             '$this->ID' )";
+                           ( '" . (int) $nextID . "',
+                             '" . (int) $categoryID . "',
+                             '" . (int) $this->ID . "' )";
 
             $res[] = $db->query( $query );
 
@@ -2647,7 +2647,7 @@ class eZArticle
                 $db->begin();
                 $db->lock( "eZArticle_ArticleForumLink" );
                 $nextID = $db->nextID( "eZArticle_ArticleForumLink", "ID" );
-                $insertRes = $db->query( "INSERT INTO eZArticle_ArticleForumLink ( ID, ArticleID, ForumID ) VALUES ( '$nextID', '$this->ID', '$this->forumID' )" );
+                $insertRes = $db->query( "INSERT INTO eZArticle_ArticleForumLink ( ID, ArticleID, ForumID ) VALUES ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $this->forumID . "' )" );
                 $db->unlock();
 
                 if ( $insertRes == false )
@@ -2884,11 +2884,11 @@ eZUser_Author as Author
         $query = "INSERT INTO eZArticle_Log
                   ( ID,  ArticleID, Created, Message, UserID )
                   VALUES
-                  ( '$nextID',
-                    '$this->ID',
-                    '$timeStamp',
+                  ( '" . (int) $nextID . "',
+                    '" . (int) $this->ID . "',
+                    '" . (int) $timeStamp . "',
                     '$message',
-                    '$userID' )";
+                    '" . (int) $userID . "' )";
 
         $res = $db->query( $query );
 
@@ -2936,7 +2936,7 @@ eZUser_Author as Author
 
             $query = "INSERT INTO eZArticle_ArticleFormDict
                       ( ID, ArticleID, FormID )
-                      VALUES ( '$nextID', '$ArticleID', '$FormID' )
+                      VALUES ( '" . (int) $nextID . "', '" . (int) $ArticleID . "', '" . (int) $FormID . "' )
                       ";
             $res = $db->query( $query );
 

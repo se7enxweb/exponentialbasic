@@ -109,7 +109,7 @@ class eZBulkMailUserSubscripter
         $result = false;
         if ( count( $check ) == 0 )
         {
-            $result = $db->query( "INSERT INTO eZBulkMail_UserCategoryLink ( UserID, CategoryID ) VALUES ( '$userID', '$categoryID' )" );
+            $result = $db->query( "INSERT INTO eZBulkMail_UserCategoryLink ( UserID, CategoryID ) VALUES ( '" . (int) $userID . "', '" . (int) $categoryID . "' )" );
 
             if ( $result == false )
                 $db->rollback( );
@@ -170,7 +170,7 @@ class eZBulkMailUserSubscripter
 
         $res[] = $db->query( "DELETE FROM eZBulkMail_UserCategorySettings WHERE CategoryID='$category'" );
         $nextID = $db->nextID( "eZBulkMail_UserCategorySettings", "ID" );
-        $res[] = $db->query( "INSERT INTO  eZBulkMail_UserCategorySettings ( ID, CategoryID, UserID, Delay ) VALUES ( '$nextID','$category','$userID','$delay' )" );
+        $res[] = $db->query( "INSERT INTO  eZBulkMail_UserCategorySettings ( ID, CategoryID, UserID, Delay ) VALUES ( '" . (int) $nextID . "','" . (int) $category . "','" . (int) $userID . "','" . (int) $delay . "' )" );
 
         $db->unlock();
         if ( in_array( false, $res ) )

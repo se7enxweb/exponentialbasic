@@ -71,7 +71,7 @@ class eZAppointmentType
             $queryText = "INSERT INTO eZCalendar_AppointmentType
                                   (ID, Name, Description, ParentID)
                                   VALUES
-                                  ('$this->ID', '$this->Name', '$this->Description', '$this->ParentID')";
+                                  ('" . (int) $this->ID . "', '$this->Name', '$this->Description', '" . (int) $this->ParentID . "')";
             //  var_dump( $queryText );
             $res[] = $db->query( $queryText );
             $db->unlock();
@@ -81,7 +81,7 @@ class eZAppointmentType
             $res[] = $db->query( "UPDATE eZCalendar_AppointmentType SET
 		                          Name='$this->Name',
                                   Description='$this->Description',
-                                  ParentID='$this->ParentID' WHERE ID='$this->ID'" );
+                                  ParentID='" . (int) $this->ParentID . "' WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );
         return true;

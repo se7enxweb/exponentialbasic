@@ -64,15 +64,15 @@ class eZPhone
             $res[] = $db->query( "INSERT INTO eZAddress_Phone
                                   (ID, Number, PhoneTypeID)
                                   VALUES
-                                  ('$this->ID',
+                                  ('" . (int) $this->ID . "',
                                    '$this->Number',
-                                   '$this->PhoneTypeID')" );
+                                   '" . (int) $this->PhoneTypeID . "')" );
             $db->unlock();
             $ret = true;
         }
         else
         {
-            $res[] = $db->query( "UPDATE eZAddress_Phone set Number='$this->Number', PhoneTypeID='$this->PhoneTypeID' WHERE ID='$this->ID' " );
+            $res[] = $db->query( "UPDATE eZAddress_Phone set Number='$this->Number', PhoneTypeID='" . (int) $this->PhoneTypeID . "' WHERE ID='$this->ID' " );
 
             $ret = true;
         }

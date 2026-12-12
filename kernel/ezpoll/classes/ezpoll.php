@@ -96,13 +96,13 @@ class eZPoll
             $res = $db->query( "INSERT INTO eZPoll_Poll
             ( ID, Name, Description, IsEnabled, ShowResult, Anonymous, IsClosed )
             VALUES
-            ( '$nextID',
+            ( '" . (int) $nextID . "',
               '$name',
               '$description',
-              '$this->IsEnabled',
-              '$this->ShowResult',
-              '$this->Anonymous',
-              '$this->IsClosed' ) ");
+              '" . (int) $this->IsEnabled . "',
+              '" . (int) $this->ShowResult . "',
+              '" . (int) $this->Anonymous . "',
+              '" . (int) $this->IsClosed . "' ) ");
 
 			$this->ID = $nextID;
         }
@@ -111,10 +111,10 @@ class eZPoll
             $res = $db->query( "UPDATE eZPoll_Poll SET
                                  Name='$name',
                                  Description='$description',
-                                 IsEnabled='$this->IsEnabled',
-                                 ShowResult='$this->ShowResult',
-                                 Anonymous='$this->Anonymous',
-                                 IsClosed='$this->IsClosed' WHERE ID='$this->ID'" );
+                                 IsEnabled='" . (int) $this->IsEnabled . "',
+                                 ShowResult='" . (int) $this->ShowResult . "',
+                                 Anonymous='" . (int) $this->Anonymous . "',
+                                 IsClosed='" . (int) $this->IsClosed . "' WHERE ID='$this->ID'" );
 
         }
 
@@ -399,7 +399,7 @@ class eZPoll
             $db->query( "DELETE FROM eZPoll_MainPoll" );
 
             // sets the current poll as main poll
-            $db->query( "INSERT INTO eZPoll_MainPoll ( ID, PollID ) VALUES ( '1', '$this->ID' )" );
+            $db->query( "INSERT INTO eZPoll_MainPoll ( ID, PollID ) VALUES ( '1', '" . (int) $this->ID . "' )" );
         }
     }
 
@@ -437,7 +437,7 @@ class eZPoll
             $res = $db->query( "INSERT INTO eZPoll_PollForumLink
                                 ( ID, PollID, ForumID )
                                 VALUES
-                                ( '$nextID', '$this->ID', '$forumID' )" );
+                                ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $forumID . "' )" );
 
             $db->unlock();
 

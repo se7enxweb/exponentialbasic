@@ -76,13 +76,13 @@ class eZMessage
                          IsRead,
                          TimeRead )
                        VALUES
-                       ( '$nextID',
+                       ( '" . (int) $nextID . "',
 		                 '$subject',
-                         '$timeStamp',
+                         '" . (int) $timeStamp . "',
                          '$description',
-                         '$this->FromUserID',
-                         '$this->ToUserID',
-                         '$this->IsRead',
+                         '" . (int) $this->FromUserID . "',
+                         '" . (int) $this->ToUserID . "',
+                         '" . (int) $this->IsRead . "',
                          '0' )" );
 			      $this->ID = $nextID;
         }
@@ -92,10 +92,10 @@ class eZMessage
                     Subject='$subject',
                     Created=Created, 
                     Description='$description',
-                    FromUserID='$this->FromUserID',
-                    ToUserID='$this->ToUserID',
-                    IsRead='$this->IsRead',
-                    TimeRead='$timeStamp'
+                    FromUserID='" . (int) $this->FromUserID . "',
+                    ToUserID='" . (int) $this->ToUserID . "',
+                    IsRead='" . (int) $this->IsRead . "',
+                    TimeRead='" . (int) $timeStamp . "'
                     WHERE ID='$this->ID'" );
         }
 

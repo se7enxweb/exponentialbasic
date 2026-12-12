@@ -82,17 +82,17 @@ class eZQuizScore
             $res[] = $db->query( "INSERT INTO eZQuiz_Score
                                      (ID, GameID, UserID, TotalScore, LastQuestion, FinishedGame)
                                      VALUES
-                                     ('$this->ID','$gameID','$userID','$this->TotalScore','$this->LastQuestion','$this->FinishedGame')" );
+                                     ('" . (int) $this->ID . "','" . (int) $gameID . "','" . (int) $userID . "','" . (int) $this->TotalScore . "','" . (int) $this->LastQuestion . "','" . (int) $this->FinishedGame . "')" );
             $db->unlock();
         }
         else if ( is_numeric( $this->ID ) )
         {
             $res[] = $db->query( "UPDATE eZQuiz_Score SET
-                                     UserID='$userID',
-                                     GameID='$gameID',
-                                     TotalScore='$this->TotalScore',
-                                     LastQuestion='$this->LastQuestion',
-                                     FinishedGame='$this->FinishedGame'
+                                     UserID='" . (int) $userID . "',
+                                     GameID='" . (int) $gameID . "',
+                                     TotalScore='" . (int) $this->TotalScore . "',
+                                     LastQuestion='" . (int) $this->LastQuestion . "',
+                                     FinishedGame='" . (int) $this->FinishedGame . "'
                                      WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );

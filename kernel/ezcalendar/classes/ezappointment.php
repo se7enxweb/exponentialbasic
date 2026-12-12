@@ -83,33 +83,33 @@ class eZAppointment
                                    AppointmentTypeID,
                                    AllDay)
                                   VALUES
-                                  ('$this->ID',
-                                   '$this->UserID',
+                                  ('" . (int) $this->ID . "',
+                                   '" . (int) $this->UserID . "',
 		                           '$this->Name',
                                    '$this->Description',
-                                   '$this->Date',
-                                   '$this->Duration',
-                                   '$this->EMailNotice',
-                                   '$this->IsPrivate',
-                                   '$this->Priority',
-                                   '$this->AppointmentTypeID',
-                                   '$this->AllDay')";
+                                   '" . (int) $this->Date . "',
+                                   '" . (int) $this->Duration . "',
+                                   '" . (int) $this->EMailNotice . "',
+                                   '" . (int) $this->IsPrivate . "',
+                                   '" . (int) $this->Priority . "',
+                                   '" . (int) $this->AppointmentTypeID . "',
+                                   '" . (int) $this->AllDay . "')";
             $res[] = $db->query( $query );
             $db->unlock();
         }
         else
         {
             $res[] = $db->query( "UPDATE eZCalendar_Appointment SET
-		                          UserID='$this->UserID',
+		                          UserID='" . (int) $this->UserID . "',
 		                          Name='$this->Name',
                                   Description='$this->Description',
-                                  Date='$this->Date',
-                                  Duration='$this->Duration',
-                                  EMailNotice='$this->EMailNotice',
-                                  IsPrivate='$this->IsPrivate',
-                                  Priority='$this->Priority',
-                                  AppointmentTypeID='$this->AppointmentTypeID',
-                                  AllDay='$this->AllDay'
+                                  Date='" . (int) $this->Date . "',
+                                  Duration='" . (int) $this->Duration . "',
+                                  EMailNotice='" . (int) $this->EMailNotice . "',
+                                  IsPrivate='" . (int) $this->IsPrivate . "',
+                                  Priority='" . (int) $this->Priority . "',
+                                  AppointmentTypeID='" . (int) $this->AppointmentTypeID . "',
+                                  AllDay='" . (int) $this->AllDay . "'
                                   WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );

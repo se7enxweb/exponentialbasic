@@ -111,9 +111,9 @@
                 $res[] = $db->query( "INSERT INTO eZSurvey_ResponseBool
                                    (ID, ResponseID, QuestionID, ChoiceID)
                                    VALUES (
-                                    '$this->ID',
-                                    '$this->ResponseID',
-                                    '$this->QuestionID',
+                                    '" . (int) $this->ID . "',
+                                    '" . (int) $this->ResponseID . "',
+                                    '" . (int) $this->QuestionID . "',
                                     '$this->ChoiceID'
                                    )");
 
@@ -124,9 +124,9 @@
                 // update
                 $db->lock( "eZSurvey_ResponseBool" );
                 $res[] = $db->query( "UPDATE eZSurvey_ResponseBool set
-                                      ID = '$this->ID',
-                                      ResponseID = '$this->ResponseID',
-                                      QuestionID = '$this->QuestionID',
+                                      ID = '" . (int) $this->ID . "',
+                                      ResponseID = '" . (int) $this->ResponseID . "',
+                                      QuestionID = '" . (int) $this->QuestionID . "',
                                       ChoiceID = '$this->ChoiceID'
                                       WHERE ID = '$this->ID'");
 

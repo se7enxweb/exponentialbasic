@@ -72,17 +72,17 @@ class eZTipClick
 		                         PageViewID,
 		                         TipID )
                                VALUES
-                               ( '$nextID',
-		                         '$this->PageViewID',
-		                         '$this->TipID' )" );
+                               ( '" . (int) $nextID . "',
+		                         '" . (int) $this->PageViewID . "',
+		                         '" . (int) $this->TipID . "' )" );
 
 			$this->ID = $nextID;
         }
         else
         {
             $res[] = $db->query( "UPDATE eZTip_Click SET
-		                         PageViewID='$this->PageViewID',
-		                         TipID='$this->TipID'
+		                         PageViewID='" . (int) $this->PageViewID . "',
+		                         TipID='" . (int) $this->TipID . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

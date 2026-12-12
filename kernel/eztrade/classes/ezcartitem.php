@@ -90,12 +90,12 @@ class eZCartItem
             $query = "INSERT INTO eZTrade_CartItem
                       ( ID, ProductID, CartID, Count, WishListItemID, VoucherInformationID )
                       VALUES
-                      ( '$nextID',
-                        '$this->ProductID',
-                        '$this->CartID',
-                        '$this->Count',
-                        '$this->WishListItemID',
-                        '$this->VoucherInformationID' )
+                      ( '" . (int) $nextID . "',
+                        '" . (int) $this->ProductID . "',
+                        '" . (int) $this->CartID . "',
+                        '" . (int) $this->Count . "',
+                        '" . (int) $this->WishListItemID . "',
+                        '" . (int) $this->VoucherInformationID . "' )
                       ";
             $res = $db->query( $query );
             $db->unlock();
@@ -105,11 +105,11 @@ class eZCartItem
         else
         {
             $res = $db->query( "UPDATE eZTrade_CartItem SET
-		                         ProductID='$this->ProductID',
-		                         CartID='$this->CartID',
-		                         Count='$this->Count',
-		                         WishListItemID='$this->WishListItemID',
-                                 VoucherInformationID='$this->VoucherInformationID'
+		                         ProductID='" . (int) $this->ProductID . "',
+		                         CartID='" . (int) $this->CartID . "',
+		                         Count='" . (int) $this->Count . "',
+		                         WishListItemID='" . (int) $this->WishListItemID . "',
+                                 VoucherInformationID='" . (int) $this->VoucherInformationID . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

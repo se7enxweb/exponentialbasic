@@ -110,17 +110,17 @@ class eZMedia
                                              OriginalFileName,
                                              PhotographerID,
                                              Created )
-                                    VALUES ( '$this->ID',
+                                    VALUES ( '" . (int) $this->ID . "',
                                              '$name',
                                              '$caption',
                                              '$description',
                                              '$filename',
-                                             '$this->UserID',
-                                             '$this->WritePermission',
-                                             '$this->ReadPermission',
+                                             '" . (int) $this->UserID . "',
+                                             '" . (int) $this->WritePermission . "',
+                                             '" . (int) $this->ReadPermission . "',
                                              '$originalfilename',
-                                             '$this->PhotographerID',
-                                             '$timeStamp' )");
+                                             '" . (int) $this->PhotographerID . "',
+                                             '" . (int) $timeStamp . "' )");
             $db->unlock();
         }
         else
@@ -130,11 +130,11 @@ class eZMedia
                                  Caption='$caption',
                                  Description='$description',
                                  FileName='$filename',
-                                 UserID='$this->UserID',
-                                 WritePermission='$this->WritePermission',
-                                 ReadPermission='$this->ReadPermission',
+                                 UserID='" . (int) $this->UserID . "',
+                                 WritePermission='" . (int) $this->WritePermission . "',
+                                 ReadPermission='" . (int) $this->ReadPermission . "',
                                  OriginalFileName='$originalfilename',
-                                 PhotographerID='$this->PhotographerID'
+                                 PhotographerID='" . (int) $this->PhotographerID . "'
                                  WHERE ID='$this->ID'
                                  " );
         }
@@ -276,7 +276,7 @@ class eZMedia
             $nextID = $db->nextID( "eZMediaCatalogue_MediaCategoryDefinition", "ID" );
 
             $query = "INSERT INTO eZMediaCatalogue_MediaCategoryDefinition ( ID, CategoryID, MediaID )
-                      VALUES ( '$nextID', '$categoryID', '$this->ID' )";
+                      VALUES ( '" . (int) $nextID . "', '" . (int) $categoryID . "', '" . (int) $this->ID . "' )";
 
             $res = $db->query( $query );
 
@@ -658,9 +658,9 @@ class eZMedia
             $query = "INSERT INTO eZMediaCatalogue_TypeLink
                       (ID, TypeID, MediaID)
                       VALUES
-                      ('$nextID',
-                       '$typeID',
-                       '$this->ID')";
+                      ('" . (int) $nextID . "',
+                       '" . (int) $typeID . "',
+                       '" . (int) $this->ID . "')";
 
             $res[] = $db->query( $query );
 

@@ -90,10 +90,10 @@ class eZURLTranslator
 
             $res = $db->query( "INSERT INTO eZURLTranslator_URL
                          ( ID, Source, Dest, Created ) VALUES
-                         ( '$nextID',
+                         ( '" . (int) $nextID . "',
                            '$this->Source',
 		                   '$this->Dest',
-		                   '$timeStamp' )
+		                   '" . (int) $timeStamp . "' )
                           " );
 
 			$this->ID = $nextID;

@@ -67,7 +67,7 @@ class eZBulkMailTemplate
             $result = $db->query( "INSERT INTO eZBulkMail_Template
                                   ( ID, Header, Name, Footer, Description )
                                   VALUES
-                                  ( '$nextID',
+                                  ( '" . (int) $nextID . "',
                                     '$header',
                                     '$name',
                                     '$footer',

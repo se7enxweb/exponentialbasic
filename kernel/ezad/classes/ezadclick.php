@@ -73,19 +73,19 @@ class eZAdClick
 		                         AdID,
                                  ClickPrice )
                                VALUES
-                               ( '$nextID',
-		                         '$this->PageViewID',
-		                         '$this->AdID',
-                                 '$this->ClickPrice' )" );
+                               ( '" . (int) $nextID . "',
+		                         '" . (int) $this->PageViewID . "',
+		                         '" . (int) $this->AdID . "',
+                                 '" . (float) $this->ClickPrice . "' )" );
 
 			$this->ID = $nextID;
         }
         else
         {
             $res[] = $db->query( "UPDATE eZAd_Click SET
-		                         PageViewID='$this->PageViewID',
-		                         AdID='$this->AdID',
-                                 ClickPrice='$this->ClickPrice'
+		                         PageViewID='" . (int) $this->PageViewID . "',
+		                         AdID='" . (int) $this->AdID . "',
+                                 ClickPrice='" . (float) $this->ClickPrice . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

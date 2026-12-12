@@ -80,7 +80,7 @@ class eZProductPermission
         $db->lock( "eZTrade_ProductPermissionLink" );
         $nextID = $db->nextID( "eZTrade_ProductPermissionLink" );
         $res[] = $db->query( "INSERT INTO eZTrade_ProductPermissionLink (ID, ProductID, GroupID)
-                              VALUES ('$nextID', '$productID', '$groupID')" );
+                              VALUES ('" . (int) $nextID . "', '" . (int) $productID . "', '" . (int) $groupID . "')" );
         $db->unlock();
         eZDB::finish( $res, $db );
     }

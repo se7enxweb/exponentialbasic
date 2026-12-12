@@ -82,17 +82,17 @@ class eZTodo
                                    Date,
                                    IsPublic)
                                   VALUES
-                                  ('$this->ID',
+                                  ('" . (int) $this->ID . "',
                                    '$name',
                                    '$description',
-                                   '$this->Category',
-                                   '$this->Priority',
-                                   '$due',
-                                   '$this->UserID',
-                                   '$this->OwnerID',
-                                   '$this->Status',
-                                   '$timestamp',
-                                   '$this->IsPublic')" );
+                                   '" . (int) $this->Category . "',
+                                   '" . (int) $this->Priority . "',
+                                   '" . (int) $due . "',
+                                   '" . (int) $this->UserID . "',
+                                   '" . (int) $this->OwnerID . "',
+                                   '" . (int) $this->Status . "',
+                                   '" . (int) $timestamp . "',
+                                   '" . (int) $this->IsPublic . "')" );
             $db->unlock();
         }
         else
@@ -100,13 +100,13 @@ class eZTodo
             $res[] = $db->query( "UPDATE eZTodo_Todo SET
                                               Name='$name',
                                               Description='$description',
-                                              Category='$this->Category',
-                                              Priority='$this->Priority',
-                                              Due='$due',
-                                              UserID='$this->UserID',
-                                              OwnerID='$this->OwnerID',
-                                              Status='$this->Status',
-                                              IsPublic='$this->IsPublic',
+                                              Category='" . (int) $this->Category . "',
+                                              Priority='" . (int) $this->Priority . "',
+                                              Due='" . (int) $due . "',
+                                              UserID='" . (int) $this->UserID . "',
+                                              OwnerID='" . (int) $this->OwnerID . "',
+                                              Status='" . (int) $this->Status . "',
+                                              IsPublic='" . (int) $this->IsPublic . "',
                                               Date=Date
                                               WHERE ID='$this->ID' ");
         }
@@ -549,7 +549,7 @@ class eZTodo
             $db->lock( "eZTodo_TodoLogLink" );
             $nextID = $db->nextID( "eZTodo_TodoLogLink", "ID" );
             $res[] = $db->query( "INSERT INTO eZTodo_TodoLogLink (ID, TodoID, LogID)
-                                  VALUES ('$nextID', '$this->ID', '$logID')" );
+                                  VALUES ('" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $logID . "')" );
             $db->unlock();
             eZDB::finish( $res, $db );
         }

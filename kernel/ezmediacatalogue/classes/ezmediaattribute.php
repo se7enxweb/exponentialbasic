@@ -92,13 +92,13 @@ class eZMediaAttribute
                                              Unit,
                                              Created)
                                             VALUES
-                                            ('$this->ID',
+                                            ('" . (int) $this->ID . "',
                                              '$this->Name',
                                              '$this->DefaultValue',
-                                             '$this->TypeID',
-                                             '$place',
+                                             '" . (int) $this->TypeID . "',
+                                             '" . (int) $place . "',
                                              '$this->Unit',
-                                             '$timeStamp')" );
+                                             '" . (int) $timeStamp . "')" );
 
         }
         else
@@ -108,7 +108,7 @@ class eZMediaAttribute
 		                                    DefaultValue='$this->DefaultValue',
                                             Created=Created,
 		                                    Unit='$this->Unit',
-		                                    TypeID='$this->TypeID' WHERE ID='$this->ID'" );
+		                                    TypeID='" . (int) $this->TypeID . "' WHERE ID='$this->ID'" );
 
         }
 
@@ -296,7 +296,7 @@ class eZMediaAttribute
                 $res = $db->query( "INSERT INTO eZMediaCatalogue_AttributeValue
                                                 (ID, MediaID, AttributeID, Value)
                                                 VALUES
-		                                        ('$nextID','$mediaID','$this->ID','$value')" );
+		                                        ('" . (int) $nextID . "','" . (int) $mediaID . "','" . (int) $this->ID . "','$value')" );
                 $db->unlock();
             }
             if ( $res == false )
@@ -344,8 +344,8 @@ class eZMediaAttribute
         $listid = $qry[ $db->fieldName( "ID" ) ];
         $db->begin();
         $db->lock( "eZMediaCatalogue_Attribute" );
-        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
         $db->unlock();
 
         if ( in_array( false, $res ) )
@@ -367,8 +367,8 @@ class eZMediaAttribute
         $listid = $qry[ $db->fieldName( "ID" ) ];
         $db->begin();
         $db->lock( "eZMediaCatalogue_Attribute" );
-        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZMediaCatalogue_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
         $db->unlock();
         if ( in_array( false, $res ) )
             $db->rollback();

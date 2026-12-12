@@ -71,11 +71,11 @@ class eZVote
         $res = $db->query( "INSERT INTO eZPoll_Vote
         ( ID, VotingIP, PollID, ChoiceID, UserID )
         VALUES
-        ( '$nextID',
+        ( '" . (int) $nextID . "',
           '$this->IP',
-          '$this->PollID',
-          '$this->ChoiceID',
-          '$this->UserID' ) ");
+          '" . (int) $this->PollID . "',
+          '" . (int) $this->ChoiceID . "',
+          '" . (int) $this->UserID . "' ) ");
         
 		$this->ID = $nextID;
 

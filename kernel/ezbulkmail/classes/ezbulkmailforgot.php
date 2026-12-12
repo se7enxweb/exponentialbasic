@@ -89,7 +89,7 @@ class eZBulkMailForgot
             $result = $db->query( "INSERT INTO eZBulkMail_Forgot
                         ( ID, Mail, Password, Hash )
                         VALUES
-                        ( '$nextID',
+                        ( '" . (int) $nextID . "',
                           '$this->Mail',
                           '$password',
                           '$this->Hash' )

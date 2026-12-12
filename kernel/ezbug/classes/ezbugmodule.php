@@ -87,11 +87,11 @@ class eZBugModule
             $res = $db->query( "INSERT INTO eZBug_Module
                                 (ID, Name, Description, ParentID, OwnerGroupID)
                                 VALUES
-                                ('$this->ID',
+                                ('" . (int) $this->ID . "',
                                  '$name',
                                  '$description',
-                                 '$this->ParentID',
-                                 '$this->OwnerGroupID')" );
+                                 '" . (int) $this->ParentID . "',
+                                 '" . (int) $this->OwnerGroupID . "')" );
             $db->unlock();
         }
         else
@@ -99,8 +99,8 @@ class eZBugModule
             $res = $db->query( "UPDATE eZBug_Module SET
 		                        Name='$name',
                                 Description='$description',
-                                ParentID='$this->ParentID',
-                                OwnerGroupID='$this->OwnerGroupID'
+                                ParentID='" . (int) $this->ParentID . "',
+                                OwnerGroupID='" . (int) $this->OwnerGroupID . "'
                                 WHERE ID='$this->ID'" );
         }
 
@@ -396,7 +396,7 @@ class eZBugModule
 
             $res = $query = "INSERT INTO eZBug_BugModuleLink
                              (ID, ModuleID, BugID) VALUES
-                             ('$nextID', '$this->ID', '$bugID')";
+                             ('" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $bugID . "')";
 
             $db->query( $query );
             $db->unlock();

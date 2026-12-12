@@ -88,10 +88,10 @@ class eZSectionFrontPage
             $res = $db->query( "INSERT INTO eZSiteManager_SectionFrontPageRow
                                      ( ID, SettingID, CategoryID, Placement  )
                                      VALUES
-                                     ( '$nextID',
-                                       '$this->SettingID',
-                                       '$this->CategoryID',
-                                       '$place'
+                                     ( '" . (int) $nextID . "',
+                                       '" . (int) $this->SettingID . "',
+                                       '" . (int) $this->CategoryID . "',
+                                       '" . (int) $place . "'
 				        )" );
 
 			$this->ID = $nextID;
@@ -99,8 +99,8 @@ class eZSectionFrontPage
         else
         {
             $query = "UPDATE eZSiteManager_SectionFrontPageRow SET
-		                             SettingID='$this->SettingID',
-		                             CategoryID='$this->CategoryID'
+		                             SettingID='" . (int) $this->SettingID . "',
+		                             CategoryID='" . (int) $this->CategoryID . "'
                                      WHERE ID='$this->ID'";
 
             $res = $db->query( $query );
@@ -236,8 +236,8 @@ class eZSectionFrontPage
         $listorder = $qry[$db->fieldName( "Placement" )];
         $listid = $qry[$db->fieldName( "ID" )];
 
-        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
 
         eZDB::finish( $res, $db );
     }
@@ -254,8 +254,8 @@ class eZSectionFrontPage
                                   WHERE Placement>'$this->Placement' ORDER BY Placement ASC", array( "Limit" => 1, "Offset" => 0 ) );
         $listorder = $qry[$db->fieldName( "Placement" )];
         $listid = $qry[$db->fieldName( "ID" )];
-        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZSiteManager_SectionFrontPageRow SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
 
         eZDB::finish( $res, $db );
     }

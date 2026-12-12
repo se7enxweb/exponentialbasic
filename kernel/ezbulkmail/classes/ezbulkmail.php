@@ -79,29 +79,29 @@ class eZBulkMail
             $result = $db->query( "INSERT INTO eZBulkMail_Mail
                                 ( ID, UserID, FromField, FromName, ReplyTo, Subject, BodyText, SentDate, IsDraft )
                                 VALUES
-                                ( '$nextID',
-                                  '$this->UserID',
+                                ( '" . (int) $nextID . "',
+                                  '" . (int) $this->UserID . "',
                                   '$this->From',
                                   '$fromname',
                                   '$replyto',
                                   '$subject',
                                   '$bodytext',
-                                  '$sentdate',
-                                  '$this->IsDraft' )
+                                  '" . (int) $sentdate . "',
+                                  '" . (int) $this->IsDraft . "' )
                                 " );
 			$this->ID = $nextID;
         }
         else
         {
             $result = $db->query( "UPDATE eZBulkMail_Mail SET
-		                         UserID='$this->UserID',
+		                         UserID='" . (int) $this->UserID . "',
                                  FromField='$this->From',
                                  FromName='$this->FromName',
                                  ReplyTo='$replyto',
                                  Subject='$subject',
                                  BodyText='$bodytext',
-                                 SentDate='$sentdate',
-                                 IsDraft='$this->IsDraft'
+                                 SentDate='" . (int) $sentdate . "',
+                                 IsDraft='" . (int) $this->IsDraft . "'
                                  WHERE ID='$this->ID'" );
         }
         $db->unlock();
@@ -361,7 +361,7 @@ class eZBulkMail
                $db->begin();
                $db->lock( "eZBulkMail_MailCategoryLink" );
 
-               $result = $db->query( "INSERT INTO eZBulkMail_MailCategoryLink ( CategoryID, MailID ) VALUES ( '$value', '$this->ID' ) " );
+               $result = $db->query( "INSERT INTO eZBulkMail_MailCategoryLink ( CategoryID, MailID ) VALUES ( '" . (int) $value . "', '" . (int) $this->ID . "' ) " );
 
                $db->unlock();
 
@@ -414,7 +414,7 @@ class eZBulkMail
         {
             $db->begin();
             $db->lock( "eZBulkMail_MailTemplateLink" );
-            $result = $db->query( "INSERT INTO eZBulkMail_MailTemplateLink ( MailID, TemplateID ) VALUES ( '$this->ID', '$templateID' ) " );
+            $result = $db->query( "INSERT INTO eZBulkMail_MailTemplateLink ( MailID, TemplateID ) VALUES ( '" . (int) $this->ID . "', '" . (int) $templateID . "' ) " );
             $db->unlock();
             if ( $result == false )
                 $db->rollback( );
@@ -565,7 +565,7 @@ class eZBulkMail
             $db = eZDB::globalDatabase();
             $db->begin();
             $timeStamp = (new eZDateTime())->timeStamp( true );
-            $result = $db->query( "UPDATE eZBulkMail_Mail SET SentDate='$timeStamp' WHERE ID='$this->ID'" );
+            $result = $db->query( "UPDATE eZBulkMail_Mail SET SentDate='" . (int) $timeStamp . "' WHERE ID='$this->ID'" );
             if ( $result == false )
                 $db->rollback( );
             else
@@ -769,7 +769,7 @@ class eZBulkMail
         $db->begin();
         $timeStamp = (new eZDateTime())->timeStamp( true );
         $id = $bulkMail->id();
-        $result = $db->query( "UPDATE eZBulkMail_Mail SET SentDate='$timeStamp' WHERE ID='$id'");
+        $result = $db->query( "UPDATE eZBulkMail_Mail SET SentDate='" . (int) $timeStamp . "' WHERE ID='$id'");
         if ( $result == false )
             $db->rollback( );
         else
@@ -831,7 +831,7 @@ class eZBulkMail
         $result = $db->query( "INSERT INTO eZBulkMail_SentLog
                   ( ID, SentDate, Mail, MailID )
                   VALUES
-                  ( '$nextID', '$timeStamp', '$mail', '$this->ID' )
+                  ( '" . (int) $nextID . "', '" . (int) $timeStamp . "', '$mail', '" . (int) $this->ID . "' )
                   " );
 
         $db->unlock();
@@ -856,7 +856,7 @@ class eZBulkMail
         $result = $db->query( "INSERT INTO eZBulkMail_CategoryDelay
                   ( ID, AddressID, CategoryID, Delay, MailID )
                   VALUES
-                  ( '$nextID', '$subscripter', '$category', '$delay', '$mailID' )
+                  ( '" . (int) $nextID . "', '" . (int) $subscripter . "', '" . (int) $category . "', '" . (int) $delay . "', '" . (int) $mailID . "' )
                   " );
 
         $db->unlock();

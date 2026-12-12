@@ -67,7 +67,7 @@ class eZBulkMailSubscriptionAddress
 
             $result = $db->query( "INSERT INTO eZBulkMail_SubscriptionAddress ( ID, EMail, Password )
                                  VALUES
-                                 ('$nextID',
+                                 ('" . (int) $nextID . "',
                                   '$this->EMail',
                                   '$password')
                                  " );
@@ -284,7 +284,7 @@ class eZBulkMailSubscriptionAddress
         $result = false;
         if ( count ( $check ) == 0 )
         {
-            $result = $db->query( "INSERT INTO eZBulkMail_SubscriptionLink ( AddressID, CategoryID ) VALUES ( '$this->ID', '$categoryID' )" );
+            $result = $db->query( "INSERT INTO eZBulkMail_SubscriptionLink ( AddressID, CategoryID ) VALUES ( '" . (int) $this->ID . "', '" . (int) $categoryID . "' )" );
 
             $db->unlock();
             if ( $result == false )
@@ -329,7 +329,7 @@ class eZBulkMailSubscriptionAddress
 
         $res[] = $db->query( "DELETE FROM eZBulkMail_SubscriptionCategorySettings WHERE CategoryID='$category'" );
         $nextID = $db->nextID( "eZBulkMail_SubscriptionCategorySettings", "ID" );
-        $res[] = $db->query( "INSERT INTO  eZBulkMail_SubscriptionCategorySettings ( ID, CategoryID, AddressID, Delay ) VALUES ( '$nextID','$category','$this->ID','$delay' )" );
+        $res[] = $db->query( "INSERT INTO  eZBulkMail_SubscriptionCategorySettings ( ID, CategoryID, AddressID, Delay ) VALUES ( '" . (int) $nextID . "','" . (int) $category . "','" . (int) $this->ID . "','" . (int) $delay . "' )" );
 
         $db->unlock();
         if ( in_array( false, $res ) )

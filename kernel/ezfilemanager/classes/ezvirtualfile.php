@@ -556,7 +556,7 @@ class eZVirtualFile
 
             $query = ( "INSERT INTO eZFileManager_FilePageViewLink
                        ( ID, PageViewID, FileID )
-                       VALUES ( '$nextID', '$this->ID', '$pageViewID' ) " );
+                       VALUES ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $pageViewID . "' ) " );
 
             $result = $db->query( $query );
             $db->unlock();

@@ -58,7 +58,7 @@ class eZMediaType
             $this->ID = $db->nextID( "eZMediaCatalogue_Type", "ID" );
             
             $res = $db->query( "INSERT INTO eZMediaCatalogue_Type (ID,Name) VALUES
-     		                         ('$this->ID','$this->Name')" );
+     		                         ('" . (int) $this->ID . "','$this->Name')" );
             $db->unlock();
         }
         else

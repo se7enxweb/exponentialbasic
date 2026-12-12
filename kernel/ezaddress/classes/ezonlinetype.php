@@ -84,12 +84,12 @@ class eZOnlineType
 
             $result = $db->query( "INSERT INTO eZAddress_OnlineType
                       ( ID, Name, ListOrder, URLPrefix, PrefixLink, PrefixVisual )
-                      VALUES ( '$nextID',
+                      VALUES ( '" . (int) $nextID . "',
                                '$name',
-                               '$this->ListOrder',
+                               '" . (int) $this->ListOrder . "',
                                '$this->URLPrefix',
-                               '$this->PrefixLink',
-                               '$this->PrefixVisual') " );
+                               '" . (int) $this->PrefixLink . "',
+                               '" . (int) $this->PrefixVisual . "') " );
 
 			$this->ID = $nextID;
 
@@ -98,10 +98,10 @@ class eZOnlineType
         {
             $result = $db->query( "UPDATE eZAddress_OnlineType SET
                                      Name='$name',
-                                     ListOrder='$this->ListOrder',
+                                     ListOrder='" . (int) $this->ListOrder . "',
                                      URLPrefix='$this->URLPrefix',
-                                     PrefixLink='$this->PrefixLink',
-                                     PrefixVisual='$this->PrefixVisual'
+                                     PrefixLink='" . (int) $this->PrefixLink . "',
+                                     PrefixVisual='" . (int) $this->PrefixVisual . "'
                                      WHERE ID='$this->ID'" );
         }
 
@@ -326,8 +326,8 @@ class eZOnlineType
         $listid = $qry[$db->fieldName( "ID" )];
 
         $db->begin();
-        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
     }
 
@@ -344,8 +344,8 @@ class eZOnlineType
         $listid = $qry[$db->fieldName( "ID" )];
 
         $db->begin();
-        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZAddress_OnlineType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
     }
 

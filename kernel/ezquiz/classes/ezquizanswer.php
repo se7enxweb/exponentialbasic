@@ -81,15 +81,15 @@ class eZQuizAnswer
             $res = $db->query( "INSERT INTO eZQuiz_Answer
                                   (ID, UserID, AlternativeID)
                                   VALUES
-                                  ('$this->ID','$userID','$alternativeID')" );
+                                  ('" . (int) $this->ID . "','" . (int) $userID . "','" . (int) $alternativeID . "')" );
             $db->unlock();
 
         }
         elseif ( is_numeric( $this->ID ) )
         {
             $res�= $db->query( "UPDATE eZQuiz_Answer SET
-                                     UserID='$userID',
-                                     AlternativeID='$alternativeID'
+                                     UserID='" . (int) $userID . "',
+                                     AlternativeID='" . (int) $alternativeID . "'
                                      WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );

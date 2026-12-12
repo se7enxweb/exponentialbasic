@@ -80,13 +80,13 @@ class eZTipCategory
             $res = $db->query( "INSERT INTO eZTip_Category
                          ( ID, Name, Description, ParentID, SectionID, IsPublished, LocationID )
                          VALUES
-                         ( '$nextID',
+                         ( '" . (int) $nextID . "',
                            '$name',
                            '$description',
-                           '$this->ParentID',
+                           '" . (int) $this->ParentID . "',
    			   '$this->SectionArray',
-			   '$isPublished',
-			   '$this->LocationID'
+			   '" . (int) $isPublished . "',
+			   '" . (int) $this->LocationID . "'
 				    )" );
             
 			$this->ID = $nextID;
@@ -96,10 +96,10 @@ class eZTipCategory
             $res = $db->query( "UPDATE eZTip_Category SET
                          Name='$name',
                          Description='$description',
-                         ParentID='$this->ParentID',
+                         ParentID='" . (int) $this->ParentID . "',
 						 SectionID='$this->SectionArray',
-						 IsPublished='$isPublished',
-						 LocationID='$this->LocationID'
+						 IsPublished='" . (int) $isPublished . "',
+						 LocationID='" . (int) $this->LocationID . "'
 						 WHERE ID='$this->ID'" );
         }
 
@@ -458,9 +458,9 @@ class eZTipCategory
                            eZTip_TipCategoryLink
                       ( ID, CategoryID, TipID )
                       VALUES
-                      ( '$nextID',
-                        '$this->ID',
-                        '$tipID' )";
+                      ( '" . (int) $nextID . "',
+                        '" . (int) $this->ID . "',
+                        '" . (int) $tipID . "' )";
             
             $res = $db->query( $query );
 

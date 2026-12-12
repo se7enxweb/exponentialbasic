@@ -75,8 +75,8 @@ class eZGroupEditor
         else
         {
             $this->Database->query( "UPDATE eZGroupEventCalendar_GroupEditor SET
-			                        UserID = '$this->UserID',
-									GroupID = '$this->GroupID'
+			                        UserID = '" . (int) $this->UserID . "',
+									GroupID = '" . (int) $this->GroupID . "'
 									WHERE ID='$this->ID'" );
         }
         

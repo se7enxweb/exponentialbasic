@@ -230,7 +230,7 @@ class eZLinkItem
             $db->lock( "eZModule_LinkModuleType" );
             $nextID = $db->nextID( "eZModule_LinkModuleType", "ID" );            
 
-            $res = $db->query( "INSERT INTO eZModule_LinkModuleType ( ID, Module, Type ) VALUES ( '$nextID', '$module', '$type' )" );
+            $res = $db->query( "INSERT INTO eZModule_LinkModuleType ( ID, Module, Type ) VALUES ( '" . (int) $nextID . "', '$module', '$type' )" );
             $this->ModuleType = $nextID;
             $db->unlock();
 

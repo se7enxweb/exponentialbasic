@@ -83,9 +83,9 @@ class eZSection
             $res = $db->query( "INSERT INTO eZSiteManager_Section
                                      ( ID,  Name, Created, Description, TemplateStyle, SiteDesign, Language )
                                      VALUES
-                                     ( '$nextID',
+                                     ( '" . (int) $nextID . "',
                                        '$name',
-                                       '$timeStamp',
+                                       '" . (int) $timeStamp . "',
                                        '$description',
                                        '$templateStyle',
                                        '$siteDesign',
@@ -443,9 +443,9 @@ class eZSection
         $res[] = $db->query( "INSERT INTO eZSiteManager_SectionFrontPageRowLink
                                      ( ID,  SectionID, FrontPageID )
                                      VALUES
-                                     ( '$nextID',
-                                       '$this->ID',
-                                       '$rowID'
+                                     ( '" . (int) $nextID . "',
+                                       '" . (int) $this->ID . "',
+                                       '" . (int) $rowID . "'
                                         )" );
 
         $db->unlock();

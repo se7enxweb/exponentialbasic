@@ -88,15 +88,15 @@ class eZSourceSite
                                  Decoder,
                                  AutoPublish )
                                VALUES
-                               ( '$nextID',
+                               ( '" . (int) $nextID . "',
                                  '$name',
                                  '$url',
                                  '$login',
                                  '$password',
-                                 '$this->CategoryID',
-                                 '$this->IsActive',
+                                 '" . (int) $this->CategoryID . "',
+                                 '" . (int) $this->IsActive . "',
                                  '$this->Decoder',
-                                 '$this->AutoPublish' )" );
+                                 '" . (int) $this->AutoPublish . "' )" );
 
 			$this->ID = $nextID;
         }
@@ -107,10 +107,10 @@ class eZSourceSite
                                  URL='$url',
                                  Login='$login',
                                  Password='$password',
-                                 CategoryID='$this->CategoryID',
+                                 CategoryID='" . (int) $this->CategoryID . "',
                                  Decoder='$this->Decoder',
-                                 IsActive='$this->IsActive',
-                                 AutoPublish='$this->AutoPublish'
+                                 IsActive='" . (int) $this->IsActive . "',
+                                 AutoPublish='" . (int) $this->AutoPublish . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

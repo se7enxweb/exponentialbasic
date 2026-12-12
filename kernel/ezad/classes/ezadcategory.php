@@ -78,10 +78,10 @@ class eZAdCategory
             $res = $db->query( "INSERT INTO eZAd_Category
                          ( ID, Name, Description, ParentID )
                          VALUES
-                         ( '$nextID',
+                         ( '" . (int) $nextID . "',
                            '$name',
                            '$description',
-                           '$this->ParentID' )" );
+                           '" . (int) $this->ParentID . "' )" );
 
 			$this->ID = $nextID;
         }
@@ -90,7 +90,7 @@ class eZAdCategory
             $res = $db->query( "UPDATE eZAd_Category SET
                          Name='$name',
                          Description='$description',
-                        ParentID='$this->ParentID' WHERE ID='$this->ID'" );
+                        ParentID='" . (int) $this->ParentID . "' WHERE ID='$this->ID'" );
         }
 
         $db->unlock();
@@ -397,9 +397,9 @@ class eZAdCategory
                            eZAd_AdCategoryLink
                       ( ID, CategoryID, AdID )
                       VALUES
-                      ( '$nextID',
-                        '$this->ID',
-                        '$adID' )";
+                      ( '" . (int) $nextID . "',
+                        '" . (int) $this->ID . "',
+                        '" . (int) $adID . "' )";
 
             $res = $db->query( $query );
 

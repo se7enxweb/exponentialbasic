@@ -95,11 +95,11 @@ class eZOptionValue
                                  RemoteID,
                                  OptionID )
                                VALUES
-                               ( '$nextID',
+                               ( '" . (int) $nextID . "',
 	                          $price,
-                                 '$placement',
+                                 '" . (int) $placement . "',
                                  '$this->RemoteID',
-                                 '$this->OptionID' )" );
+                                 '" . (int) $this->OptionID . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -108,7 +108,7 @@ class eZOptionValue
             $ret[] = $db->query( "UPDATE eZTrade_OptionValue SET
 		                         Price=$price,
                                  RemoteID='$this->RemoteID',
-                                 OptionID='$this->OptionID'
+                                 OptionID='" . (int) $this->OptionID . "'
                                  WHERE ID='$this->ID'" );
         }
 
@@ -226,8 +226,8 @@ class eZOptionValue
                                       ( ID,
                                         Quantity )
                                       VALUES
-                                      ('$nextID',
-                                       '$quantity')" );
+                                      ('" . (int) $nextID . "',
+                                       '" . (int) $quantity . "')" );
 
         $q_id = $nextID;
 
@@ -236,8 +236,8 @@ class eZOptionValue
                                       ( ValueID,
                                         QuantityID )
                                       VALUES
-                                      ('$id',
-                                       '$q_id' )" );
+                                      ('" . (int) $id . "',
+                                       '" . (int) $q_id . "' )" );
 
         $db->unlock();
         eZDB::finish( $ret, $db );
@@ -359,10 +359,10 @@ class eZOptionValue
                                     ValueID,
                                     Placement )
                                   VALUES
-                                  ( '$nextID',
+                                  ( '" . (int) $nextID . "',
                                     '$desc',
-                                    '$id',
-                                    '$placement')" );
+                                    '" . (int) $id . "',
+                                    '" . (int) $placement . "')" );
             $placement++;
         }
 

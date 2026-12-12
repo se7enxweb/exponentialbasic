@@ -69,7 +69,7 @@ class eZTodoLog
             $res[] = $db->query( "INSERT INTO eZTodo_Log
 		                          (ID, Log, Created)
                                   VALUES
-                                  ('$this->ID','$log','$timeStamp')" );
+                                  ('" . (int) $this->ID . "','$log','" . (int) $timeStamp . "')" );
             $db->unlock();
             $this->get( $this->ID );
         }

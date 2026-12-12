@@ -81,11 +81,11 @@ class eZProductCurrency
 		                 Created,
 		                 PrefixSign )
                        VALUES
-		               ( '$nextID',
+		               ( '" . (int) $nextID . "',
                          '$this->Name',
 		                 '$this->Sign',
 		                 '$this->Value',
-		                 '$timeStamp',
+		                 '" . (int) $timeStamp . "',
 		                 '$this->PrefixSign' )" );
             $db->unlock();
 			$this->ID = $nextID;

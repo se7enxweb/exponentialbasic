@@ -90,14 +90,14 @@ class eZVoucher
             $res = $db->query( "INSERT INTO eZTrade_Voucher
                       ( ID, Created, Price, Available, KeyNumber, UserID, ProductID, TotalValue )
                       VALUES
-                      ( '$nextID',
-                        '$timeStamp',
-                        '$this->Price',
-                        '$this->Available',
+                      ( '" . (int) $nextID . "',
+                        '" . (int) $timeStamp . "',
+                        '" . (float) $this->Price . "',
+                        '" . (int) $this->Available . "',
                         '$this->KeyNumber',
-                        '$this->UserID',
-                        '$this->ProductID',
-                        '$this->TotalValue'
+                        '" . (int) $this->UserID . "',
+                        '" . (int) $this->ProductID . "',
+                        '" . (int) $this->TotalValue . "'
                             )" );
 
 			$this->ID = $nextID;
@@ -106,12 +106,12 @@ class eZVoucher
         {
             $res = $db->query( "UPDATE eZTrade_Voucher SET
                                      Created=Created,
-                                     Price='$this->Price',
-                                     Available='$this->Available',
+                                     Price='" . (float) $this->Price . "',
+                                     Available='" . (int) $this->Available . "',
                                      KeyNumber='$this->KeyNumber',
-                                     UserID='$this->UserID',
-                                     ProductID='$this->ProductID',
-                                     TotalValue='$this->TotalValue'
+                                     UserID='" . (int) $this->UserID . "',
+                                     ProductID='" . (int) $this->ProductID . "',
+                                     TotalValue='" . (int) $this->TotalValue . "'
                                      WHERE ID='$this->ID'" );
         }
         $db->unlock();

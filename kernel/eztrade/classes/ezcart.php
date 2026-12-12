@@ -104,10 +104,10 @@ class eZCart
                                   PersonID,
                                   CompanyID )
                                 VALUES
-                                ( '$nextID',
-                                  '$this->SessionID',
-                                  '$this->PersonID',
-                                  '$this->CompanyID' )
+                                ( '" . (int) $nextID . "',
+                                  '" . (int) $this->SessionID . "',
+                                  '" . (int) $this->PersonID . "',
+                                  '" . (int) $this->CompanyID . "' )
                                " );
             $db->unlock();
 
@@ -116,9 +116,9 @@ class eZCart
         else
         {
             $query = "UPDATE eZTrade_Cart SET
-                                SessionID='$this->SessionID',
-                                PersonID='$this->PersonID',
-                                CompanyID='$this->CompanyID'
+                                SessionID='" . (int) $this->SessionID . "',
+                                PersonID='" . (int) $this->PersonID . "',
+                                CompanyID='" . (int) $this->CompanyID . "'
                                 WHERE ID='$this->ID'";
             $res = $db->query( $query );
         }
@@ -1184,10 +1184,10 @@ if ( count( $cartshipoptions_array ) == 1 )
                                           ServiceCode,
                                           CartID )
                                         VALUES
-                                        ( '$nextID',
-                                          '$addressid',
+                                        ( '" . (int) $nextID . "',
+                                          '" . (int) $addressid . "',
                                           '$shipservice',
-                                          '$this->ID' )
+                                          '" . (int) $this->ID . "' )
                                       " );
           $db->unlock();
       }

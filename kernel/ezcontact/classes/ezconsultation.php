@@ -92,12 +92,12 @@ class eZConsultation
             $res[] = $db->query( "INSERT INTO eZContact_Consultation
                                   (ID, ShortDesc, Description, StateID, EmailNotifications, Date)
                                   VALUES
-                                  ('$this->ID',
+                                  ('" . (int) $this->ID . "',
                                    '$shortdesc',
                                    '$description',
-                                   '$this->State',
+                                   '" . (int) $this->State . "',
                                    '$emailnotice',
-	                               '$date')" );
+	                               '" . (int) $date . "')" );
 
             $db->unlock();
         }
@@ -106,9 +106,9 @@ class eZConsultation
             $res[] = $db->query( "UPDATE eZContact_Consultation SET
                                         ShortDesc='$shortdesc',
                                         Description='$description',
-                                        StateID='$this->State',
+                                        StateID='" . (int) $this->State . "',
                                         EmailNotifications='$this->EmailNotice',
-                                        Date='$date'
+                                        Date='" . (int) $date . "'
                                         WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );
@@ -210,7 +210,7 @@ class eZConsultation
         $res = $db->query( "INSERT INTO eZContact_ConsultationGroupsDict
                             (ConsultationID, GroupID)
                             VALUES
-                            ('$this->ID', '$groupid')" );
+                            ('" . (int) $this->ID . "', '" . (int) $groupid . "')" );
         eZDB::finish( $res, $db );
     }
 
@@ -787,7 +787,7 @@ class eZConsultation
         $db->query( "INSERT INTO eZContact_ConsultationPersonUserDict
                      (ConsultationID, PersonID, UserID)
                      VALUES
-                     ('$this->ID', '$person', '$user')" );
+                     ('" . (int) $this->ID . "', '" . (int) $person . "', '" . (int) $user . "')" );
         $db->unlock();
         eZDB::finish( $res, $db );
     }
@@ -803,7 +803,7 @@ class eZConsultation
         $res[] = $db->query( "INSERT INTO eZContact_ConsultationCompanyUserDict
                               (ConsultationID, CompanyID, UserID)
                               VALUES
-                              ('$this->ID', '$company', '$user')" );
+                              ('" . (int) $this->ID . "', '" . (int) $company . "', '" . (int) $user . "')" );
         eZDB::finish( $res, $db );
     }
 

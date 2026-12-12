@@ -121,8 +121,8 @@ class eZMail
             $result = $db->query( "INSERT INTO eZMail_Mail ( ID, UserID, ToField, FromField, Cc, Bcc,
                                  MessageID, Reference, ReplyTo, Subject, BodyText, Status, Size, UDate )
                                  VALUES (
-                                 '$nextID',
-		                         '$this->UserID',
+                                 '" . (int) $nextID . "',
+		                         '" . (int) $this->UserID . "',
                                  '$to',
                                  '$from',
                                  '$cc',
@@ -132,9 +132,9 @@ class eZMail
                                  '$replyto',
                                  '$subject',
                                  '$body',
-                                 '$this->Status',
-                                 '$this->Size',
-                                 '$this->UDate'
+                                 '" . (int) $this->Status . "',
+                                 '" . (int) $this->Size . "',
+                                 '" . (int) $this->UDate . "'
                                  )
                        " );
             $db->unlock();
@@ -143,7 +143,7 @@ class eZMail
         else
         {
             $result = $db->query( "UPDATE eZMail_Mail SET
-		                         UserID='$this->UserID',
+		                         UserID='" . (int) $this->UserID . "',
                                  ToField='$to',
                                  FromField='$from',
                                  Cc='$cc',
@@ -153,9 +153,9 @@ class eZMail
                                  ReplyTo='$replyto',
                                  Subject='$subject',
                                  BodyText='$body',
-                                 Status='$this->Status',
-                                 Size='$this->Size',
-                                 UDate='$this->UDate'
+                                 Status='" . (int) $this->Status . "',
+                                 Size='" . (int) $this->Size . "',
+                                 UDate='" . (int) $this->UDate . "'
                                  WHERE ID='$this->ID'
                                  " );
         }
@@ -188,7 +188,7 @@ class eZMail
         $res[] = $db->query( "INSERT INTO eZMail_MailContactLink
                               (ID, MailID, $contact)
                               VALUES
-                              ('$nextID', '$mailID', '$contactID')" );
+                              ('" . (int) $nextID . "', '" . (int) $mailID . "', '$contactID')" );
         $db->unlock();
         eZDB::finish( $res, $db );
     }
@@ -564,7 +564,7 @@ class eZMail
         $this->Status = $status;
         $db = eZDB::globalDatabase();
         if ( $directWrite == true )
-            $db->query( "UPDATE eZMail_Mail SET Status='$status' where ID='$this->ID'" );
+            $db->query( "UPDATE eZMail_Mail SET Status='" . (int) $status . "' where ID='$this->ID'" );
     }
 
     /*!
@@ -646,7 +646,7 @@ class eZMail
         $result = $db->query( "INSERT INTO eZMail_FetchedMail
                                (UserID, MessageID)
                                VALUES
-                               ('$this->UserID', '$this->MessageID')" );
+                               ('" . (int) $this->UserID . "', '$this->MessageID')" );
         if ( $result == false )
             $db->rollback( );
         else
@@ -765,7 +765,7 @@ class eZMail
            $fileID = $file->id();
 
            $db->query( "INSERT INTO eZMail_MailAttachmentLink (MailID, FileID)
-                        VALUES ('$this->ID', '$fileID')" );
+                        VALUES ('" . (int) $this->ID . "', '" . (int) $fileID . "')" );
 
            $this->calculateSize();
        }
@@ -819,7 +819,7 @@ class eZMail
             $imageID = $image->id();
             $db = eZDB::globalDatabase();
             $db->begin();
-            $res[] = $db->query( "INSERT INTO eZMail_MailImageLink (MailID, ImageID ) VALUES ('$this->ID', '$imageID')" );
+            $res[] = $db->query( "INSERT INTO eZMail_MailImageLink (MailID, ImageID ) VALUES ('" . (int) $this->ID . "', '" . (int) $imageID . "')" );
             eZDB::finish( $res, $db );
         }
     }

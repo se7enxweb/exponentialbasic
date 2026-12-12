@@ -129,14 +129,14 @@ class eZProductCategory
             $query = "INSERT INTO eZTrade_Category
                                 ( ID, Name, Description, SortMode, RemoteID, ImageID, SectionID, Parent )
                                 VALUES
-                                ( '$nextID',
+                                ( '" . (int) $nextID . "',
                                   '$name',
                                   '$description',
-                                  '$this->SortMode',
+                                  '" . (int) $this->SortMode . "',
                                   '$remoteID',
-                                  '$this->ImageID',
-                                  '$this->SectionID',
-                                  '$this->Parent' ) ";
+                                  '" . (int) $this->ImageID . "',
+                                  '" . (int) $this->SectionID . "',
+                                  '" . (int) $this->Parent . "' ) ";
 
             $res = $db->query( $query );
 
@@ -148,11 +148,11 @@ class eZProductCategory
             $query = "UPDATE eZTrade_Category SET
 		                         Name='$name',
                                  Description='$description',
-                                 SortMode='$this->SortMode',
+                                 SortMode='" . (int) $this->SortMode . "',
                                  RemoteID='$this->RemoteID',
-                                 ImageID='$this->ImageID',
-                                 SectionID='$this->SectionID',
-                                 Parent='$this->Parent' WHERE ID='$this->ID'";
+                                 ImageID='" . (int) $this->ImageID . "',
+                                 SectionID='" . (int) $this->SectionID . "',
+                                 Parent='" . (int) $this->Parent . "' WHERE ID='$this->ID'";
              $res = $db->query( $query );
         }
 
@@ -608,7 +608,7 @@ class eZProductCategory
 
         $query = ( "INSERT INTO eZTrade_ProductCategoryLink
                     (ID, CategoryID, ProductID, Placement)
-                    VALUES ('$nextID', '$categoryid', '$prodID', '$placement')" );
+                    VALUES ('" . (int) $nextID . "', '" . (int) $categoryid . "', '" . (int) $prodID . "', '" . (int) $placement . "')" );
 
         $res = $db->query( $query );
         $db->unlock();
@@ -910,9 +910,9 @@ class eZProductCategory
             $res = $db->query( "INSERT INTO eZTrade_CategoryOptionLink
                              ( ID, CategoryID, OptionID )
                              VALUES
-                             ( '$nextID',
-                               '$this->ID',
-                               '$optionID' )
+                             ( '" . (int) $nextID . "',
+                               '" . (int) $this->ID . "',
+                               '" . (int) $optionID . "' )
                              " );
             $db->unlock();
 
@@ -970,8 +970,8 @@ class eZProductCategory
            if ( is_numeric( $listid ) )
            {
                $db->begin();
-               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='$placement' WHERE ID='$listid'" );
-               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='$newPlacement' WHERE ID='$linkID'" );
+               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='" . (int) $placement . "' WHERE ID='$listid'" );
+               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='" . (int) $newPlacement . "' WHERE ID='$linkID'" );
                if ( in_array( false, $res ) )
                    $db->rollback( );
                else
@@ -1005,8 +1005,8 @@ class eZProductCategory
            if ( is_numeric( $listid ) )
            {
                $db->begin();
-               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='$placement' WHERE ID='$listid'" );
-               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='$newPlacement' WHERE ID='$linkID'" );
+               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='" . (int) $placement . "' WHERE ID='$listid'" );
+               $res[] = $db->query( "UPDATE eZTrade_ProductCategoryLink SET Placement='" . (int) $newPlacement . "' WHERE ID='$linkID'" );
                if ( in_array( false, $res ) )
                    $db->rollback( );
                else

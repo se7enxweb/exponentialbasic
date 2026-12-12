@@ -113,11 +113,11 @@
                 $res[] = $db->query( "INSERT INTO eZSurvey_ResponseRank
                                    (ID, ResponseID, QuestionID, ChoiceID, Rank)
                                    VALUES (
-                                    '$this->ID',
-                                    '$this->ResponseID',
-                                    '$this->QuestionID',
-                                    '$this->ChoiceID',
-                                    '$this->Rank'
+                                    '" . (int) $this->ID . "',
+                                    '" . (int) $this->ResponseID . "',
+                                    '" . (int) $this->QuestionID . "',
+                                    '" . (int) $this->ChoiceID . "',
+                                    '" . (int) $this->Rank . "'
                                    )");
 
                 $db->unlock();
@@ -127,11 +127,11 @@
                 // update
                 $db->lock( "eZSurvey_ResponseRank" );
                 $res[] = $db->query( "UPDATE eZSurvey_ResponseRank set
-                                      ID = '$this->ID',
-                                      ResponseID = '$this->ResponseID',
-                                      QuestionID = '$this->QuestionID',
-                                      ChoiceID = '$this->ChoiceID',
-                                      Rank = '$this->Rank'
+                                      ID = '" . (int) $this->ID . "',
+                                      ResponseID = '" . (int) $this->ResponseID . "',
+                                      QuestionID = '" . (int) $this->QuestionID . "',
+                                      ChoiceID = '" . (int) $this->ChoiceID . "',
+                                      Rank = '" . (int) $this->Rank . "'
                                       WHERE ID = '$this->ID'");
 
                 $db->unlock();

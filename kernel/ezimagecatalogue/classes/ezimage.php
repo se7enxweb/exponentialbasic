@@ -145,18 +145,18 @@ class eZImage
                                              PhotographerID,
                                              Keywords,
                                              Created )
-                                    VALUES ( '$this->ID',
+                                    VALUES ( '" . (int) $this->ID . "',
                                              '$name',
                                              '$caption',
                                              '$description',
                                              '$filename',
-                                             '$this->UserID',
-                                             '$this->WritePermission',
-                                             '$this->ReadPermission',
+                                             '" . (int) $this->UserID . "',
+                                             '" . (int) $this->WritePermission . "',
+                                             '" . (int) $this->ReadPermission . "',
                                              '$originalfilename',
-                                             '$this->PhotographerID',
+                                             '" . (int) $this->PhotographerID . "',
                                              '$keywords',
-                                             '$timeStamp' )");
+                                             '" . (int) $timeStamp . "' )");
             $db->unlock();
         }
         else
@@ -176,11 +176,11 @@ class eZImage
                                  Caption='$caption',
                                  Description='$description',
                                  FileName='$filename',
-                                 UserID='$this->UserID',
-                                 WritePermission='$this->WritePermission',
-                                 ReadPermission='$this->ReadPermission',
+                                 UserID='" . (int) $this->UserID . "',
+                                 WritePermission='" . (int) $this->WritePermission . "',
+                                 ReadPermission='" . (int) $this->ReadPermission . "',
                                  OriginalFileName='$originalfilename',
-                                 PhotographerID='$this->PhotographerID',
+                                 PhotographerID='" . (int) $this->PhotographerID . "',
                                  Keywords='$keywords'
                                  WHERE ID='$this->ID'
                                  " );
@@ -474,7 +474,7 @@ class eZImage
             $nextID = $db->nextID( "eZImageCatalogue_ImageCategoryDefinition", "ID" );
 
             $query = "INSERT INTO eZImageCatalogue_ImageCategoryDefinition ( ID, CategoryID, ImageID )
-                      VALUES ( '$nextID', '$categoryID', '$this->ID' )";
+                      VALUES ( '" . (int) $nextID . "', '" . (int) $categoryID . "', '" . (int) $this->ID . "' )";
 
             $res = $db->query( $query );
 
@@ -1504,7 +1504,7 @@ class eZImage
             $res = $db->query( "INSERT INTO eZImageCatalogue_ImageForumLink
                                 ( ID, ImageID, ForumID )
                                 VALUES
-                                ( '$nextID', '$this->ID', '$forumID' )" );
+                                ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $forumID . "' )" );
 
             $db->unlock();
 

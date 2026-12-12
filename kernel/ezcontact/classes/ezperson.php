@@ -82,12 +82,12 @@ class eZPerson
                                    ContactTypeID,
 				   ImageID)
                                   VALUES
-                                  ('$this->ID',
+                                  ('" . (int) $this->ID . "',
                                    '$firstname',
                                    '$lastname',
                                    '$comment',
-                                   '$birth',
-                                   '$this->ContactType',
+                                   '" . (int) $birth . "',
+                                   '" . (int) $this->ContactType . "',
 				                   '$this->ImageID')" );
             $db->unlock();
             $firstname = strtolower( $firstname );
@@ -95,11 +95,11 @@ class eZPerson
             $res[] = $db->query( "INSERT INTO eZContact_PersonIndex
                                   (PersonID, Value, Type)
                                   VALUES
-                                  ('$this->ID', '$firstname', '0')" );
+                                  ('" . (int) $this->ID . "', '$firstname', '0')" );
             $res[] = $db->query( "INSERT INTO eZContact_PersonIndex
                                   (PersonID, Value, Type)
                                   VALUES
-                                  ('$this->ID', '$lastname', '0')" );
+                                  ('" . (int) $this->ID . "', '$lastname', '0')" );
         }
         else
         {
@@ -108,7 +108,7 @@ class eZPerson
                                           LastName='$lastname',
 	                                      Comment='$comment',
 	                                      BirthDate=$birth,
-					      ContactTypeID='$this->ContactType',
+					      ContactTypeID='" . (int) $this->ContactType . "',
 					      ImageID='$this->ImageID'
                                           WHERE ID='$this->ID'";
             $firstname = strtolower( $firstname );
@@ -495,7 +495,7 @@ class eZPerson
                 $res[] = $db->query( "INSERT INTO eZContact_PersonAddressDict
                                       (PersonID, AddressID)
                                       VALUES
-                                      ('$this->ID', '$addressID')" );
+                                      ('" . (int) $this->ID . "', '" . (int) $addressID . "')" );
                 eZDB::finish( $res, $db );
             }
             $ret = true;
@@ -572,11 +572,11 @@ class eZPerson
                 $res[] = $db->query( "INSERT INTO eZContact_PersonPhoneDict
                                       (PersonID, PhoneID)
                                       VALUES
-                                      ('$this->ID', '$phoneID')" );
+                                      ('" . (int) $this->ID . "', '" . (int) $phoneID . "')" );
                 $res[] = $db->query( "INSERT INTO eZContact_PersonIndex
                                       (PersonID, Value, Type)
                                       VALUES
-                                      ('$this->ID', '$phoneno', '1')" );
+                                      ('" . (int) $this->ID . "', '$phoneno', '1')" );
                 eZDB::finish( $res, $db );
             }
 
@@ -779,11 +779,11 @@ class eZPerson
                 $res[] = $db->query( "INSERT INTO eZContact_PersonOnlineDict
                                       (PersonID, OnlineID)
                                       VALUES
-                                      ('$this->ID', '$onlineID')" );
+                                      ('" . (int) $this->ID . "', '" . (int) $onlineID . "')" );
                 $res[] = $db->query( "INSERT INTO eZContact_PersonIndex
                                       (PersonID, Value, Type)
                                       VALUES
-                                      ('$this->ID', '$url', '2')" );
+                                      ('" . (int) $this->ID . "', '$url', '2')" );
                 eZDB::finish( $res, $db );
             }
 
@@ -836,7 +836,7 @@ class eZPerson
                 $res[] = $db->query( "INSERT INTO eZContact_UserPersonDict
                                       (PersonID, UserID)
                                       VALUES
-                                      ('$this->ID', '$userID')" );
+                                      ('" . (int) $this->ID . "', '" . (int) $userID . "')" );
                 eZDB::finish( $res, $db );
             }
             $ret = true;
@@ -987,7 +987,7 @@ class eZPerson
                 $checkQuery = "INSERT INTO eZContact_PersonProjectDict
                                (PersonID, ProjectID)
                                VALUES
-                               ('$id', '$value')";
+                               ('" . (int) $id . "', '" . (int) $value . "')";
                 $res[] = $db->query( $checkQuery );
             }
         }
@@ -1078,7 +1078,7 @@ class eZPerson
             {
                 $res[] = $db->query( "UPDATE eZContact_PersonImageDefinition
                                       SET
-                                      LogoImageID='$imageID'
+                                      LogoImageID='" . (int) $imageID . "'
                                       WHERE
                                       PersonID='$id'" );
             }
@@ -1087,7 +1087,7 @@ class eZPerson
                 $res[] = $db->query( "INSERT INTO eZContact_PersonImageDefinition
                                       (PersonID, LogoImageID)
                                       VALUES
-                                      ('$id', '$imageID')" );
+                                      ('" . (int) $id . "', '" . (int) $imageID . "')" );
             }
             eZDB::finish( $res, $db );
         }

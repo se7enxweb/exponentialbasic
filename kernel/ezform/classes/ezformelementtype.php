@@ -77,7 +77,7 @@ class eZFormElementType
             $res[] = $db->query( "INSERT INTO eZForm_FormElementType
                          ( ID, Name, Description )
                          VALUES
-                         ( '$nextID', '$name', '$description' )" );
+                         ( '" . (int) $nextID . "', '$name', '$description' )" );
 
 			$this->ID = $nextID;
         }

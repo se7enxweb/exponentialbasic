@@ -79,7 +79,7 @@ class eZBugPriority
             $db->lock( "eZBug_Priority", "ID" );
             $this->ID = $db->nextID( "eZBug_Priority", "ID" );
             $res = $db->query( "INSERT INTO eZBug_Priority (ID, Name)
-                                            VALUES ('$this->ID', '$name')" );
+                                            VALUES ('" . (int) $this->ID . "', '$name')" );
             $db->unlock();
         }
         else

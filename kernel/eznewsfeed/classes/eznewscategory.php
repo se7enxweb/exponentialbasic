@@ -77,10 +77,10 @@ class eZNewsCategory
                                  Description,
                                  ParentID )
                                VALUES
-                               ( '$nextID',
+                               ( '" . (int) $nextID . "',
                                  '$name',
                                  '$description',
-                                 '$this->ParentID' )" );
+                                 '" . (int) $this->ParentID . "' )" );
 			$this->ID = $nextID;
         }
         else
@@ -88,7 +88,7 @@ class eZNewsCategory
             $ret[] = $db->query( "UPDATE eZNewsFeed_Category SET
 		                         Name='$name',
                                  Description='$description',
-                                 ParentID='$this->ParentID' WHERE ID='$this->ID'" );
+                                 ParentID='" . (int) $this->ParentID . "' WHERE ID='$this->ID'" );
         }
 
         eZDB::finish( $ret, $db );
@@ -331,9 +331,9 @@ class eZNewsCategory
                             CategoryID,
                             NewsID )
                           VALUES
-                          ( '$nextID',
-                            '$this->ID',
-                            '$newsID' )" );
+                          ( '" . (int) $nextID . "',
+                            '" . (int) $this->ID . "',
+                            '" . (int) $newsID . "' )" );
 
            eZDB::finish( $ret, $db );
        }

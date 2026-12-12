@@ -65,12 +65,12 @@ class eZLinkCategory
         $queryText = "INSERT INTO eZLink_Category
                 (ID, Parent, Name, ImageID, Description, SectionID)
                 VALUES
-                ('$nextID',
-                 '$this->Parent',
+                ('" . (int) $nextID . "',
+                 '" . (int) $this->Parent . "',
                  '$name',
-                 '$this->ImageID',
+                 '" . (int) $this->ImageID . "',
                  '$description',
-                 '$this->SectionID' )";
+                 '" . (int) $this->SectionID . "' )";
 
         $res = $db->query( $queryText );
 
@@ -99,9 +99,9 @@ class eZLinkCategory
         $res = $db->query( "UPDATE eZLink_Category SET
                 Name='$name',
                 Description='$description',
-                Parent='$this->Parent',
-                ImageID='$this->ImageID',
-                SectionID='$this->SectionID'
+                Parent='" . (int) $this->Parent . "',
+                ImageID='" . (int) $this->ImageID . "',
+                SectionID='" . (int) $this->SectionID . "'
                 WHERE ID='$this->ID'" );
 
         if ( $res == false )
@@ -156,7 +156,7 @@ class eZLinkCategory
         $res[] = $db->query( "INSERT INTO eZLink_LinkCategoryLink
                               (ID, LinkID, CategoryID)
                               VALUES
-                              ('$nextID', '$linkID', '$categoryid') ");
+                              ('" . (int) $nextID . "', '" . (int) $linkID . "', '" . (int) $categoryid . "') ");
         $db->unlock();
         eZDB::finish( $res, $db );
     }

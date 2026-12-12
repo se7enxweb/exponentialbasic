@@ -86,7 +86,7 @@ class eZConsultationType
                 $res[] = $db->query("INSERT INTO eZContact_ConsultationType
                                       (ID, Name, ListOrder)
                                       VALUES
-                                      ('$this->ID', '$name', '$listorder')");
+                                      ('" . (int) $this->ID . "', '$name', '" . (int) $listorder . "')");
             }
             $db->unlock();
         }
@@ -94,7 +94,7 @@ class eZConsultationType
         {
             $res[] = $db->query( "UPDATE eZContact_ConsultationType SET
                                           Name='$name',
-                                          ListOrder='$this->ListOrder'
+                                          ListOrder='" . (int) $this->ListOrder . "'
                                           WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );
@@ -192,8 +192,8 @@ class eZConsultationType
                            array( "Limit" => 1 ) );
         $listorder = $qry[ $db->fieldName( "ListOrder" ) ];
         $listid = $qry[ $db->fieldName( "ID" ) ];
-        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
 
     }
@@ -210,8 +210,8 @@ class eZConsultationType
                            array( "Limit" => 1 ) );
         $listorder = $qry[ $db->fieldName( "ListOrder" ) ];
         $listid = $qry[ $db->fieldName( "ID" ) ];
-        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZContact_ConsultationType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $ret, $db );
     }
 

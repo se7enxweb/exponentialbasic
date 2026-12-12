@@ -63,13 +63,13 @@ class eZStatus
             $res[] = $db->query( "INSERT INTO eZTodo_Status
                                              (ID, Name, Description)
                                              VALUES
-                                             ('$this->ID', '$name', '$description')" );
+                                             ('" . (int) $this->ID . "', '$name', '$description')" );
             $db->unlock();
         }
         else
         {
             $res[] = $db->query( "UPDATE eZTodo_Status SET
-                                  ID='$this->ID',
+                                  ID='" . (int) $this->ID . "',
                                   Name='$name',
                                   Description='$description'
                                   WHERE ID='$this->ID' ");

@@ -121,12 +121,12 @@ class eZNews
                                  Origin,
                                  URL )
                                VALUES
-                               ( '$nextID',
+                               ( '" . (int) $nextID . "',
                                  '$name',
                                  '$intro',
-                                 '$this->IsPublished',
-                                 '$timeStamp',
-                                 '$this->OriginalPublishingDate',
+                                 '" . (int) $this->IsPublished . "',
+                                 '" . (int) $timeStamp . "',
+                                 '" . (int) $this->OriginalPublishingDate . "',
                                  '$keywords',
                                  '$this->Origin',
                                  '$url' )" );
@@ -148,8 +148,8 @@ class eZNews
 		                         Name='$name',
                                  Intro='$intro',
                                  IsPublished='1',
-                                 PublishingDate='$timeStamp',
-                                 OriginalPublishingDate='$this->OriginalPublishingDate',
+                                 PublishingDate='" . (int) $timeStamp . "',
+                                 OriginalPublishingDate='" . (int) $this->OriginalPublishingDate . "',
                                  KeyWords='$keywords',
                                  Origin='$origin',
                                  URL='$url'
@@ -161,9 +161,9 @@ class eZNews
                 $db->query( "UPDATE eZNewsFeed_News SET
 		                         Name='$name',
                                  Intro='$intro',
-                                 IsPublished='$this->IsPublished',
+                                 IsPublished='" . (int) $this->IsPublished . "',
                                  PublishingDate=PublishingDate,
-                                 OriginalPublishingDate='$this->OriginalPublishingDate',
+                                 OriginalPublishingDate='" . (int) $this->OriginalPublishingDate . "',
                                  KeyWords='$keywords',
                                  Origin='$origin',
                                  URL='$url'

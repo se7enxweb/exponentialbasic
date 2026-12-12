@@ -113,7 +113,7 @@ class eZOption
                                  Description,
                                  RemoteID )
                                VALUES
-                               ( '$nextID',
+                               ( '" . (int) $nextID . "',
                                  '$this->Name',
                                  '$this->Description',
                                   '$this->RemoteID')" );
@@ -328,10 +328,10 @@ class eZOption
                            OptionID,
                            Placement )
                          VALUES
-                         ( '$nextID',
+                         ( '" . (int) $nextID . "',
                            '$header_val',
-                           '$id',
-                           '$placement' )" );
+                           '" . (int) $id . "',
+                           '" . (int) $placement . "' )" );
             $placement++;
         }
         $db->unlock();

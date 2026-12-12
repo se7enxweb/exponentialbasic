@@ -113,10 +113,10 @@
                 $res[] = $db->query( "INSERT INTO eZSurvey_ResponseSingle
                                    (ID, ResponseID, QuestionID, ChoiceID, Other)
                                    VALUES (
-                                    '$this->ID',
-                                    '$this->ResponseID',
-                                    '$this->QuestionID',
-                                    '$this->ChoiceID',
+                                    '" . (int) $this->ID . "',
+                                    '" . (int) $this->ResponseID . "',
+                                    '" . (int) $this->QuestionID . "',
+                                    '" . (int) $this->ChoiceID . "',
                                     '$this->Other'
                                    )");
 
@@ -127,10 +127,10 @@
                 // update
                 $db->lock( "eZSurvey_ResponseSingle" );
                 $res[] = $db->query( "UPDATE eZSurvey_ResponseSingle set
-                                      ID = '$this->ID',
-                                      ResponseID = '$this->ResponseID',
-                                      QuestionID = '$this->QuestionID',
-                                      ChoiceID = '$this->ChoiceID',
+                                      ID = '" . (int) $this->ID . "',
+                                      ResponseID = '" . (int) $this->ResponseID . "',
+                                      QuestionID = '" . (int) $this->QuestionID . "',
+                                      ChoiceID = '" . (int) $this->ChoiceID . "',
                                       Other = '$this->Other'
                                       WHERE ID = '$this->ID'");
 

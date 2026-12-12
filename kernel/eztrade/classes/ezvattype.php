@@ -72,10 +72,10 @@ class eZVATType
 		                         VATValue,
 		                         Created )
                                VALUES
-		                       ( '$nextID',
+		                       ( '" . (int) $nextID . "',
                                  '$this->Name',
-		                         '$this->VATValue',
-		                         '$timeStamp' )" );
+		                         '" . (float) $this->VATValue . "',
+		                         '" . (int) $timeStamp . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -83,7 +83,7 @@ class eZVATType
         {
             $ret[] = $db->query( "UPDATE eZTrade_VATType SET
 		                         Name='$this->Name',
-		                         VATValue='$this->VATValue',
+		                         VATValue='" . (float) $this->VATValue . "',
 		                         Created=Created
                                  WHERE ID='$this->ID'" );
         }

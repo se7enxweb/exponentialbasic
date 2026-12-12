@@ -84,7 +84,7 @@ class eZBugCategory
 			$this->ID = $db->nextID( "eZBug_Category", "ID" );
             $res = $db->query( "INSERT INTO eZBug_Category
                                        (ID, Name, Description) VALUES
-                                       ('$this->ID', '$name', '$description')" );
+                                       ('" . (int) $this->ID . "', '$name', '$description')" );
             $db->unlock();
 
         }
@@ -237,7 +237,7 @@ class eZBugCategory
            $res = $query = "INSERT INTO eZBug_BugCategoryLink
                             (ID, CategoryID, BugID)
                             VALUES
-                            ('$nextID','$this->ID','$bugID')";
+                            ('" . (int) $nextID . "','" . (int) $this->ID . "','" . (int) $bugID . "')";
                             echo $query; echo "<hr>";
            $db->query( $query );
            $db->unlock();

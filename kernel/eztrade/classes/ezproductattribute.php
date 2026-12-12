@@ -92,13 +92,13 @@ class eZProductAttribute
 		                         Unit,
 		                         Created )
                                VALUES
-                               ( '$nextID',
+                               ( '" . (int) $nextID . "',
 		                         '$this->Name',
-		                         '$this->TypeID',
-		                         '$this->AttributeType',
-		                         '$place',
+		                         '" . (int) $this->TypeID . "',
+		                         '" . (int) $this->AttributeType . "',
+		                         '" . (int) $place . "',
 		                         '$this->Unit',
-		                         '$timeStamp' )" );
+		                         '" . (int) $timeStamp . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -107,9 +107,9 @@ class eZProductAttribute
             $res[] = $db->query( "UPDATE eZTrade_Attribute SET
 		                         Name='$this->Name',
 		                         Created=Created,
-		                         AttributeType='$this->AttributeType',
+		                         AttributeType='" . (int) $this->AttributeType . "',
 		                         Unit='$this->Unit',
-		                         TypeID='$this->TypeID' WHERE ID='$this->ID'" );
+		                         TypeID='" . (int) $this->TypeID . "' WHERE ID='$this->ID'" );
         }
 
         eZDB::finish( $res, $db );
@@ -308,9 +308,9 @@ class eZProductAttribute
                                  AttributeID,
                                  Value )
                                VALUES
-                               ( '$nextID',
-                                 '$productID',
-                                 '$this->ID',
+                               ( '" . (int) $nextID . "',
+                                 '" . (int) $productID . "',
+                                 '" . (int) $this->ID . "',
                                  '$value' )" );
                 $db->unlock();
             }
@@ -353,8 +353,8 @@ class eZProductAttribute
                                   WHERE Placement<'$this->Placement' ORDER BY Placement DESC", array( "Limit" => 1, "Offset" => 0 ) );
         $listorder = $qry[$db->fieldName( "Placement" )];
         $listid = $qry[$db->fieldName( "ID" )];
-        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
 
         eZDB::finish( $res, $db );
     }
@@ -371,8 +371,8 @@ class eZProductAttribute
                                   WHERE Placement>'$this->Placement' ORDER BY Placement ASC", array( "Limit" => 1, "Offset" => 0 ) );
         $listorder = $qry[$db->fieldName( "Placement" )];
         $listid = $qry[$db->fieldName( "ID" )];
-        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZTrade_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
 
         eZDB::finish( $res, $db );
     }

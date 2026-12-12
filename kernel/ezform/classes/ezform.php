@@ -93,13 +93,13 @@ class eZForm
                             SendAsUser,
                             Sender )
                           VALUES
-                          ( '$nextID',
+                          ( '" . (int) $nextID . "',
                             '$name',
                             '$receiver',
                             '$completedPage',
                             '$cc',
                             '$instructionPage',
-                            '$counter',
+                            '" . (int) $counter . "',
                             '$sendAsUser',
                             '$sender' )" );
 
@@ -113,7 +113,7 @@ class eZForm
                                     CompletedPage='$completedPage',
                                     CC='$cc',
                                     InstructionPage='$instructionPage',
-                                    Counter='$counter',
+                                    Counter='" . (int) $counter . "',
                                     SendAsUser='$sendAsUser',
                                     Sender='$sender'
                                   WHERE ID='$this->ID'" );
@@ -510,7 +510,7 @@ class eZForm
             $res[] = $db->query( "INSERT INTO eZForm_FormElementDict
                                    ( ID, Placement, ElementID, FormID, Name )
                                    VALUES
-                                   ( '$nextID', '$placement', '$elementID', '$formID', '$elementName' )" );
+                                   ( '" . (int) $nextID . "', '" . (int) $placement . "', '" . (int) $elementID . "', '" . (int) $formID . "', '$elementName' )" );
             eZDB::finish( $res, $db );
             return true;
         }
@@ -561,10 +561,10 @@ class eZForm
                 $oldElementID = $qry[$db->fieldName( "ElementID" )];
             }
 
-            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='$newOrder'
+            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='" . (int) $newOrder . "'
                                  WHERE ElementID='$elementID' AND FormID='$formID'" );
 
-            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='$elementPlacement'
+            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='" . (int) $elementPlacement . "'
                                  WHERE ElementID='$oldElementID' AND FormID='$formID'" );
             eZDB::finish( $res, $db );
         }
@@ -616,10 +616,10 @@ class eZForm
                 $oldElementID = $qry[$db->fieldName( "ElementID" )];
             }
 
-            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='$newOrder'
+            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='" . (int) $newOrder . "'
                                   WHERE ElementID='$elementID' AND FormID='$formID'" );
 
-            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='$elementPlacement'
+            $res[] = $db->query( "UPDATE eZForm_FormElementDict SET Placement='" . (int) $elementPlacement . "'
                                   WHERE ElementID='$oldElementID' AND FormID='$formID'" );
 
             eZDB::finish( $res, $db );

@@ -83,16 +83,16 @@ class eZAddressType
 
             $result = $db->query( "INSERT INTO eZAddress_AddressType
                       ( ID, Name, ListOrder )
-                      VALUES ( '$nextID',
+                      VALUES ( '" . (int) $nextID . "',
                                '$name',
-                               '$this->ListOrder') " );
+                               '" . (int) $this->ListOrder . "') " );
 
 			$this->ID = $nextID;
 
         }
         else
         {
-            $result = $db->query( "UPDATE eZAddress_AddressType set Name='$name', ListOrder='$this->ListOrder' WHERE ID='$this->ID'" );
+            $result = $db->query( "UPDATE eZAddress_AddressType set Name='$name', ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$this->ID'" );
         }
 
         $db->unlock();
@@ -248,8 +248,8 @@ class eZAddressType
         $listid = $qry[ $db->fieldName( "ID" ) ];
 
         $db->begin();
-        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
     }
 
@@ -266,8 +266,8 @@ class eZAddressType
         $listid = $qry[$db->fieldName("ID")];
 
         $db->begin();
-        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZAddress_AddressType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
     }
 

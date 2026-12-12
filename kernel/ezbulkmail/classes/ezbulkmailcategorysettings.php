@@ -69,19 +69,19 @@ class eZBulkMailCategorySettings
             $result = $db->query( "INSERT INTO eZBulkMail_SubscriptionCategorySettings
                                 ( ID, CategoryID, AddressID, Delay )
                                 VALUES
-                                ( '$nextID',
-                                  '$this->CategoryID',
-                                  '$this->AddressID',
-                                  '$this->Delay'
+                                ( '" . (int) $nextID . "',
+                                  '" . (int) $this->CategoryID . "',
+                                  '" . (int) $this->AddressID . "',
+                                  '" . (int) $this->Delay . "'
                                 ) " );
 			$this->ID = $nextID;
         }
         else
         {
             $result = $db->query( "UPDATE eZBulkMail_SubscriptionCategorySettings SET
-		                         CategoryID='$this->CategoryID',
-                                 AddressID='$this->AddressID',
-                                 Delay='$this->Delay'
+		                         CategoryID='" . (int) $this->CategoryID . "',
+                                 AddressID='" . (int) $this->AddressID . "',
+                                 Delay='" . (int) $this->Delay . "'
                                  WHERE ID='$this->ID'" );
         }
 

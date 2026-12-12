@@ -100,14 +100,14 @@ class eZTip
                            HTMLBanner,
                            UseHTML )
                           VALUES
-                          ( '$nextID',
+                          ( '" . (int) $nextID . "',
                             '$name',
                             '$description',
-                            '$this->ImageID',
-                            '$this->IsActive',
+                            '" . (int) $this->ImageID . "',
+                            '" . (int) $this->IsActive . "',
                             '$url',
                             '$htmlbanner',
-                            '$this->UseHTML' )
+                            '" . (int) $this->UseHTML . "' )
                                  " );
 
 			
@@ -121,11 +121,11 @@ class eZTip
              $res = $db->query( "UPDATE eZTip_Tip SET
 		                         Name='$name',
 		                         Description='$description',
-                                 ImageID='$this->ImageID',
-                                 IsActive='$this->IsActive',
+                                 ImageID='" . (int) $this->ImageID . "',
+                                 IsActive='" . (int) $this->IsActive . "',
                                  URL='$url',
                                  HTMLBanner='$htmlbanner',
-                                 UseHTML='$this->UseHTML'
+                                 UseHTML='" . (int) $this->UseHTML . "'
                                  WHERE ID='$this->ID'
                                  " );
         }
@@ -488,11 +488,11 @@ class eZTip
                            ViewOffsetCount,
                            Date )
                          VALUES
-                         ( '$nextID',
-                           '$this->ID',
+                         ( '" . (int) $nextID . "',
+                           '" . (int) $this->ID . "',
                            '1',
-                           '$offs',
-                           '$timeStamp' )" );
+                           '" . (int) $offs . "',
+                           '" . (int) $timeStamp . "' )" );
         }
         else
         {

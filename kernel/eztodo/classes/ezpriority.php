@@ -62,13 +62,13 @@ class eZPriority
             $res[] = $db->query( "INSERT INTO eZTodo_Priority
                                   (ID, Name)
                                   VALUES
-                                  ('$this->ID', '$name')" );
+                                  ('" . (int) $this->ID . "', '$name')" );
             $db->unlock();
         }
         else
         {
             $res[] = $db->query( "UPDATE eZTodo_Priority SET
-                                     ID='$this->ID',
+                                     ID='" . (int) $this->ID . "',
                                      Name='$name'
                                      WHERE ID='$this->ID' ");
         }

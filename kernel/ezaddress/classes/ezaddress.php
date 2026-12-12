@@ -85,14 +85,14 @@ class eZAddress
             $query = "INSERT INTO eZAddress_Address
                                   (ID, Street1, Street2, Zip, Place, CountryID, RegionID, AddressTypeID, Name, Phone)
                                   VALUES
-                                  ('$this->ID',
+                                  ('" . (int) $this->ID . "',
                                    '$street1',
                                    '$street2',
                                    '$this->Zip',
                                    '$place',
-                                   '$country_id',
-                                   '$region_id',
-                                   '$this->AddressTypeID',
+                                   '" . (int) $country_id . "',
+                                   '" . (int) $region_id . "',
+                                   '" . (int) $this->AddressTypeID . "',
                                    '$name', 
                                    '$this->Phone')";
 
@@ -108,10 +108,10 @@ class eZAddress
                                   Zip='$this->Zip',
                                   Phone='$this->Phone',
 	                              Place='$place',
-				                  AddressTypeID='$this->AddressTypeID',
+				                  AddressTypeID='" . (int) $this->AddressTypeID . "',
                                   Name='$name',
-                                  CountryID='$country_id',
-			                      RegionID='$region_id'
+                                  CountryID='" . (int) $country_id . "',
+			                      RegionID='" . (int) $region_id . "'
                                   WHERE ID='$this->ID'" );
             $ret = true;
         }
@@ -294,8 +294,8 @@ class eZAddress
         if ( count ( $checkForAddress ) != 0 )
         {
             $res[] = $db->query( "UPDATE eZAddress_AddressDefinition SET
-                                         AddressID='$addressID',
-                                         UserID='$userID'
+                                         AddressID='" . (int) $addressID . "',
+                                         UserID='" . (int) $userID . "'
                                          WHERE UserID='$userID'" );
         }
         else
@@ -304,7 +304,7 @@ class eZAddress
             $res[] = $db->query( "INSERT INTO eZAddress_AddressDefinition
                                   (AddressID, UserID)
                                   VALUES
-                                  ('$addressID', '$userID')" );
+                                  ('" . (int) $addressID . "', '" . (int) $userID . "')" );
             $db->unlock();
         }
 

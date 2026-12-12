@@ -96,7 +96,7 @@ class eZProjectType
                 $res[] = $db->query( "INSERT INTO eZContact_ProjectType
                                   (ID, Name, ListOrder, ExpiryTime, WarningTime)
                                   VALUES
-                                  ('$this->ID', '$name', '$listorder', '$this->ExpiryTime', '$this->WarningTime')" );
+                                  ('" . (int) $this->ID . "', '$name', '" . (int) $listorder . "', '" . (int) $this->ExpiryTime . "', '" . (int) $this->WarningTime . "')" );
             }
             $db->unlock();
         }
@@ -104,9 +104,9 @@ class eZProjectType
         {
             $res[] = $db->query( "UPDATE eZContact_ProjectType SET
                                                   Name='$name',
-                                                  ListOrder='$this->ListOrder',
-                                                  ExpiryTime='$this->ExpiryTime',
-                                                  WarningTime='$this->WarningTime'
+                                                  ListOrder='" . (int) $this->ListOrder . "',
+                                                  ExpiryTime='" . (int) $this->ExpiryTime . "',
+                                                  WarningTime='" . (int) $this->WarningTime . "'
                                                   WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );
@@ -232,8 +232,8 @@ class eZProjectType
                                   array( "Limit" => 1 ) );
         $listorder = $qry[$db->fieldName( "ListOrder" )];
         $listid = $qry[$db->fieldName( "ID" )];
-        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
     }
 
     /*!
@@ -248,8 +248,8 @@ class eZProjectType
                                   array( "Limit" => 1 ) );
         $listorder = $qry[$db->fieldName( "ListOrder" )];
         $listid = $qry[ $db->fieldName( "ID" ) ];
-        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='$this->ListOrder' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZContact_ProjectType SET ListOrder='" . (int) $this->ListOrder . "' WHERE ID='$listid'" );
         eZDB::finish( $res, $db );
     }
 

@@ -78,17 +78,17 @@ class eZCompanyType
             $res[] = $db->query( "INSERT INTO eZContact_CompanyType
                                   (ID, Name, Description, ImageID, ParentID)
                                   VALUES
-                                  ('$this->ID',
+                                  ('" . (int) $this->ID . "',
                                    '$name',
                                    '$description',
-                                   '$this->ImageID',
-                                   '$this->ParentID')" );
+                                   '" . (int) $this->ImageID . "',
+                                   '" . (int) $this->ParentID . "')" );
             $db->unlock();
             $ret = true;
         }
         else
         {
-            $res[] = $db->query( "UPDATE eZContact_CompanyType set Name='$name', Description='$description', ImageID='$this->ImageID', ParentID='$this->ParentID' WHERE ID='$this->ID'" );
+            $res[] = $db->query( "UPDATE eZContact_CompanyType set Name='$name', Description='$description', ImageID='" . (int) $this->ImageID . "', ParentID='" . (int) $this->ParentID . "' WHERE ID='$this->ID'" );
 
             $ret = true;
         }
@@ -373,7 +373,7 @@ class eZCompanyType
             $res[] = $db->query( "INSERT INTO eZContact_CompanyTypeDict
                                   (CompanyID, CompanyTypeID)
                                   VALUES
-                                  ('$companyID', '$this->ID')" );
+                                  ('" . (int) $companyID . "', '" . (int) $this->ID . "')" );
             eZDB::finish( $res, $db );
             $ret = true;
         }

@@ -71,15 +71,15 @@ class eZBugLog
             $res = $db->query( "INSERT INTO eZBug_Log
                                 (ID, Description, BugID, UserID, Created)
                                 VALUES
-                                ('$this->ID','$description','$this->BugID','$this->UserID', '$timestamp')" );
+                                ('" . (int) $this->ID . "','$description','" . (int) $this->BugID . "','" . (int) $this->UserID . "', '" . (int) $timestamp . "')" );
             $db->unlock();
         }
         else
         {
             $res = $db->query( "UPDATE eZBug_Log SET
                                 Description='$description',
-                                BugID='$this->BugID',
-                                UserID='$this->UserID'
+                                BugID='" . (int) $this->BugID . "',
+                                UserID='" . (int) $this->UserID . "'
                                 WHERE ID='$this->ID'" );
         }
 

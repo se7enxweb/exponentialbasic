@@ -108,16 +108,16 @@ class eZMailAccount
             $result = $db->query( "INSERT INTO eZMail_Account ( ID, UserID, Name, LoginName, Password,
                                  Server, DeleteFromServer, IsActive, ServerType, ServerPort )
                                  VALUES (
-                                 '$nextID',
-		                         '$this->UserID',
+                                 '" . (int) $nextID . "',
+		                         '" . (int) $this->UserID . "',
                                  '$name',
                                  '$loginname',
                                  '$password',
                                  '$server',
-                                 '$this->DeleteFromServer',
-                                 '$this->IsActive',
-                                 '$this->ServerType',
-                                 '$this->ServerPort' )
+                                 '" . (int) $this->DeleteFromServer . "',
+                                 '" . (int) $this->IsActive . "',
+                                 '" . (int) $this->ServerType . "',
+                                 '" . (int) $this->ServerPort . "' )
                                  " );
             $db->unlock();
 			$this->ID = $nextID;
@@ -125,15 +125,15 @@ class eZMailAccount
         else
         {
             $result = $db->query( "UPDATE eZMail_Account SET
-		                         UserID='$this->UserID',
+		                         UserID='" . (int) $this->UserID . "',
                                  Name='$name',
                                  LoginName='$loginname',
                                  Password='$password',
                                  Server='$server',
-                                 DeleteFromServer='$this->DeleteFromServer',
-                                 IsActive='$this->IsActive',
-                                 ServerType='$this->ServerType',
-                                 ServerPort='$this->ServerPort'
+                                 DeleteFromServer='" . (int) $this->DeleteFromServer . "',
+                                 IsActive='" . (int) $this->IsActive . "',
+                                 ServerType='" . (int) $this->ServerType . "',
+                                 ServerPort='" . (int) $this->ServerPort . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

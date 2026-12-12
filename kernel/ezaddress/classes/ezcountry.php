@@ -67,7 +67,7 @@ class eZCountry
 
             $res[] = $db->query( "INSERT INTO eZAddress_Country
                     ( ID, ISO, Name, HasVAT )
-                    VALUES ( '$this->ID', '$this->ISO', '$name', $this->HasVAT )" );
+                    VALUES ( '" . (int) $this->ID . "', '$this->ISO', '$name', $this->HasVAT )" );
             $db->unlock();
         }
         else
@@ -75,7 +75,7 @@ class eZCountry
             $res[] = $db->query( "UPDATE eZAddress_Country
                     SET ISO='$this->ISO',
                     Name='$name',
-                    HasVAT='$this->HasVAT'
+                    HasVAT='" . (int) $this->HasVAT . "'
                     WHERE ID='$this->ID'" );            
 
         }        

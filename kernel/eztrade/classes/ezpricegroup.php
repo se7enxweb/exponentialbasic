@@ -73,7 +73,7 @@ class eZPriceGroup
             $ret[] = $db->query( "UPDATE eZTrade_PriceGroup SET
                      Name='$this->Name',
                      Description='$this->Description',
-                     Placement='$this->Placement'
+                     Placement='" . (int) $this->Placement . "'
                      WHERE
                      ID='$this->ID'" );
         }
@@ -87,10 +87,10 @@ class eZPriceGroup
                      Description,
                      Placement )
                    VALUES
-                   ( '$nextID',
+                   ( '" . (int) $nextID . "',
                      '$this->Name',
                      '$this->Description',
-                     '$this->Placement' )" );
+                     '" . (int) $this->Placement . "' )" );
             $db->unlock();
             $this->ID = $nextID;
         }
@@ -226,8 +226,8 @@ class eZPriceGroup
                    ( GroupID,
                      PriceID )
                    VALUES
-                   ( '$group_id',
-                     '$id' )" );
+                   ( '" . (int) $group_id . "',
+                     '" . (int) $id . "' )" );
         eZDB::finish( $ret, $db );
     }
 

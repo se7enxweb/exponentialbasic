@@ -126,9 +126,9 @@ class eZSession
 
             $res = $db->query( "INSERT INTO eZSession_Session
                                     ( ID, Created, LastAccessed, Hash )
-                             VALUES ( '$nextID',
-                                      '$timeStamp',
-                                      '$timeStamp',
+                             VALUES ( '" . (int) $nextID . "',
+                                      '" . (int) $timeStamp . "',
+                                      '" . (int) $timeStamp . "',
                                       '$hash'
                                     )" );
             if ( $res == false )
@@ -144,7 +144,7 @@ class eZSession
 
             $db->query( "UPDATE eZSession_Session SET
                                  Created=Created,
-                                 LastAccessed='$timeStamp',
+                                 LastAccessed='" . (int) $timeStamp . "',
 		                         Hash='$hash'
                                  WHERE ID='$this->ID'
                                  " );
@@ -329,7 +329,7 @@ class eZSession
             $timeStamp = $timestampObject->timeStamp( true );
             // update session
             $ret = $db->query( "UPDATE eZSession_Session SET
-                                  LastAccessed='$timeStamp'
+                                  LastAccessed='" . (int) $timeStamp . "'
                                   WHERE ID='$this->ID'" );
 
             if ( $ret == false )

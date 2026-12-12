@@ -76,7 +76,7 @@ class eZProductType
 		                         Name,
                                  Description )
                                VALUES
-                               ( '$nextID',
+                               ( '" . (int) $nextID . "',
 		                         '$this->Name',
                                  '$this->Description' )" );
             $db->unlock();

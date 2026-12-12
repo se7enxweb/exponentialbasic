@@ -75,9 +75,9 @@ class eZPreOrder
 		                         OrderID,
 		                         Created )
                                VALUES
-		                       ( '$nextID',
-                                 '$this->OrderID',
-		                         '$timeStamp' )" );
+		                       ( '" . (int) $nextID . "',
+                                 '" . (int) $this->OrderID . "',
+		                         '" . (int) $timeStamp . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -85,7 +85,7 @@ class eZPreOrder
         {
             $ret[] = $db->query( "UPDATE eZTrade_PreOrder SET
 		                         Created=Created,
-		                         OrderID='$this->OrderID'
+		                         OrderID='" . (int) $this->OrderID . "'
                                  WHERE ID='$this->ID'
                                  " );
         }

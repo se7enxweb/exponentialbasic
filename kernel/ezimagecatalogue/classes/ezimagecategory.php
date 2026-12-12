@@ -76,7 +76,7 @@ class eZImageCategory
 
             $db->query( "INSERT INTO eZImageCatalogue_Category
                                      ( ID, Name, Description, UserID, ParentID, SectionID ) VALUES
-                                     ( '$this->ID', '$name', '$description', '$this->UserID', '$this->ParentID', '$this->SectionID' )" );
+                                     ( '" . (int) $this->ID . "', '$name', '$description', '" . (int) $this->UserID . "', '" . (int) $this->ParentID . "', '" . (int) $this->SectionID . "' )" );
             $db->unlock();
         }
         else
@@ -84,9 +84,9 @@ class eZImageCategory
             $db->query( "UPDATE eZImageCatalogue_Category SET
                                      Name='$name',
                                      Description='$description',
-                                     UserID='$this->UserID',
-                                     ParentID='$this->ParentID',
-                                     SectionID='$this->SectionID' WHERE ID='$this->ID'" );
+                                     UserID='" . (int) $this->UserID . "',
+                                     ParentID='" . (int) $this->ParentID . "',
+                                     SectionID='" . (int) $this->SectionID . "' WHERE ID='$this->ID'" );
         }
 
 
@@ -573,7 +573,7 @@ class eZImageCategory
        $nextID = $db->nextID( "eZImageCatalogue_ImageCategoryLink", "ID" );
 
        $query = "INSERT INTO eZImageCatalogue_ImageCategoryLink ( ID, CategoryID, ImageID )
-                 VALUES ( '$nextID', '$categoryid', '$imageID' )";
+                 VALUES ( '" . (int) $nextID . "', '" . (int) $categoryid . "', '" . (int) $imageID . "' )";
 
        $res = $db->query( $query );
 

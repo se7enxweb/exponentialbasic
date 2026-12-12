@@ -78,7 +78,7 @@ class eZOnline
             $queryText = "INSERT INTO eZAddress_Online
                                   (ID, URL, OnlineTypeID)
                                   VALUES
-                                  ('$this->ID', '$url', '$onlineTypeID')";
+                                  ('" . (int) $this->ID . "', '$url', '" . (int) $onlineTypeID . "')";
 
             $res[] = $db->query( $queryText );
             $db->unlock();
@@ -88,7 +88,7 @@ class eZOnline
         {
             $res[] = $db->query( "UPDATE eZAddress_Online SET
                                   URL='$url',
-                                  OnlineTypeID='$this->OnlineTypeID'
+                                  OnlineTypeID='" . (int) $this->OnlineTypeID . "'
                                   WHERE ID='$this->ID'" );
 
             $ret = true;

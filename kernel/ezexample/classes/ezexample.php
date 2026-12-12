@@ -111,9 +111,9 @@ class eZExample
                          Text, 
                          Created )
                        VALUES
-                       ( '$nextID',
+                       ( '" . (int) $nextID . "',
 		                 '$text',
-                         '$timeStamp')
+                         '" . (int) $timeStamp . "')
                        " );
 			$this->ID = $nextID;
         }

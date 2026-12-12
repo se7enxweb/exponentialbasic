@@ -67,18 +67,18 @@ class eZRegion
 
             $res[] = $db->query( "INSERT INTO eZAddress_Region
                     ( ID, CountryID, Abbreviation, Name, HasTax, Removed)
-                    VALUES ( '$this->ID', '$this->CountryID', '$this->Abbreviation', '$this->Name', '$this->HasTax', '$this->Removed' )" );
+                    VALUES ( '" . (int) $this->ID . "', '" . (int) $this->CountryID . "', '$this->Abbreviation', '$this->Name', '" . (int) $this->HasTax . "', '" . (int) $this->Removed . "' )" );
             $db->unlock();
         }
         else
         {
 
             $res[] = $db->query( "UPDATE eZAddress_Region
-                    SET CountryID='$this->CountryID',
+                    SET CountryID='" . (int) $this->CountryID . "',
 			Abbreviation='$this->Abbreviation',
 			Name='$this->Name',
-			HasTax='$this->HasTax',
-			Removed='$this->Removed'
+			HasTax='" . (int) $this->HasTax . "',
+			Removed='" . (int) $this->Removed . "'
                     WHERE ID='$this->ID'" );            
 
         }        

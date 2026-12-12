@@ -76,7 +76,7 @@ class eZFormElementFixedValue
             $res[] = $db->query( "INSERT INTO eZForm_FormElementFixedValues
                          ( ID, Value )
                          VALUES
-                         ( '$nextID', '$value' )" );
+                         ( '" . (int) $nextID . "', '$value' )" );
 
 			$this->ID = $nextID;
         }

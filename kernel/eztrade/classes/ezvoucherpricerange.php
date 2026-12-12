@@ -84,10 +84,10 @@ class eZProductPriceRange
             $res = $db->query( "INSERT INTO eZTrade_ProductPriceRange
                       ( ID, Max, Min, ProductID )
                       VALUES
-                      ( '$nextID',
-                        '$this->Max',
-                        '$this->Min',
-                        '$this->ProductID'
+                      ( '" . (int) $nextID . "',
+                        '" . (int) $this->Max . "',
+                        '" . (int) $this->Min . "',
+                        '" . (int) $this->ProductID . "'
                             )" );
 
 			$this->ID = $nextID;
@@ -95,9 +95,9 @@ class eZProductPriceRange
         elseif ( is_numeric( $this->ID ) )
         {
             $res = $db->query( "UPDATE eZTrade_ProductPriceRange SET
-                                     Min='$this->Min',
-                                     Max='$this->Max',
-                                     ProductID='$this->ProductID'
+                                     Min='" . (int) $this->Min . "',
+                                     Max='" . (int) $this->Max . "',
+                                     ProductID='" . (int) $this->ProductID . "'
                                      WHERE ID='$this->ID'" );
         }
         $db->unlock();

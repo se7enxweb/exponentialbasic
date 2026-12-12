@@ -92,10 +92,10 @@ class eZForgot
 
             $res = $db->query( "INSERT INTO eZUser_Forgot
                                  ( ID, UserID, Hash, Time )
-                                 VALUES ( '$nextID',
-                                          '$this->UserID',
+                                 VALUES ( '" . (int) $nextID . "',
+                                          '" . (int) $this->UserID . "',
                                           '$this->Hash',
-                                          '$timeStamp' )" );
+                                          '" . (int) $timeStamp . "' )" );
             
 			$this->ID = $nextID;
         }

@@ -62,13 +62,13 @@ class eZCategory
             $res[] = $db->query( "INSERT INTO eZTodo_Category
                                   (ID, Name, Description)
                                   VALUES
-                                  ('$this->ID', '$name','$description')" );
+                                  ('" . (int) $this->ID . "', '$name','$description')" );
             $db->unlock();
         }
         else
         {
             $res[] = $db->query( "UPDATE eZTodo_Category SET
-                                  ID='$this->ID',
+                                  ID='" . (int) $this->ID . "',
                                   Name='$name',
                                   Description='$description'
                                   WHERE ID='$this->ID' ");

@@ -76,7 +76,7 @@ class eZArticleType
             $res = $db->query( "INSERT INTO eZArticle_Type
                          ( ID, Name )
                          VALUES
-                         ( '$nextID', '$name' )" );
+                         ( '" . (int) $nextID . "', '$name' )" );
 
 			$this->ID = $nextID;
         }

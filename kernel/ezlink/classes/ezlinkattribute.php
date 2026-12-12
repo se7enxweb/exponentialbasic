@@ -75,12 +75,12 @@ class eZLinkAttribute
                                              Unit,
                                              Created)
                                             VALUES
-                                            ('$this->ID',
+                                            ('" . (int) $this->ID . "',
                                              '$this->Name',
-                                             '$this->TypeID',
-                                             '$place',
+                                             '" . (int) $this->TypeID . "',
+                                             '" . (int) $place . "',
                                              '$this->Unit',
-                                             '$timeStamp')" );
+                                             '" . (int) $timeStamp . "')" );
 
         }
         else
@@ -89,7 +89,7 @@ class eZLinkAttribute
 		                                    Name='$this->Name',
                                             Created=Created,
 		                                    Unit='$this->Unit',
-		                                    TypeID='$this->TypeID' WHERE ID='$this->ID'" );
+		                                    TypeID='" . (int) $this->TypeID . "' WHERE ID='$this->ID'" );
 
         }
 
@@ -259,7 +259,7 @@ class eZLinkAttribute
                 $res = $db->query( "INSERT INTO eZLink_AttributeValue
                                                 (ID, LinkID, AttributeID, Value)
                                                 VALUES
-		                                        ('$nextID','$linkID','$this->ID','$value')" );
+		                                        ('" . (int) $nextID . "','" . (int) $linkID . "','" . (int) $this->ID . "','$value')" );
                 $db->unlock();
             }
             if ( $res == false )
@@ -307,8 +307,8 @@ class eZLinkAttribute
         $listid    = is_array( $qry ) ? $qry[ $db->fieldName( "ID" ) ] : null;
         $db->begin();
         $db->lock( "eZLink_Attribute" );
-        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
         $db->unlock();
 
         if ( in_array( false, $res ) )
@@ -330,8 +330,8 @@ class eZLinkAttribute
         $listid    = is_array( $qry ) ? $qry[ $db->fieldName( "ID" ) ] : null;
         $db->begin();
         $db->lock( "eZLink_Attribute" );
-        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='$listorder' WHERE ID='$this->ID'" );
-        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='$this->Placement' WHERE ID='$listid'" );
+        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='" . (int) $listorder . "' WHERE ID='$this->ID'" );
+        $res[] = $db->query( "UPDATE eZLink_Attribute SET Placement='" . (int) $this->Placement . "' WHERE ID='$listid'" );
         $db->unlock();
         if ( in_array( false, $res ) )
             $db->rollback();

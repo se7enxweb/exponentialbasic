@@ -128,8 +128,8 @@
                 $res[] = $db->query( "INSERT INTO eZSurvey_Survey
                                   (ID, UserID, Public, Status, Title, SubTitle, EMail, Info, ThanksPage, ThankHead, ThankBody, Changed, SectionID )
                                   VALUES
-                                  ('$this->ID',
-                                   '$this->UserID',
+                                  ('" . (int) $this->ID . "',
+                                   '" . (int) $this->UserID . "',
                                    '$this->Public',
                                    'EDIT',
                                    '$this->Title',
@@ -140,7 +140,7 @@
                                    '$this->ThankHead',
                                    '$this->ThankBody',
                                    '" . time() . "',
-                                   '$this->SectionID'
+                                   '" . (int) $this->SectionID . "'
                                    )");
                 
                 $db->unlock();
@@ -149,7 +149,7 @@
             {
                 // Update survey
                 $db->lock( "eZSurvey_Survey" );
-                $query = "UPDATE eZSurvey_Survey set UserID='$this->UserID',
+                $query = "UPDATE eZSurvey_Survey set UserID='" . (int) $this->UserID . "',
                                   Public='$this->Public',
                                   Status='$this->Status',
                                   Title='$this->Title',

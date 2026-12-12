@@ -115,11 +115,11 @@ class eZImageVariation
 
             $query = "INSERT INTO eZImageCatalogue_ImageVariation
                                  ( ID, ImageID, VariationGroupID, Width, Height, ImagePath, Modification ) VALUES
-                                 ( '$id',
-                                   '$imageID',
-                                   '$variationGroupID',
-                                   '$width',
-                                   '$height',
+                                 ( '" . (int) $id . "',
+                                   '" . (int) $imageID . "',
+                                   '" . (int) $variationGroupID . "',
+                                   '" . (int) $width . "',
+                                   '" . (int) $height . "',
                                    '$imagePath',
                                    '$modification' )";
             $res = $db->query( $query );

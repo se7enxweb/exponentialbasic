@@ -74,10 +74,10 @@ class eZWishListOptionValue
             $res[] = $db->query( "INSERT INTO eZTrade_WishListOptionValue
                                   ( ID, WishListItemID, OptionID, OptionValueID )
                                   VALUES
-                                  ( '$nextID',
-		                            '$this->WishListItemID',
-		                            '$this->OptionID',
-		                            '$this->OptionValueID' )
+                                  ( '" . (int) $nextID . "',
+		                            '" . (int) $this->WishListItemID . "',
+		                            '" . (int) $this->OptionID . "',
+		                            '" . (int) $this->OptionValueID . "' )
                                   " );
             $db->unlock();
 			$this->ID = $nextID;
@@ -85,9 +85,9 @@ class eZWishListOptionValue
         else
         {
             $res[] = $db->query( "UPDATE eZTrade_WishListOptionValue SET
-		                          WishListItemID='$this->WishListItemID',
-		                          OptionID='$this->OptionID',
-		                          OptionValueID='$this->OptionValueID'
+		                          WishListItemID='" . (int) $this->WishListItemID . "',
+		                          OptionID='" . (int) $this->OptionID . "',
+		                          OptionValueID='" . (int) $this->OptionValueID . "'
                                   WHERE ID='$this->ID'
                                   " );
         }

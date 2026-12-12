@@ -78,7 +78,7 @@ class eZGroupEventCategory
             $this->Database->query( "UPDATE eZGroupEventCalendar_EventCategory SET
                              Name='$this->Name',
                                  Description='$this->Description',
-                                 ParentID='$this->ParentID' WHERE ID='$this->ID'" );
+                                 ParentID='" . (int) $this->ParentID . "' WHERE ID='$this->ID'" );
         }
         
         return true;

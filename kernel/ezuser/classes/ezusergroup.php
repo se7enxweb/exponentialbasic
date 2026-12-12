@@ -107,7 +107,7 @@ class eZUserGroup
             $query = "INSERT INTO eZUser_Group
                          (ID, Name, Description, SessionTimeout, IsRoot, GroupURL)
                          VALUES
-                         ('$nextID', '$name', '$description', '$this->SessionTimeout', '$this->IsRoot', '$this->GroupURL')";
+                         ('" . (int) $nextID . "', '$name', '$description', '" . (int) $this->SessionTimeout . "', '" . (int) $this->IsRoot . "', '$this->GroupURL')";
 
             $db->query( $query );
 
@@ -119,8 +119,8 @@ class eZUserGroup
             $db->query( "UPDATE eZUser_Group SET
                                  Name='$name',
                                  Description='$description',
-                                 SessionTimeout='$this->SessionTimeout',
-                                 IsRoot='$this->IsRoot',
+                                 SessionTimeout='" . (int) $this->SessionTimeout . "',
+                                 IsRoot='" . (int) $this->IsRoot . "',
                                  GroupURL='$this->GroupURL'
                                  WHERE ID='$this->ID'" );
         }
@@ -497,7 +497,7 @@ class eZUserGroup
                $res = $db->query( "INSERT INTO eZUser_UserGroupLink
                             ( ID, UserID, GroupID )
                             VALUES
-                            ( '$nextID', '$userID', '$this->ID' )" );
+                            ( '" . (int) $nextID . "', '" . (int) $userID . "', '" . (int) $this->ID . "' )" );
 
 
                if ( $res == false )

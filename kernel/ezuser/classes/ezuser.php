@@ -127,17 +127,17 @@ class eZUser
             $db->query( "INSERT INTO eZUser_User
             ( ID, Login, Password, Email, InfoSubscription, FirstName, LastName, Signature, CookieLogin, AccountNumber,SimultaneousLogins )
             VALUES
-            ( '$nextID',
+            ( '" . (int) $nextID . "',
               '$login',
               '$password',
               '$email',
-              '$this->InfoSubscription',
+              '" . (int) $this->InfoSubscription . "',
               '$firstname',
               '$lastname',
               '$signature',
-              '$this->CookieLogin',
+              '" . (int) $this->CookieLogin . "',
               '$account_number',
-              '$this->SimultaneousLogins')" );
+              '" . (int) $this->SimultaneousLogins . "')" );
 
             $this->ID = $nextID;
         }
@@ -146,13 +146,13 @@ class eZUser
             $db->query( "UPDATE eZUser_User SET
                          Login='$login',
                                  Email='$email',
-                                 InfoSubscription='$this->InfoSubscription',
+                                 InfoSubscription='" . (int) $this->InfoSubscription . "',
                                  FirstName='$firstname',
                                  Signature='$signature',
                                  LastName='$lastname',
-                                 CookieLogin='$this->CookieLogin',
+                                 CookieLogin='" . (int) $this->CookieLogin . "',
                                  AccountNumber='$account_number',
-                                 SimultaneousLogins='$this->SimultaneousLogins'
+                                 SimultaneousLogins='" . (int) $this->SimultaneousLogins . "'
                                  WHERE ID='$this->ID'" );
 
             // update password if set.
@@ -735,7 +735,7 @@ class eZUser
         $res[] = $db->query( "INSERT INTO eZUser_UserGroupDefinition
                               (ID, UserID, GroupID)
                               VALUES
-                              ('$nextID', '$this->ID', '$group')" );
+                              ('" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $group . "')" );
         $db->unlock();
         eZDB::finish( $res, $db );
     }
@@ -1055,7 +1055,7 @@ class eZUser
             $res = $db->query( "INSERT INTO eZUser_UserAddressLink
                                 ( ID, UserID, AddressID )
                                 VALUES
-                                ( '$nextID', '$this->ID', '$addressID' )" );
+                                ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $addressID . "' )" );
 
             $db->unlock();
 
@@ -1237,7 +1237,7 @@ class eZUser
         $db->lock( "eZUser_Trustees" );
         $nextID = $db->nextID( "eZUser_Trustees", "ID" );
         $res[] = $db->query( "INSERT INTO eZUser_Trustees (ID, OwnerID, UserID) VALUES
-                              ('$nextID', '" . $this->ID() . "', '$user')" );
+                              ('" . (int) $nextID . "', '" . $this->ID() . "', '" . (int) $user . "')" );
         $db->unlock();
         eZDB::finish( $res, $db );
     }
@@ -1272,7 +1272,7 @@ class eZUser
 
             $db->query( "DELETE FROM eZUser_Cookie WHERE UserID='$userID'" );
             $res = $db->query( "INSERT INTO eZUser_Cookie ( ID, Hash, UserID )
-                                 VALUES ( '$nextID',
+                                 VALUES ( '" . (int) $nextID . "',
                                Hash='$hash',
                                UserID='$userID')" );
 

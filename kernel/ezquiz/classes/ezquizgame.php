@@ -82,7 +82,7 @@ class eZQuizGame
             $res[] = $db->query( "INSERT INTO eZQuiz_Game
                                   (ID, Name, Description, StartDate, StopDate)
                                   VALUES
-                                  ('$this->ID','$name','$description','$startDate','$stopDate')" );
+                                  ('" . (int) $this->ID . "','$name','$description','" . (int) $startDate . "','" . (int) $stopDate . "')" );
             $db->unlock();
         }
         elseif ( is_numeric( $this->ID ) )
@@ -90,8 +90,8 @@ class eZQuizGame
             $res[] = $db->query( "UPDATE eZQuiz_Game SET
                                      Name='$name',
                                      Description='$description',
-                                     StartDate='$startDate',
-                                     StopDate='$stopDate'
+                                     StartDate='" . (int) $startDate . "',
+                                     StopDate='" . (int) $stopDate . "'
                                      WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );

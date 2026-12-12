@@ -102,19 +102,19 @@ class eZOrder
                                    CompanyID,
                                    Comment )
                                   VALUES
-                                  ('$nextID',
-		                           '$this->UserID',
-		                           '$this->ShippingAddressID',
-		                           '$this->BillingAddressID',
+                                  ('" . (int) $nextID . "',
+		                           '" . (int) $this->UserID . "',
+		                           '" . (int) $this->ShippingAddressID . "',
+		                           '" . (int) $this->BillingAddressID . "',
 		                           '$this->PaymentMethod',
-		                           '$this->IsExported',
-                                   '$this->ShippingVAT',
+		                           '" . (int) $this->IsExported . "',
+                                   '" . (float) $this->ShippingVAT . "',
                                    '$this->ShippingTypeID',
-		                           '$timeStamp',
-                                   '$this->IsVATInc',
-		                           '$this->ShippingCharge',
-                                   '$this->PersonID',
-                                   '$this->CompanyID',
+		                           '" . (int) $timeStamp . "',
+                                   '" . (int) $this->IsVATInc . "',
+		                           '" . (float) $this->ShippingCharge . "',
+                                   '" . (int) $this->PersonID . "',
+                                   '" . (int) $this->CompanyID . "',
                                    '$comment' )" );
             $db->unlock();
             $db->commit();
@@ -139,17 +139,17 @@ class eZOrder
         else
         {
             $db->query( "UPDATE eZTrade_Order SET
-		                         UserID='$this->UserID',
-		                         ShippingAddressID='$this->ShippingAddressID',
-		                         BillingAddressID='$this->BillingAddressID',
+		                         UserID='" . (int) $this->UserID . "',
+		                         ShippingAddressID='" . (int) $this->ShippingAddressID . "',
+		                         BillingAddressID='" . (int) $this->BillingAddressID . "',
 		                         PaymentMethod='$this->PaymentMethod',
-		                         IsExported='$this->IsExported',
-                                 ShippingVAT='$this->ShippingVAT',
+		                         IsExported='" . (int) $this->IsExported . "',
+                                 ShippingVAT='" . (float) $this->ShippingVAT . "',
                                  ShippingTypeID='$this->ShippingTypeID',
 		                         Date=Date,
-		                         ShippingCharge='$this->ShippingCharge',
-                                 PersonID='$this->PersonID',
-                                 CompanyID='$this->CompanyID',
+		                         ShippingCharge='" . (float) $this->ShippingCharge . "',
+                                 PersonID='" . (int) $this->PersonID . "',
+                                 CompanyID='" . (int) $this->CompanyID . "',
                                  Comment='$comment'
                                  WHERE ID='$this->ID'
                                  " );
@@ -797,9 +797,9 @@ class eZOrder
 	     	                       UserID,
 		                           AddressID )
                                   VALUES
-                                  ('$nextID',
-		                           '$userID',
-		                           '$this->ShippingAddressID') " );
+                                  ('" . (int) $nextID . "',
+		                           '" . (int) $userID . "',
+		                           '" . (int) $this->ShippingAddressID . "') " );
            $db->unlock();
            eZDB::finish( $ret, $db );
        }

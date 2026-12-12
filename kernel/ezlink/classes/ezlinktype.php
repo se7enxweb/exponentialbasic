@@ -57,7 +57,7 @@ class eZLinkType
             $this->ID = $db->nextID( "eZLink_Type", "ID" );
             
             $res = $db->query( "INSERT INTO eZLink_Type (ID,Name) VALUES
-     		                         ('$this->ID','$this->Name')" );
+     		                         ('" . (int) $this->ID . "','$this->Name')" );
             $db->unlock();
         }
         else

@@ -93,19 +93,19 @@ class eZCompany
                                    ContactType,
                                    CreatorID)
                                   VALUES
-                                  ('$this->ID',
+                                  ('" . (int) $this->ID . "',
                                    '$name',
                                    '$comment',
                                    '$this->CompanyNo',
-                                   '$this->ContactID',
-                                   '$type',
-                                   '$this->CreatorID')" );
+                                   '" . (int) $this->ContactID . "',
+                                   '" . (int) $type . "',
+                                   '" . (int) $this->CreatorID . "')" );
             $db->unlock();
             $name = strtolower( $name );
             $res[] = $db->query( "INSERT INTO eZContact_CompanyIndex
                                   (CompanyID, Value, Type)
                                   VALUES
-                                  ('$this->ID', '$name', '0')" );
+                                  ('" . (int) $this->ID . "', '$name', '0')" );
         }
         else
         {
@@ -113,9 +113,9 @@ class eZCompany
                                   Name='$name',
                                   Comment='$comment',
                                   CompanyNo='$this->CompanyNo',
-                                  ContactID='$this->ContactID',
-                                  ContactType='$type',
-                                  CreatorID='$this->CreatorID'
+                                  ContactID='" . (int) $this->ContactID . "',
+                                  ContactType='" . (int) $type . "',
+                                  CreatorID='" . (int) $this->CreatorID . "'
                                   WHERE ID='$this->ID'" );
             $name = strtolower( $name );
             $res[] = $db->query( "UPDATE eZContact_CompanyIndex SET
@@ -490,7 +490,7 @@ class eZCompany
             $res[] = $db->query( "INSERT INTO eZContact_CompanyAddressDict
                                   (CompanyID, AddressID)
                                   VALUES
-                                  ('$this->ID', '$addressID')" );
+                                  ('" . (int) $this->ID . "', '" . (int) $addressID . "')" );
             eZDB::finish( $res, $db );
 
             $ret = true;
@@ -559,12 +559,12 @@ class eZCompany
             $res[] = $db->query( "INSERT INTO eZContact_CompanyPhoneDict
                                   (CompanyID, PhoneID)
                                   VALUES
-                                  ('$this->ID', '$phoneID')" );
+                                  ('" . (int) $this->ID . "', '" . (int) $phoneID . "')" );
 
             $res[] = $db->query( "INSERT INTO eZContact_CompanyIndex
                                   (CompanyID, Value, Type)
                                   VALUES
-                                  ('$this->ID', '$phoneno', '1')" );
+                                  ('" . (int) $this->ID . "', '$phoneno', '1')" );
             $ret = true;
         }
         eZDB::finish( $res, $db );
@@ -651,11 +651,11 @@ class eZCompany
             $res[] = $db->query( "INSERT INTO eZContact_CompanyOnlineDict
                                   (CompanyID, OnlineID)
                                   VALUES
-                                  ('$this->ID', '$onlineID')" );
+                                  ('" . (int) $this->ID . "', '" . (int) $onlineID . "')" );
             $res[] = $db->query( "INSERT INTO eZContact_CompanyIndex
                                   (CompanyID, Value, Type)
                                   VALUES
-                                  ('$this->ID', '$url', '2')" );
+                                  ('" . (int) $this->ID . "', '$url', '2')" );
             $ret = true;
         }
         eZDB::finish( $res, $db );
@@ -698,7 +698,7 @@ class eZCompany
             $res[] = $db->query( "INSERT INTO eZContact_CompanyImageDict
                                   (CompanyID, ImageID)
                                   VALUES
-                                  ('$this->ID', '$imageID')" );
+                                  ('" . (int) $this->ID . "', '" . (int) $imageID . "')" );
         }
         eZDB::finish( $res, $db );
     }
@@ -783,7 +783,7 @@ class eZCompany
             {
                 $res[] = $db->query( "UPDATE eZContact_CompanyImageDefinition
                                       SET
-                                      LogoImageID='$imageID'
+                                      LogoImageID='" . (int) $imageID . "'
                                       WHERE
                                       CompanyID='$id'" );
             }
@@ -792,7 +792,7 @@ class eZCompany
                 $res[] = $db->query( "INSERT INTO eZContact_CompanyImageDefinition
                                       (CompanyID, LogoImageID)
                                       VALUES
-                                      ('$id', '$imageID')" );
+                                      ('" . (int) $id . "', '" . (int) $imageID . "')" );
             }
             eZDB::finish( $res, $db );
         }
@@ -852,7 +852,7 @@ class eZCompany
             {
                 $res[] = $db->query( "UPDATE eZContact_CompanyImageDefinition
                                       SET
-                                      CompanyImageID='$imageID'
+                                      CompanyImageID='" . (int) $imageID . "'
                                       WHERE
                                       CompanyID='$id'" );
             }
@@ -861,7 +861,7 @@ class eZCompany
                 $res[] = $db->query( "INSERT INTO eZContact_CompanyImageDefinition
                                       (CompanyID, CompanyImageID)
                                       VALUES
-                                      ('$id', '$imageID')" );
+                                      ('" . (int) $id . "', '" . (int) $imageID . "')" );
             }
             eZDB::finish( $res, $db );
         }
@@ -1066,7 +1066,7 @@ class eZCompany
                 $checkQuery = "INSERT INTO eZContact_CompanyProjectDict
                                (CompanyID, ProjectID)
                                VALUES
-                               ('$this->ID', '$value')";
+                               ('" . (int) $this->ID . "', '" . (int) $value . "')";
                 $res[] = $db->query( $checkQuery );
             }
         }
@@ -1105,7 +1105,7 @@ class eZCompany
         $res[] = $db->query( "INSERT INTO eZContact_CompanyPersonDict
                               (PersonID, CompanyID)
                               VALUES
-                              ('$personid', '$companyid')" );
+                              ('" . (int) $personid . "', '" . (int) $companyid . "')" );
         eZDB::finish( $res, $db );
 
     }
@@ -1176,7 +1176,7 @@ class eZCompany
         {
             $id = $qry_array[0][$db->fieldName( "ID" )];
             $res[] = $db->query( "UPDATE eZContact_CompanyView
-                                  SET Count=Count+1, Date='$timestamp'
+                                  SET Count=Count+1, Date='" . (int) $timestamp . "'
                                   WHERE ID='$id'" );
         }
         else
@@ -1186,7 +1186,7 @@ class eZCompany
             $res[] = $db->query( "INSERT INTO eZContact_CompanyView
                                   (ID, CompanyID, Count, Date)
                                   VALUES
-                                  ('$nextID', '$company_id', '1', '$timestamp')" );
+                                  ('" . (int) $nextID . "', '" . (int) $company_id . "', '1', '" . (int) $timestamp . "')" );
             $db->unlock();
         }
         eZDB::finish( $res, $db );

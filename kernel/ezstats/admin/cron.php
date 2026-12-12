@@ -65,13 +65,13 @@ while ( count( $newelements ) > 0 )
         {
             $db->lock( "eZStats_Archive_BrowserType" );
             $nextid = $db->nextID( "eZStats_Archive_BrowserType", "ID" );
-            $res[] = $db->query( "INSERT INTO eZStats_Archive_BrowserType (ID, Browser, Count) VALUES ('$nextid', '$browsername', '" . $element[$db->fieldName( "Count" )] . "')" );
+            $res[] = $db->query( "INSERT INTO eZStats_Archive_BrowserType (ID, Browser, Count) VALUES ('" . (int) $nextid . "', '$browsername', '" . $element[$db->fieldName( "Count" )] . "')" );
             $db->unlock();
         }
         else
         {
             $count = (int) $oldelements[0][$db->fieldName("Count")] + (int) $element[$db->fieldName("Count")];
-            $res[] = $db->query( "UPDATE eZStats_Archive_BrowserType SET Count='$count' WHERE Browser='$browsername'" );
+            $res[] = $db->query( "UPDATE eZStats_Archive_BrowserType SET Count='" . (int) $count . "' WHERE Browser='$browsername'" );
         }
     }
 }
@@ -103,13 +103,13 @@ while ( count( $newelements ) > 0 )
         {
             $db->lock( "eZStats_Archive_RequestedPage" );
             $nextid = $db->nextID( "eZStats_Archive_RequestedPage", "ID" );
-            $res[] = $db->query( "INSERT INTO eZStats_Archive_RequestedPage (ID, URI, Month, Count) VALUES ('$nextid', '$requestname', '" . $month->timeStamp() . "', '1')" );
+            $res[] = $db->query( "INSERT INTO eZStats_Archive_RequestedPage (ID, URI, Month, Count) VALUES ('" . (int) $nextid . "', '$requestname', '" . $month->timeStamp() . "', '1')" );
             $db->unlock();
         }
         else
         {
             $count = $oldelements[0][$db->fieldName("Count")] + 1;
-            $res[] = $db->query( "UPDATE eZStats_Archive_RequestedPage SET Count='$count' WHERE URI='$requestname' AND Month='" . $month->timeStamp() . "'" );
+            $res[] = $db->query( "UPDATE eZStats_Archive_RequestedPage SET Count='" . (int) $count . "' WHERE URI='$requestname' AND Month='" . $month->timeStamp() . "'" );
         }
     }
 }
@@ -153,7 +153,7 @@ while ( count( $newelements ) > 0 )
         else
         {
             $count = $oldelements[0][$db->fieldName("Count")] + 1;
-            $res[] = $db->query( "UPDATE eZStats_Archive_RefererURL SET Count='$count' WHERE URI='$refername' AND Domain='$domain' AND Month='" . $month->timeStamp() . "'" );
+            $res[] = $db->query( "UPDATE eZStats_Archive_RefererURL SET Count='" . (int) $count . "' WHERE URI='$refername' AND Domain='$domain' AND Month='" . $month->timeStamp() . "'" );
         }
     }
 }
@@ -195,7 +195,7 @@ while ( count( $newelements ) > 0 )
             $db->lock( "eZStats_Archive_RemoteHost" );
             $nextid = $db->nextID( "eZStats_Archive_RemoteHost", "ID" );
         
-            $res[] = $db->query( "INSERT INTO eZStats_Archive_RemoteHost (ID, IP, HostName, Count) VALUES ('$nextid', '" .
+            $res[] = $db->query( "INSERT INTO eZStats_Archive_RemoteHost (ID, IP, HostName, Count) VALUES ('" . (int) $nextid . "', '" .
                                   $remoteHostIP . "', '" . 
                                   $remoteHostName . "', '1')" );
             $db->unlock();
@@ -203,7 +203,7 @@ while ( count( $newelements ) > 0 )
         else
         {
             $count = $oldelements[0][$db->fieldName("Count")] + 1;
-            $res[] = $db->query( "UPDATE eZStats_Archive_RemoteHost SET Count='$count' WHERE IP='$remotename' AND HostName='$hostname'" );
+            $res[] = $db->query( "UPDATE eZStats_Archive_RemoteHost SET Count='" . (int) $count . "' WHERE IP='$remotename' AND HostName='$hostname'" );
         }
     }
 }
@@ -235,13 +235,13 @@ while ( count( $newelements ) > 0 )
         {
             $db->lock( "eZStats_Archive_Users" );
             $nextid = $db->nextID( "eZStats_Archive_Users", "ID" );
-            $res[] = $db->query( "INSERT INTO eZStats_Archive_Users (ID, UserID, Month, Count) VALUES ('$nextid', '$userID', '" . $month->timeStamp() . "', '1')" );
+            $res[] = $db->query( "INSERT INTO eZStats_Archive_Users (ID, UserID, Month, Count) VALUES ('" . (int) $nextid . "', '" . (int) $userID . "', '" . $month->timeStamp() . "', '1')" );
             $db->unlock();
         }
         else
         {
             $count = $oldelements[0][$db->fieldName("Count")] + 1;
-            $res[] = $db->query( "UPDATE eZStats_Archive_Users SET Count='$count' WHERE UserID='$userID' AND Month='" . $month->timeStamp() . "'" );
+            $res[] = $db->query( "UPDATE eZStats_Archive_Users SET Count='" . (int) $count . "' WHERE UserID='$userID' AND Month='" . $month->timeStamp() . "'" );
         }
     }
 }
@@ -260,13 +260,13 @@ foreach ( $newelements as $element )
     {
         $db->lock( "eZStats_Archive_UniqueVisits" );
         $nextid = $db->nextID( "eZStats_Archive_UniqueVisits", "ID" );
-        $res[] = $db->query( "INSERT INTO eZStats_Archive_UniqueVisits (ID, Day, Count) VALUES ('$nextid', '$day->timeStamp()', '1')" );
+        $res[] = $db->query( "INSERT INTO eZStats_Archive_UniqueVisits (ID, Day, Count) VALUES ('" . (int) $nextid . "', '$day->timeStamp()', '1')" );
         $db->unlock();
     }
     else
     {
         $count = $oldelements[0][$db->fieldName("Count")] + 1;
-        $res[] = $db->query( "UPDATE eZStats_Archive_UniqueVisits SET Count='$count' WHERE Day='" . $day->timeStamp() . "'" );
+        $res[] = $db->query( "UPDATE eZStats_Archive_UniqueVisits SET Count='" . (int) $count . "' WHERE Day='" . $day->timeStamp() . "'" );
     }
 }
 */
@@ -298,13 +298,13 @@ while ( count( $newelements ) > 0 )
         {
             $db->lock( "eZStats_Archive_PageView" );
             $nextid = $db->nextID( "eZStats_Archive_PageView", "ID" );
-            $res[] = $db->query( "INSERT INTO eZStats_Archive_PageView (ID, Hour, Count) VALUES ('$nextid', '" . $hour->timeStamp() . "', '1')" );
+            $res[] = $db->query( "INSERT INTO eZStats_Archive_PageView (ID, Hour, Count) VALUES ('" . (int) $nextid . "', '" . $hour->timeStamp() . "', '1')" );
             $db->unlock();
         }
         else
         {
             $count = $oldelements[0][$db->fieldName("Count")] + 1;
-            $res[] = $db->query( "UPDATE eZStats_Archive_PageView SET Count='$count' WHERE Hour='" . $hour->timeStamp() . "'" );
+            $res[] = $db->query( "UPDATE eZStats_Archive_PageView SET Count='" . (int) $count . "' WHERE Hour='" . $hour->timeStamp() . "'" );
         }
     }
 }

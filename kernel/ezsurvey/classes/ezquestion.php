@@ -163,12 +163,12 @@
                 $res[] = $db->query( "INSERT INTO eZSurvey_Question
                                   (ID, SurveyID, QuestionTypeID, ResultID, Length, Position, Content, Initial, Required, Public )
                                   VALUES
-                                  ('$this->ID',
-                                   '$this->SurveyID',
-                                   '$this->QuestionTypeID',
-                                   '$this->ResultID',
-                                   '$this->Length',
-                                   '$this->Position',
+                                  ('" . (int) $this->ID . "',
+                                   '" . (int) $this->SurveyID . "',
+                                   '" . (int) $this->QuestionTypeID . "',
+                                   '" . (int) $this->ResultID . "',
+                                   '" . (int) $this->Length . "',
+                                   '" . (int) $this->Position . "',
                                    '$this->Content',
                                    '$this->Initial',
                                    '$this->Required',
@@ -182,11 +182,11 @@
                 // update question
                 $db->lock( "eZSurvey_Question" );
                 $res[] = $db->query( "UPDATE eZSurvey_Question 
-                                  SET SurveyID='$this->SurveyID',
-                                  QuestionTypeID='$this->QuestionTypeID',
-                                  ResultID='$this->ResultID',
-                                  Length='$this->Length',
-                                  Position='$this->Position',
+                                  SET SurveyID='" . (int) $this->SurveyID . "',
+                                  QuestionTypeID='" . (int) $this->QuestionTypeID . "',
+                                  ResultID='" . (int) $this->ResultID . "',
+                                  Length='" . (int) $this->Length . "',
+                                  Position='" . (int) $this->Position . "',
                                   Content='$this->Content',
                                   Initial='$this->Initial',
                                   Required='$this->Required',

@@ -76,11 +76,11 @@ class eZShippingType
 		                 IsDefault,
 		                 Created )
                        VALUES
-		               ( '$nextID',
+		               ( '" . (int) $nextID . "',
                          '$this->Name',
-		                 '$this->VATTypeID',
-		                 '$this->IsDefault',
-		                 '$timeStamp' )" );
+		                 '" . (int) $this->VATTypeID . "',
+		                 '" . (int) $this->IsDefault . "',
+		                 '" . (int) $timeStamp . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -88,8 +88,8 @@ class eZShippingType
         {
             $res[] = $db->query( "UPDATE eZTrade_ShippingType SET
                         Name='$this->Name',
-  	                    VATTypeID='$this->VATTypeID',
-  	                    IsDefault='$this->IsDefault',
+  	                    VATTypeID='" . (int) $this->VATTypeID . "',
+  	                    IsDefault='" . (int) $this->IsDefault . "',
   	                    Created=Created
                         WHERE ID='$this->ID'" );
         }

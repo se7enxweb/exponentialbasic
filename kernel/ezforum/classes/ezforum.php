@@ -85,14 +85,14 @@ class eZForum
                            GroupID,
                            IsPrivate )
                          VALUES
-                         ( '$nextID',
+                         ( '" . (int) $nextID . "',
                            '$name',
                            '$description',
-                           '$this->IsModerated',
-                           '$this->IsAnonymous',
-                           '$this->ModeratorID',
-                           '$this->GroupID',
-                           '$this->IsPrivate' )" );
+                           '" . (int) $this->IsModerated . "',
+                           '" . (int) $this->IsAnonymous . "',
+                           '" . (int) $this->ModeratorID . "',
+                           '" . (int) $this->GroupID . "',
+                           '" . (int) $this->IsPrivate . "' )" );
 
             $this->ID = $nextID;
         }
@@ -101,11 +101,11 @@ class eZForum
             $res = $db->query( "UPDATE eZForum_Forum SET
                                          Name='$name',
                                          Description='$description',
-                                         IsModerated='$this->IsModerated',
-                                         IsAnonymous='$this->IsAnonymous',
-                                         ModeratorID='$this->ModeratorID',
-                                         GroupID='$this->GroupID',
-                                         IsPrivate='$this->IsPrivate'
+                                         IsModerated='" . (int) $this->IsModerated . "',
+                                         IsAnonymous='" . (int) $this->IsAnonymous . "',
+                                         ModeratorID='" . (int) $this->ModeratorID . "',
+                                         GroupID='" . (int) $this->GroupID . "',
+                                         IsPrivate='" . (int) $this->IsPrivate . "'
                                          WHERE ID='$this->ID'" );
         }
 

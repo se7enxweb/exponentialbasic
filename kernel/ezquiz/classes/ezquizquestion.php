@@ -91,7 +91,7 @@ class eZQuizQuestion
             $queryText = "INSERT INTO eZQuiz_Question
                                   (ID, Name, Score, GameID, Placement)
                                   VALUES
-                                  ('$this->ID','$name','$this->Score','$gameID','$place')";
+                                  ('" . (int) $this->ID . "','$name','" . (int) $this->Score . "','" . (int) $gameID . "','" . (int) $place . "')";
            // var_dump( $queryText );
             $res[] = $db->query( $queryText );
             $db->unlock();
@@ -101,8 +101,8 @@ class eZQuizQuestion
         {
             $res[] = $db->query( "UPDATE eZQuiz_Question SET
                                      Name='$name',
-                                     Score='$this->Score',
-                                     GameID='$gameID'
+                                     Score='" . (int) $this->Score . "',
+                                     GameID='" . (int) $gameID . "'
                                      WHERE ID='$this->ID'" );
         }
         eZDB::finish( $res, $db );

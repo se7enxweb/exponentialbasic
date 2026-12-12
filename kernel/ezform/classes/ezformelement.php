@@ -93,7 +93,7 @@ class eZFormElement
             $query = "INSERT INTO eZForm_FormElement
                          ( ID, Name, Required, Size, Break, ElementTypeID )
                          VALUES
-                         ( '$nextID', '$name', '$required', '$size', '$this->Break', '$elementTypeID' )";
+                         ( '" . (int) $nextID . "', '$name', '" . (int) $required . "', '" . (int) $size . "', '" . (int) $this->Break . "', '" . (int) $elementTypeID . "' )";
 
 
             $res[] = $db->query( $query );
@@ -103,10 +103,10 @@ class eZFormElement
         {
             $query = "UPDATE eZForm_FormElement SET
                                     Name='$name',
-                                    Required='$required',
-                                    Size='$size',
-                                    Break='$this->Break',
-                                    ElementTypeID='$elementTypeID'
+                                    Required='" . (int) $required . "',
+                                    Size='" . (int) $size . "',
+                                    Break='" . (int) $this->Break . "',
+                                    ElementTypeID='" . (int) $elementTypeID . "'
                                   WHERE ID='$this->ID'";
 
             $res[] = $db->query( $query );
@@ -432,7 +432,7 @@ class eZFormElement
         $res[] = $db->query( "INSERT INTO eZForm_FormElementFixedValueLink
                          ( ID, ElementID, FixedValueID )
                          VALUES
-                         ( '$nextID', '$this->ID', '$value' )" );
+                         ( '" . (int) $nextID . "', '" . (int) $this->ID . "', '" . (int) $value . "' )" );
 
         eZDB::finish( $res, $db );
         return true;

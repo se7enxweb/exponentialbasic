@@ -60,11 +60,11 @@
                 $res[] = $db->query( "INSERT INTO eZSurvey_Response
                                    (ID, SurveyID, Submitted, Complete, UserID)
                                    VALUES (
-                                    '$this->ID',
-                                    '$this->SurveyID',
+                                    '" . (int) $this->ID . "',
+                                    '" . (int) $this->SurveyID . "',
                                     '" . time() . "',
                                     '$this->Complete',
-                                    '$this->UserID'
+                                    '" . (int) $this->UserID . "'
                                    )");
 
                 $db->unlock();
@@ -74,8 +74,8 @@
                 // update
                 $db->lock( "eZSurvey_Response" );
                 $res[] = $db->query( "UPDATE eZSurvey_Response set
-                                      ID = '$this->ID',
-                                      SurveyID = '$this->SurveyID',
+                                      ID = '" . (int) $this->ID . "',
+                                      SurveyID = '" . (int) $this->SurveyID . "',
                                       Submitted = '" . time() . "',
                                       Complete = '$this->Complete',
                                       UserID = '$this->UserID'

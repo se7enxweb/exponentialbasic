@@ -85,13 +85,13 @@ class eZOrderItem
 		                            ProductID,
                                     ExpiryDate )
                                   VALUES
-                                  ( '$nextID',
-		                            '$this->OrderID',
-		                            '$this->Count',
-		                            '$this->Price',
-		                            '$this->VAT',
-		                            '$this->ProductID',
-                                    '$this->ExpiryDate' )" );
+                                  ( '" . (int) $nextID . "',
+		                            '" . (int) $this->OrderID . "',
+		                            '" . (int) $this->Count . "',
+		                            '" . (float) $this->Price . "',
+		                            '" . (float) $this->VAT . "',
+		                            '" . (int) $this->ProductID . "',
+                                    '" . (int) $this->ExpiryDate . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
 
@@ -99,12 +99,12 @@ class eZOrderItem
         else
         {
             $ret[] = $db->query( "UPDATE eZTrade_OrderItem SET
-		                         OrderID='$this->OrderID',
-		                         Count='$this->Count',
-		                         Price='$this->Price',
-		                         ProductID='$this->ProductID',
-		                         VAT='$this->VAT',
-                                 ExpiryDate='$this->ExpiryDate'
+		                         OrderID='" . (int) $this->OrderID . "',
+		                         Count='" . (int) $this->Count . "',
+		                         Price='" . (float) $this->Price . "',
+		                         ProductID='" . (int) $this->ProductID . "',
+		                         VAT='" . (float) $this->VAT . "',
+                                 ExpiryDate='" . (int) $this->ExpiryDate . "'
                                  WHERE ID='$this->ID'
                                  " );
 

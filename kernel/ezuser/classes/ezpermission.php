@@ -145,7 +145,7 @@ class eZPermission
                 {
                     $db->query( "UPDATE eZUser_Permission SET
                                  Name='$name',
-                                 ModuleID='$this->ModuleID'
+                                 ModuleID='" . (int) $this->ModuleID . "'
                                  WHERE ID='$this->ID'" );
                 }
             }
@@ -361,7 +361,7 @@ class eZPermission
            {
                $valueID = $value_array[0][$db->fieldName("ID")];
                $res = $db->query( "UPDATE eZUser_GroupPermissionLink SET
-		                         IsEnabled='$isEnabled' WHERE ID='$valueID'
+		                         IsEnabled='" . (int) $isEnabled . "' WHERE ID='$valueID'
                                  " );
            }
            else

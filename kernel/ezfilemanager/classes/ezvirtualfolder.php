@@ -75,12 +75,12 @@ class eZVirtualFolder
             $nextID = $db->nextID( "eZFileManager_Folder", "ID" );
             $result = $db->query( "INSERT INTO eZFileManager_Folder
                                    (ID, Name, Description, UserID, SectionID, ParentID)
-                                   VALUES ('$nextID',
+                                   VALUES ('" . (int) $nextID . "',
                                            '$name',
                                            '$description',
-                                           '$this->UserID',
-                                           '$this->SectionID',
-                                           '$this->ParentID')" );
+                                           '" . (int) $this->UserID . "',
+                                           '" . (int) $this->SectionID . "',
+                                           '" . (int) $this->ParentID . "')" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -89,9 +89,9 @@ class eZVirtualFolder
             $result = $db->query( "UPDATE eZFileManager_Folder SET
 		                           Name='$name',
                                    Description='$description',
-                                   UserID='$this->UserID',
-                                   SectionID='$this->SectionID',
-                                   ParentID='$this->ParentID'
+                                   UserID='" . (int) $this->UserID . "',
+                                   SectionID='" . (int) $this->SectionID . "',
+                                   ParentID='" . (int) $this->ParentID . "'
                                    WHERE ID='$this->ID'" );
 
         }
@@ -527,9 +527,9 @@ class eZVirtualFolder
 
            $query = "INSERT INTO eZFileManager_FileFolderLink
                       ( ID, FolderID, FileID )
-                      VALUES ( '$nextID',
-                               '$this->ID',
-                               '$fileID'
+                      VALUES ( '" . (int) $nextID . "',
+                               '" . (int) $this->ID . "',
+                               '" . (int) $fileID . "'
                              )";
 
            $result = $db->query( $query );

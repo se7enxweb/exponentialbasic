@@ -73,9 +73,9 @@ class eZShippingGroup
 		                 Name,
 		                 Created )
                        VALUES
-		               ( '$nextID',
+		               ( '" . (int) $nextID . "',
                          '$this->Name',
-		                 '$timeStamp' )" );
+		                 '" . (int) $timeStamp . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -183,8 +183,8 @@ class eZShippingGroup
             {
                 $vid = $value_array[0][$db->fieldName( "ID" )];
 
-                $res[] = $db->query( "UPDATE eZTrade_ShippingValue  SET StartValue='$startValue',
-                AddValue='$addValue'
+                $res[] = $db->query( "UPDATE eZTrade_ShippingValue  SET StartValue='" . (float) $startValue . "',
+                AddValue='" . (float) $addValue . "'
                 WHERE ID='$vid'
                 " );
             }
@@ -199,11 +199,11 @@ class eZShippingGroup
                                  ShippingTypeID,
                                  ShippingGroupID )
                                VALUES
-                               ( '$nextID',
-                                 '$startValue',
-                                 '$addValue',
-                                 '$typeID',
-                                 '$this->ID' )" );
+                               ( '" . (int) $nextID . "',
+                                 '" . (float) $startValue . "',
+                                 '" . (float) $addValue . "',
+                                 '" . (int) $typeID . "',
+                                 '" . (int) $this->ID . "' )" );
                 $db->unlock();
             }
         }

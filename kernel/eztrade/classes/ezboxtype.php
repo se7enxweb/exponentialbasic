@@ -71,11 +71,11 @@ class eZBoxType
 								 Height,
 								 Width )
                                VALUES
-		                       ( '$nextID',
+		                       ( '" . (int) $nextID . "',
                                  '$this->Name',
-		                         '$this->Length',
-								 '$this->Height',
-								 '$this->Width' )" );
+		                         '" . (int) $this->Length . "',
+								 '" . (int) $this->Height . "',
+								 '" . (int) $this->Width . "' )" );
             $db->unlock();
 			$this->ID = $nextID;
         }
@@ -83,9 +83,9 @@ class eZBoxType
         {
             $ret[] = $db->query( "UPDATE eZTrade_BoxType SET
 		                         Name='$this->Name',
-								 Length='$this->Length',
-								 Height='$this->Height',
-								 Width='$this->Width' 
+								 Length='" . (int) $this->Length . "',
+								 Height='" . (int) $this->Height . "',
+								 Width='" . (int) $this->Width . "' 
 								 WHERE ID='$this->ID'" );
         }
         eZDB::finish( $ret, $db );

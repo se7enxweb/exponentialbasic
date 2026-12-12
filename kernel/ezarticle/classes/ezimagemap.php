@@ -97,8 +97,8 @@ class eZImageMap
                                           StartPosY,
                                           EndPosX,
                                           EndPosY) VALUES
-                                         ('$id',
-                                          '$this->ID',
+                                         ('" . (int) $id . "',
+                                          '" . (int) $this->ID . "',
                                           '$list[0]',
                                           '$list[1]',
                                           '$list[2]',

@@ -137,19 +137,19 @@ class eZBug
                                              Version,
                                              IsPrivate)
                                         VALUES
-                                            ('$this->ID',
+                                            ('" . (int) $this->ID . "',
                                              '$name',
                                              '$description',
-                                             '$this->IsHandled',
-                                             '$this->IsClosed',
-                                             '$this->PriorityID',
-                                             '$this->StatusID',
+                                             '" . (int) $this->IsHandled . "',
+                                             '" . (int) $this->IsClosed . "',
+                                             '" . (int) $this->PriorityID . "',
+                                             '" . (int) $this->StatusID . "',
                                              '$useremail',
-                                             '$timeStamp',
-                                             '$this->UserID',
-                                             '$this->OwnerID',
+                                             '" . (int) $timeStamp . "',
+                                             '" . (int) $this->UserID . "',
+                                             '" . (int) $this->OwnerID . "',
                                              '$version',
-                                             '$this->IsPrivate')" );
+                                             '" . (int) $this->IsPrivate . "')" );
             $db->unlock();
 
         }
@@ -158,15 +158,15 @@ class eZBug
             $res = $db->query( "UPDATE eZBug_Bug SET
 		                        Name='$name',
                                 Description='$description',
-                                IsHandled='$this->IsHandled',
-                                IsClosed='$this->IsClosed',
-                                PriorityID='$this->PriorityID',
-                                StatusID='$this->StatusID',
+                                IsHandled='" . (int) $this->IsHandled . "',
+                                IsClosed='" . (int) $this->IsClosed . "',
+                                PriorityID='" . (int) $this->PriorityID . "',
+                                StatusID='" . (int) $this->StatusID . "',
                                 UserEmail='$useremail',
-                                UserID='$this->UserID',
-                                OwnerID='$this->OwnerID',
+                                UserID='" . (int) $this->UserID . "',
+                                OwnerID='" . (int) $this->OwnerID . "',
                                 Version='$version',
-                                IsPrivate='$this->IsPrivate'
+                                IsPrivate='" . (int) $this->IsPrivate . "'
                                 WHERE ID='$this->ID'" );
         }
 
@@ -732,7 +732,7 @@ class eZBug
             $nextID = $db->nextID( "eZBug_BugImageLink", "ID" );
             $res = $db->query( "INSERT INTO eZBug_BugImageLink
                                 (ID, BugID, ImageID, Created)
-                                VALUES ('$nextID','$this->ID','$imageID', '$created')" );
+                                VALUES ('" . (int) $nextID . "','" . (int) $this->ID . "','" . (int) $imageID . "', '" . (int) $created . "')" );
             $db->unlock();
 
             if ( $res == false )
@@ -796,7 +796,7 @@ class eZBug
             $res = $db->query( "INSERT INTO eZBug_BugFileLink
                                 (ID, BugID, FileID)
                                 VALUES
-                                ('$nextID','$this->ID','$fileID')" );
+                                ('" . (int) $nextID . "','" . (int) $this->ID . "','" . (int) $fileID . "')" );
             $db->unlock();
 
             if ( $res == false )

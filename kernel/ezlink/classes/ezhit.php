@@ -62,11 +62,16 @@ class eZHit
         $db->lock( "eZLink_Hit" );
 
         $nextID = $db->nextID( "eZLink_Hit", "ID" );
+        // Link and Time are integer columns: an empty link (a hit without a
+        // link ID) is stored as 0 on every engine.
+        $link = (int) $this->Link;
+        $time = (int) $this->Time;
+        $remoteIP = $db->escapeString( (string) $this->RemoteIP );
 
         $res[] = $db->query( "INSERT INTO eZLink_Hit
                                         ( RemoteIP, ID, Link, Time)
                                         VALUES
-                                        ('$this->RemoteIP','$nextID','$this->Link','$this->Time')" );
+                                        ('$remoteIP','" . (int) $nextID . "','" . (int) $link . "','" . (int) $time . "')" );
         $db->unlock();
 
         eZDB::finish( $res, $db );
@@ -79,10 +84,13 @@ class eZHit
     {
         $db = eZDB::globalDatabase();
         
+        $remoteIP = $db->escapeString( (string) $this->RemoteIP );
+        $link = (int) $this->Link;
+        $id = (int) $this->ID;
         $db->query( "UPDATE eZLink_Hit SET
-				RemoteIP='$this->RemoteIP',
-                Link='$this->Link',
-                WHERE ID='$this->ID'" );
+                RemoteIP='$remoteIP',
+                Link='" . (int) $link . "'
+                WHERE ID='$id'" );
     }
 
     /*!
@@ -91,7 +99,8 @@ class eZHit
     function delete()
     {
         $db = eZDB::globalDatabase();
-        $db->query( "DELETE FROM eZLink_Hit WHERE ID='$ID'" );
+        $id = (int) $this->ID;
+        $db->query( "DELETE FROM eZLink_Hit WHERE ID='$id'" );
     }
 
     /*!

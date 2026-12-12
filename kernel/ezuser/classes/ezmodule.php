@@ -89,7 +89,7 @@ class eZModule
             $res = $db->query( "INSERT INTO eZUser_Module
                                      ( ID, Name )
                                      VALUES
-                                     ( '$nextID', '$name' )" );
+                                     ( '" . (int) $nextID . "', '$name' )" );
             
 			$this->ID = $nextID;
         }

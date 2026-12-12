@@ -176,7 +176,7 @@ class eZPreferences
                 $res = $db->query( "INSERT INTO eZSession_Preferences
                              ( ID, UserID, Name, Value, GroupName )
                              VALUES
-                             ( '$nextID', '$userID', '$name', '$value', '$group' )" );
+                             ( '" . (int) $nextID . "', '" . (int) $userID . "', '$name', '$value', '$group' )" );
 
                 $db->unlock();
 

@@ -108,7 +108,7 @@ class eZPageView
             {
                 $result = $db->query( "INSERT INTO eZStats_BrowserType
                                     ( ID, BrowserType )
-                                    VALUES ( '$nextID', '$userAgent' )" );
+                                    VALUES ( '" . (int) $nextID . "', '$userAgent' )" );
                 
 				$this->BrowserTypeID = $nextID;
             }
@@ -142,7 +142,7 @@ class eZPageView
 
                 $result = $db->query( "INSERT INTO eZStats_RemoteHost
                                     ( ID, IP, HostName )
-                                    VALUES ( '$nextID',
+                                    VALUES ( '" . (int) $nextID . "',
                                              '$remoteIP',
                                              '$remoteHostName' )
                                     " );
@@ -190,7 +190,7 @@ class eZPageView
             {
                 $result = $db->query( "INSERT INTO eZStats_RefererURL
                           ( ID, Domain, URI )
-                          VALUES ( '$nextID',
+                          VALUES ( '" . (int) $nextID . "',
                                    '$refererDomain',
                                     '$refererURI' )
                           " );                
@@ -239,7 +239,7 @@ class eZPageView
             {
                 $result = $db->query( "INSERT INTO eZStats_RequestPage
                           ( ID, URI )
-                          VALUES ( '$nextID',
+                          VALUES ( '" . (int) $nextID . "',
                                    '$requestURI' )
                           " );
                 
@@ -278,15 +278,15 @@ class eZPageView
 
             $result = $db->query( "INSERT INTO eZStats_PageView
                                 ( ID, UserID, BrowserTypeID, RemoteHostID, RefererURLID, RequestPageID, Date, DateValue, TimeValue )
-                                VALUES ( '$nextID',
-                                         '$this->UserID',
-                                         '$this->BrowserTypeID',
-                                         '$this->RemoteHostID',
-                                         '$this->RefererURLID',
-                                         '$this->RequestPageID',
-                                         '$now',
-                                         '$date',
-                                         '$time' )
+                                VALUES ( '" . (int) $nextID . "',
+                                         '" . (int) $this->UserID . "',
+                                         '" . (int) $this->BrowserTypeID . "',
+                                         '" . (int) $this->RemoteHostID . "',
+                                         '" . (int) $this->RefererURLID . "',
+                                         '" . (int) $this->RequestPageID . "',
+                                         '" . (int) $now . "',
+                                         '" . (int) $date . "',
+                                         '" . (int) $time . "' )
                                 " );
             $db->unlock();
             if ( $result == false )
@@ -301,10 +301,10 @@ class eZPageView
             $db->begin();
             $db->lock( "eZStats_PageView" );
             $result = $db->query( "UPDATE eZStats_PageView SET
-                                 UserID='$this->UserID',
-                                 BrowserTypeID='$this->BrowserTypeID',
-                                 RemoteHostID='$this->RemoteHostID',
-                                 RefererURLID='$this->RefererURLID'
+                                 UserID='" . (int) $this->UserID . "',
+                                 BrowserTypeID='" . (int) $this->BrowserTypeID . "',
+                                 RemoteHostID='" . (int) $this->RemoteHostID . "',
+                                 RefererURLID='" . (int) $this->RefererURLID . "'
                                  WHERE ID='$this->ID'
                                  " );
             $db->unlock();

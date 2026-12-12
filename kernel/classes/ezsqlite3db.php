@@ -44,6 +44,19 @@ class eZSQLite3DB
         $ini = eZINI::instance( 'site.ini' );
         // $databaseFilePath = $ini->variable( "site", "DabaseSQLiteFile" );
 
+        // A database file that is not there is an error, not an empty site:
+        // a missing or unmounted directory, or a wrong path, must not let the
+        // site start on a new, empty database. Only an install sets
+        // site.ini [site] DatabaseSQLiteCreate=enabled to have it created.
+        $fullPath = eZSQLite3DB::databasePath( $ini->variable( 'site', 'DatabaseSQLitePath' ), $this->DatabaseFileName );
+        $create = $ini->hasVariable( 'site', 'DatabaseSQLiteCreate' ) &&
+                  $ini->variable( 'site', 'DatabaseSQLiteCreate' ) == 'enabled';
+        if ( $fullPath !== ':memory:' && !file_exists( $fullPath ) && !$create )
+        {
+            eZSQLite3DB::missingDatabase( $fullPath );
+        }
+        $this->DatabasePath = $fullPath;
+
         $this->Database = $this->connect( $this->DatabaseFileName );
         $numAttempts = 1;
         while ( $this->Database == false && $numAttempts < 5 )
@@ -109,29 +122,35 @@ class eZSQLite3DB
         $numAttempts = 1;
 
         $ini = eZINI::instance( 'site.ini' );
-        $directoryPath = $ini->variable( 'site', 'DatabaseSQLitePath' );
-        $directoryPathFileName = $directoryPath . $fileName;
+        $fullPath = eZSQLite3DB::databasePath( $ini->variable( 'site', 'DatabaseSQLitePath' ), $fileName );
+        $create = $ini->hasVariable( 'site', 'DatabaseSQLiteCreate' ) &&
+                  $ini->variable( 'site', 'DatabaseSQLiteCreate' ) == 'enabled';
 
         while ( ( $connection == false || $error !== 0 ) && $numAttempts <= $maxAttempts )
         {
-            $fullPath = $fileName == ':memory:' ? $fileName : $directoryPathFileName;
-            // var_dump($databaseFileName);
-            if( !file_exists( $directoryPath ) )
-                mkdir( $directoryPath, 0775 );
-
-            // var_dump( $fullPath ); echo '<hr>'; // die();
-
-            if( !file_exists( $fullPath ) )
-                $fh = fopen($fullPath, 'w') or eZDebug::writeError( "Connection error: Couldn't create database file. Please try again later or inform the system administrator.", "eZSQLite3DB" );
-            
-            // echo $fullPath; echo "<hr>";
-            $connection = new SQLite3( $fullPath );
-            eZDebug::writeDebug( $connection );
-
-            if ( $connection )
+            if ( $fullPath !== ':memory:' && !file_exists( $fullPath ) )
             {
+                if ( !$create )
+                {
+                    eZSQLite3DB::missingDatabase( $fullPath );
+                }
+                $directoryPath = dirname( $fullPath );
+                if ( !is_dir( $directoryPath ) )
+                    @mkdir( $directoryPath, 0775, true );
+            }
+
+            // Without SQLITE3_OPEN_CREATE a missing file is never created here.
+            $flags = SQLITE3_OPEN_READWRITE | ( $create ? SQLITE3_OPEN_CREATE : 0 );
+            try
+            {
+                $connection = new SQLite3( $fullPath, $flags );
                 $error = $connection->lastErrorCode();
-                eZDebug::writeDebug( gettype( $error ) . '(' . ( $error ? 'true' : 'false' ) . ')' );
+            }
+            catch ( \Exception $e )
+            {
+                $connection = false;
+                $error = -1;
+                $this->ErrorMessage = $e->getMessage();
             }
             $numAttempts++;
         }
@@ -141,7 +160,9 @@ class eZSQLite3DB
         if ( $error !== 0 )
         {
             $this->ErrorNumber = $error;
-            $this->ErrorMessage = $connection->lastErrorMsg();
+            if ( $connection )
+                $this->ErrorMessage = $connection->lastErrorMsg();
+            $connection = false;
             eZDebug::writeError( "Connection error: Couldn't connect to database. Please try again later or inform the system administrator.", "eZSQLite3DB" );
             $this->IsConnected = false;
         }
@@ -156,6 +177,58 @@ class eZSQLite3DB
         }
 
         return $connection;
+    }
+
+    /*!
+      \static
+      Returns the path of the database file: site.ini [site] DatabaseSQLitePath
+      and DatabaseSQLiteFile. A path without a trailing slash gets one; when
+      only the old joined form exists ("var/site/db/demo" + "site.db" =
+      "var/site/db/demosite.db"), that file is used, as before.
+    */
+    static function databasePath( $directoryPath, $fileName )
+    {
+        if ( $fileName == ':memory:' )
+            return $fileName;
+
+        $directoryPath = (string) $directoryPath;
+        if ( $directoryPath === '' || substr( $directoryPath, -1 ) === '/' )
+            return $directoryPath . $fileName;
+
+        $path = $directoryPath . '/' . $fileName;
+        $legacyPath = $directoryPath . $fileName;
+        if ( !file_exists( $path ) && file_exists( $legacyPath ) )
+            return $legacyPath;
+        return $path;
+    }
+
+    /*!
+      \static
+      Ends the request because the database file does not exist. The full
+      path is written to the PHP error log and shown on the command line,
+      never to a web visitor.
+    */
+    static function missingDatabase( $fullPath )
+    {
+        $message = "Exponential Basic: the SQLite database file \"$fullPath\" does not exist. " .
+                   "Check site.ini [site] DatabaseSQLitePath and DatabaseSQLiteFile, and that the directory is mounted. " .
+                   "To create a new, empty database on purpose (installation only), set DatabaseSQLiteCreate=enabled.";
+        error_log( $message );
+
+        if ( PHP_SAPI == 'cli' )
+        {
+            fwrite( STDERR, $message . "\n" );
+            exit( 1 );
+        }
+
+        if ( !headers_sent() )
+        {
+            header( ( $_SERVER['SERVER_PROTOCOL'] ?? 'HTTP/1.1' ) . ' 503 Service Unavailable', true, 503 );
+            header( 'Retry-After: 60' );
+            header( 'Cache-Control: no-store' );
+        }
+        print( "<H1>Database not available</H1>The site database could not be found. Please try again later or inform the system administrator." );
+        exit;
     }
 
     /*!
@@ -561,6 +634,9 @@ class eZSQLite3DB
     var $Counter;
     var $DatabaseFileName;
     var $DatabaseSQLitePath;
+    var $DatabasePath;
+    var $ErrorNumber;
+    var $ErrorMessage;
     var $IsConnected;
     var $ConnectRetries;
     var $TransactionDepth = 0;

@@ -17,7 +17,10 @@ env:
 jobs:
   lint:
     name: php -l (PHP ${{ matrix.php }})
-    runs-on: ubuntu-latest
+    # ubuntu-latest by default. With the repository variable EXP_CI_NAS=on, trusted jobs (pushes and pull
+    # requests from branches of this repository, never forks) run on the self-hosted exp-ci runners instead,
+    # for when GitHub-hosted runners are unavailable. Those runners must be registered for this repository.
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -43,7 +46,10 @@ jobs:
 
   phpunit:
     name: PHPUnit on SQLite (PHP ${{ matrix.php }})
-    runs-on: ubuntu-latest
+    # ubuntu-latest by default. With the repository variable EXP_CI_NAS=on, trusted jobs (pushes and pull
+    # requests from branches of this repository, never forks) run on the self-hosted exp-ci runners instead,
+    # for when GitHub-hosted runners are unavailable. Those runners must be registered for this repository.
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:

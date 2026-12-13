@@ -41,6 +41,11 @@ class eZAutoloadGenerator
     protected $existingAutoloadArrays;
 
     /**
+     * True once the missing kernel autoload array was reported.
+     */
+    protected $warnedNoKernelArray = false;
+
+    /**
      * Contains all the logged messages.
      *
      * @var array
@@ -992,9 +997,11 @@ END;
         $sameRepositoryConflict = false;
         $kernelRepositoryConflict = false;
 
-        if ( empty( $this->existingAutoloadArrays[self::MODE_KERNEL] ) )
+        // Generating the kernel autoloads themselves needs no existing kernel array; say it once otherwise.
+        if ( $mode !== self::MODE_KERNEL && empty( $this->existingAutoloadArrays[self::MODE_KERNEL] ) && empty( $this->warnedNoKernelArray ) )
         {
-            $this->logWarning( "No existing kernel override found. Please generate kernel autoloads first." );
+            $this->logWarning( "No existing kernel autoload array found. Please generate kernel autoloads first (--kernel)." );
+            $this->warnedNoKernelArray = true;
         }
 
         switch( $mode )
@@ -1060,7 +1067,9 @@ END;
         }
         else
         {
-            $classCollision = array_key_exists( $class, $this->existingAutoloadArrays[$checkMode] );
+            // A missing autoload file (var/autoload is not in the repository) reads as no classes.
+            $classCollision = is_array( $this->existingAutoloadArrays[$checkMode] ) &&
+                              array_key_exists( $class, $this->existingAutoloadArrays[$checkMode] );
         }
 
         if ( $classCollision )

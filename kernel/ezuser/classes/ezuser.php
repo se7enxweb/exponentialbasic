@@ -360,6 +360,7 @@ class eZUser
         $db = eZDB::globalDatabase();
         $ret = false;
 
+        $login = $db->escapeString( (string) $login );
         $db->array_query( $user_array, "SELECT * FROM eZUser_User
                                                     WHERE Login='$login'" );
         if ( count( $user_array ) == 1 )
@@ -474,6 +475,7 @@ class eZUser
         $ret = false;
         $user_array = array();
 
+        $login = $db->escapeString( (string) $login );
         $db->array_query( $user_array, "SELECT * FROM eZUser_User
                                                     WHERE Login='$login'" );
 

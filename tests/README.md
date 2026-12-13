@@ -13,12 +13,15 @@ vendor/bin/phpunit
 | `tests/tests/ConnectionSettingsTest.php` | MySQL `Port` and `MySQLSocket`, the PostgreSQL connection string, the SQLite path, and that a missing SQLite database is an error unless `DatabaseSQLiteCreate=enabled` |
 | `tests/tests/EmptyNumberTest.php` | empty strings written into integer and decimal columns end up as 0 on every engine (MySQL in strict mode included), and no module writes an uncast PHP variable into a numeric column |
 | `tests/tests/ModuleCacheTest.php` | `[ModuleCache] TTL`, and the generation stamp that clears module view caches on a second node sharing the database |
+| `tests/tests/PasswordHashTest.php` | `eZPasswordHash` without a database: legacy hash vectors (MySQL `PASSWORD()`, md5), type detection, `password_hash()`/`password_verify()`, wrapping legacy hashes, `needsRehash()` and the cost setting, Argon2, the legacy cutoff, `PasswordMaxAge`, the reset-token lifetime |
+| `tests/tests/PasswordUpgradeTest.php` | the password upgrade on a database: the versioned SQL upgrade (`eZDBUpgrade`: dry run, run, re-run, interrupted run), MD5 and MySQL users logging in before and after, `ezuserpasswords.php wrap` (`eZUserPasswordUpgrade`), rehash at login, the cutoff, the reset link (single use, expiry, newest only), expiry and forced change, new users |
 
 ## Database engines
 
 Without settings the tests use SQLite files under `var/tmp/ebtest/`. Point them at a **throwaway** MySQL/MariaDB or
-PostgreSQL database to test those engines; the tests create and drop their own tables (`ebtest_*` and
-`eZModuleCache_Generation`), so never use a site's database.
+PostgreSQL database to test those engines; the tests create and drop their own tables (`ebtest_*`,
+`eZModuleCache_Generation`, and for the password tests `eZUser_User`, `eZUser_Forgot` and `eZSchema_Upgrade`), so
+never use a site's database.
 
 ```sh
 # MySQL / MariaDB: use a port other than mysqli.default_port to test Port, and the socket to test MySQLSocket
@@ -32,3 +35,8 @@ EB_TEST_DB_NAME=ebtest EB_TEST_DB_USER=ebtest EB_TEST_DB_PASSWORD=secret vendor/
 ```
 
 Tests that need an engine other than the one selected are reported as skipped.
+
+## PHP versions
+
+The tests run with PHPUnit 9.6 to 13; `composer install` picks the newest PHPUnit the running PHP supports
+(PHPUnit 9.6 on PHP 7.4 to 8.3, 13 on 8.4 and later). They pass on PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6.

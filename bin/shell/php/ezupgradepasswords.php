@@ -11,6 +11,8 @@
 // Usage, from anywhere:
 //   php bin/shell/php/ezupgradepasswords.php [--dry-run] [--backup-dir=<dir>] [--batch=200]
 //   php bin/shell/php/ezupgradepasswords.php --skip-backup --i-have-a-backup     (backup made by other means)
+//   --no-telemetry: send no anonymous upgrade report (documentation/TELEMETRY.md; also EXP_SETUP_TELEMETRY=0 or
+//   DO_NOT_TRACK=1). A run that is not a dry run reports its start and its result to install.exponential.earth.
 //
 // The backup: SQLite with SQLite3::backup(), MySQL/MariaDB with mysqldump, PostgreSQL with pg_dump, into
 // <backup-dir> (default var/backup/), readable by the file owner only. Informix: make the backup yourself and
@@ -30,7 +32,7 @@ $options = array();
 foreach ( array_slice( $argv, 1 ) as $arg )
 {
     if ( !preg_match( '/^--([a-z-]+)(?:=(.*))?$/', $arg, $m ) ||
-         !in_array( $m[1], array( 'dry-run', 'backup-dir', 'batch', 'skip-backup', 'i-have-a-backup' ), true ) )
+         !in_array( $m[1], array( 'dry-run', 'backup-dir', 'batch', 'skip-backup', 'i-have-a-backup', 'no-telemetry' ), true ) )
     {
         fwrite( STDERR, "Usage: php bin/shell/php/ezupgradepasswords.php [--dry-run] [--backup-dir=<dir>] [--batch=200]\n" .
                         "       php bin/shell/php/ezupgradepasswords.php --skip-backup --i-have-a-backup [--dry-run]\n" );
@@ -39,6 +41,31 @@ foreach ( array_slice( $argv, 1 ) as $arg )
     $options[$m[1]] = isset( $m[2] ) ? $m[2] : true;
 }
 $dryRun = isset( $options['dry-run'] );
+
+// The anonymous upgrade report: start now, the result when the run ends, whichever way it ends (every FAIL exits).
+require_once $root . '/kernel/classes/expbasictelemetry.php';
+$telemetryOk = false;
+if ( !$dryRun )
+{
+    $telemetry = new expBasicTelemetry( 'upgrade', getenv(), isset( $options['no-telemetry'] ) );
+    $telemetryVersion = expBasicTelemetry::version( $root );
+    if ( version_compare( '2.4.0.10', $telemetryVersion, '>' ) )
+        $telemetryVersion = '2.4.0.10';
+    // the engine as site.ini says, read as text: the settings classes are not loaded yet
+    $telemetryDb = '';
+    foreach ( array( 'settings/site.ini', 'settings/override/site.ini.append', 'settings/override/site.ini.append.php' ) as $iniFile )
+    {
+        $iniText = is_file( $root . '/' . $iniFile ) ? (string) file_get_contents( $root . '/' . $iniFile ) : '';
+        if ( preg_match_all( '/^\s*DatabaseImplementation\s*=\s*([A-Za-z0-9]+)/m', $iniText, $dm ) )
+            $telemetryDb = end( $dm[1] );
+    }
+    print( $telemetry->notice() );
+    $telemetry->start( $telemetryVersion, $telemetryDb );
+    register_shutdown_function( function () use ( $telemetry, $telemetryVersion, $telemetryDb, &$telemetryOk )
+    {
+        $telemetry->result( $telemetryOk, $telemetryVersion, $telemetryDb );
+    } );
+}
 
 function ezupw_step( $ok, $text )
 {
@@ -173,6 +200,8 @@ else
                 ( $dryRun ? "would wrap " : "wrapped " ) . ( is_array( $result ) ? $result['wrapped'] : 0 ) . " legacy hashes" .
                 ( is_array( $result ) && count( $result['unknown_ids'] ) ? "; unknown format, must reset: user IDs " . implode( ", ", $result['unknown_ids'] ) : "" ) );
 }
+
+$telemetryOk = true;
 
 // 5. Status.
 $status = eZUserPasswordUpgrade::status( $db );

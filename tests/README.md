@@ -15,6 +15,7 @@ vendor/bin/phpunit
 | `tests/tests/ModuleCacheTest.php` | `[ModuleCache] TTL`, and the generation stamp that clears module view caches on a second node sharing the database |
 | `tests/tests/PasswordHashTest.php` | `eZPasswordHash` without a database: legacy hash vectors (MySQL `PASSWORD()`, md5), type detection, `password_hash()`/`password_verify()`, wrapping legacy hashes, `needsRehash()` and the cost setting, Argon2, the legacy cutoff, `PasswordMaxAge`, the reset-token lifetime |
 | `tests/tests/PasswordUpgradeTest.php` | the password upgrade on a database: the versioned SQL upgrade (`eZDBUpgrade`: dry run, run, re-run, interrupted run), MD5 and MySQL users logging in before and after, `ezuserpasswords.php wrap` (`eZUserPasswordUpgrade`), rehash at login, the cutoff, the reset link (single use, expiry, newest only), expiry and forced change, new users |
+| `tests/tests/TelemetryTest.php` | the anonymous install and upgrade reports (`expBasicTelemetry`, `bin/shell/php/exptelemetry.php`): only schema fields, the opt-outs (`--no-telemetry`, `EXP_SETUP_TELEMETRY=0`, `DO_NOT_TRACK`), internal runs, a run handed over by another install path, start and result as two calls of one run (cURL and PHP streams) against a local stand-in of the receiver, and that an unreachable receiver never fails; no test reaches the network |
 
 ## Database engines
 

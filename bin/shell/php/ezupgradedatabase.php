@@ -11,10 +11,16 @@
 //   php bin/shell/php/ezupgradedatabase.php            run the pending upgrades
 //   php bin/shell/php/ezupgradedatabase.php --status   list the upgrades and whether they ran
 //   php bin/shell/php/ezupgradedatabase.php --dry-run  show what would run, change nothing
+//   --no-telemetry                                     send no anonymous upgrade report
 //
 // Every upgrade runs once (recorded in eZSchema_Upgrade); running the command
 // again is safe. Back up the database first. Exit status: 0 done, 1 failed,
 // 2 wrong usage.
+//
+// An upgrade that runs (not --status, not --dry-run, not "nothing to do")
+// sends an anonymous start and result report to install.exponential.earth:
+// documentation/TELEMETRY.md. Off with --no-telemetry, EXP_SETUP_TELEMETRY=0
+// or DO_NOT_TRACK=1.
 //
 
 if ( PHP_SAPI !== 'cli' )
@@ -25,15 +31,17 @@ if ( PHP_SAPI !== 'cli' )
 $root = dirname( dirname( dirname( __DIR__ ) ) );
 chdir( $root );
 require_once $root . '/autoload.php';
+require_once $root . '/kernel/classes/expbasictelemetry.php';
 
 $options = array_slice( $argv, 1 );
 $status = in_array( '--status', $options, true );
 $dryRun = in_array( '--dry-run', $options, true );
+$noTelemetry = in_array( '--no-telemetry', $options, true );
 foreach ( $options as $option )
 {
-    if ( !in_array( $option, array( '--status', '--dry-run' ), true ) )
+    if ( !in_array( $option, array( '--status', '--dry-run', '--no-telemetry' ), true ) )
     {
-        fwrite( STDERR, "Usage: php bin/shell/php/ezupgradedatabase.php [--status | --dry-run]\n" );
+        fwrite( STDERR, "Usage: php bin/shell/php/ezupgradedatabase.php [--status | --dry-run] [--no-telemetry]\n" );
         exit( 2 );
     }
 }
@@ -68,6 +76,25 @@ if ( count( $pending ) == 0 )
     exit( 0 );
 }
 
+// The anonymous upgrade report: start now, the result when the run ends, whichever way it ends.
+$telemetryOk = false;
+if ( !$dryRun )
+{
+    $telemetry = new expBasicTelemetry( 'upgrade', getenv(), $noTelemetry );
+    $telemetryVersion = expBasicTelemetry::version( $root );
+    foreach ( $pending as $name )
+    {
+        if ( preg_match( '/^(\d+(?:\.\d+)+)-/', $name, $vm ) && version_compare( $vm[1], $telemetryVersion, '>' ) )
+            $telemetryVersion = $vm[1];
+    }
+    print( $telemetry->notice() );
+    $telemetry->start( $telemetryVersion, $engine );
+    register_shutdown_function( function () use ( $telemetry, $telemetryVersion, $engine, &$telemetryOk )
+    {
+        $telemetry->result( $telemetryOk, $telemetryVersion, $engine );
+    } );
+}
+
 $report = $upgrade->run( $dryRun );
 $failed = false;
 foreach ( $report as $name => $entry )
@@ -91,6 +118,7 @@ if ( $failed )
     exit( 1 );
 }
 
+$telemetryOk = true;
 print( $dryRun ? "PASS: dry run, nothing changed\n" : "PASS: database upgraded\n" );
 exit( 0 );
 

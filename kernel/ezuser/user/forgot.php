@@ -177,14 +177,22 @@ if ( isset( $ChangeButton ) || ( isset( $Login ) && $Login ) )
 
         $mailpassword->setBody( $body );
 
-        // Sent after the answer has gone out (PHP-FPM), so the time of the answer
-        // does not tell that the login exists.
-        register_shutdown_function( function () use ( $mailpassword )
+        // Under PHP-FPM the mail is sent after the answer has gone out, so the time of the answer
+        // does not tell that the login exists. Other servers (Velocity, mod_php, the PHP built-in
+        // server) may not run shutdown functions per request, and the mail never went out: there
+        // it is sent now.
+        if ( function_exists( "fastcgi_finish_request" ) )
         {
-            if ( function_exists( "fastcgi_finish_request" ) )
+            register_shutdown_function( function () use ( $mailpassword )
+            {
                 fastcgi_finish_request();
+                $mailpassword->send();
+            } );
+        }
+        else
+        {
             $mailpassword->send();
-        } );
+        }
     }
     else if ( $user )
     {

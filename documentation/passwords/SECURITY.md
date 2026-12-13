@@ -119,8 +119,10 @@ The "forgot password" flow was rewritten:
 | Link host | the request's `Host:` header (allowed reset-link poisoning) | `site.ini [site] UserSiteURL` |
 | Caching | normal | `Cache-Control: no-store`, `Referrer-Policy: no-referrer` |
 
-The reset mail is sent after the response has gone out (PHP-FPM), so the response time does not tell whether
-the login exists.
+Under PHP-FPM the reset mail is sent after the response has gone out, so the response time does not tell whether
+the login exists. On other servers (Exponential Velocity, mod_php, the PHP built-in server) shutdown functions do
+not reliably run per request, so the mail is sent before the response; there the response time can show that a
+login with an e-mail address exists. Put a request filter in front of the form if that matters for the site.
 
 ## Timing and enumeration
 

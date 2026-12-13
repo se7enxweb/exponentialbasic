@@ -324,6 +324,36 @@ fi
 
 # Configuration finished
 
+############################################################################
+# Anonymous install report (documentation/TELEMETRY.md): a start report now
+# and a result report when this script ends, both under one random run id.
+# Off with --no-telemetry, EXP_SETUP_TELEMETRY=0 or DO_NOT_TRACK=1. A report
+# never stops or fails the install.
+#
+TELEMETRY_PHP="`pwd`/bin/shell/php/exptelemetry.php"
+TELEMETRY_FLAG=""
+case " $* " in
+	*" --no-telemetry "*) TELEMETRY_FLAG="--no-telemetry" ;;
+esac
+TELEMETRY_OK=0
+TELEMETRY_RUN=""
+if command -v php > /dev/null 2>&1 && [ -f "$TELEMETRY_PHP" ]; then
+	# the run id on standard output, the one-line notice on standard error (the terminal)
+	TELEMETRY_RUN=`php "$TELEMETRY_PHP" start --type=install --db=mysql $TELEMETRY_FLAG`
+fi
+telemetry_result() {
+	[ "$TELEMETRY_RUN" = "" ] && return 0
+	T_PHP="$TELEMETRY_PHP"
+	# the files may have been moved to the web directory by now
+	[ -f "$T_PHP" ] || T_PHP="$C_WWWDIR/bin/shell/php/exptelemetry.php"
+	[ -f "$T_PHP" ] || return 0
+	if [ "$TELEMETRY_OK" = "1" ]; then T_RESULT="--ok"; else T_RESULT="--failed"; fi
+	EXP_TELEMETRY_RUN="$TELEMETRY_RUN" php "$T_PHP" result --type=install $T_RESULT --db=mysql $TELEMETRY_FLAG > /dev/null 2>&1
+	TELEMETRY_RUN=""
+	return 0
+}
+trap telemetry_result EXIT
+
 
 ############################################################################
 # Creating database
@@ -804,6 +834,9 @@ else
 	echo "and see if it works."
 fi
 	
+
+TELEMETRY_OK=1
+telemetry_result
 
 echo ""
 echo ""

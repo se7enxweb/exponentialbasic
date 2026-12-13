@@ -188,6 +188,13 @@ Run the kernel tests with `vendor/bin/phpunit` after `composer install`. They us
 
 The `.htaccess` file (or your vhost config) must route the user hostname to `index.php` and the admin hostname to `index_admin.php`. See `.htaccess_example` and replace the example domains with your own. If you use Apache, make sure `mod_rewrite` is enabled and `AllowOverride` permits `.htaccess` rules.
 
+## Anonymous install and upgrade reports
+
+The install and upgrade commands (`bin/shell/ezinstaller.sh`, `ezupgradedatabase.php`, `ezupgradepasswords.php`) send
+two small anonymous reports to install.exponential.earth: that a run started and how it ended, with a random run id,
+the version, PHP and database type. No host, path or user data. Off with `--no-telemetry`, `EXP_SETUP_TELEMETRY=0`
+or `DO_NOT_TRACK=1`. [documentation/TELEMETRY.md](documentation/TELEMETRY.md) lists exactly what is sent.
+
 # Documentation
 
 Further documentation can be read from the [documentation](https://github.com/se7enxweb/exponentialbasic/tree/master/documentation) directory [Project README](https://github.com/se7enxweb/exponentialbasic/tree/master/documentation/PROJECT.md).

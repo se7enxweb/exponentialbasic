@@ -204,7 +204,7 @@ class eZTipCategory
     */
     function getByParent( $parent  )
     {
-        if ( get_class( $parent ) == "eZTipCategory" )
+        if ( ( $parent instanceof eZTipCategory ) )
         {
             $db = eZDB::globalDatabase();
         
@@ -443,7 +443,7 @@ class eZTipCategory
     */
     function addTip( $value )
     {
-       if ( get_class( $value ) == "eZTip" )
+       if ( ( $value instanceof eZTip ) )
        {
            $db = eZDB::globalDatabase();
 

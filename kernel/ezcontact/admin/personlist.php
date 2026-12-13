@@ -222,7 +222,7 @@ else
         $t->set_var( "person_lastname", $persons[$i]->lastName() );
 
         $image =& $persons[$i]->image();
-        if ( get_class( $image ) == "ezimage" && $image->id() != 0 )
+        if ( ( $image instanceof eZImage ) && $image->id() != 0 )
         {
             $imageWidth = $ini->variable( "eZContactMain", "PersonlistImageWidth" );
             $imageHeight = $ini->variable( "eZContactMain", "PersonlistImageHeight" );

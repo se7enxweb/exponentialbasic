@@ -271,7 +271,7 @@ foreach ( $messages as $threadmessage )
     // unset( $user );
 
     /*
-    if ( get_class( $viewer ) == "ezuser" )
+    if ( ( $viewer instanceof eZUser ) )
     {
         if ( ( $viewer->id() == $threadmessage->userId() ) && ( eZForumMessage::countReplies( $threadmessage->id() ) == 0 ) )
         {

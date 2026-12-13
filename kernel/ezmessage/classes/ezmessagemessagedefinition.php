@@ -197,7 +197,7 @@ class eZMessageDefinition
     */
     function setFromUserID( $user )
     {
-        if ( get_class( $user ) == "eZUser" )
+        if ( ( $user instanceof eZUser ) )
         {
             $this->FromUserID = $user->id();
         }
@@ -226,7 +226,7 @@ class eZMessageDefinition
     */
     function setToUserID( $user )
     {
-        if ( get_class( $user ) == "eZUser" )
+        if ( ( $user instanceof eZUser ) )
         {
             $this->ToUserID = $user->id();
         }

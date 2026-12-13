@@ -1276,7 +1276,7 @@ foreach ( $addressArray as $address )
 	}
 
 /*	
-    if ( get_class( $mainAddress ) == "ezaddress" )
+    if ( ( $mainAddress instanceof eZAddress ) )
     {
         if ( $mainAddress->id() == $address->id() )
         {

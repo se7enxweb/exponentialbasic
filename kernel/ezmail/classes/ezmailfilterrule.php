@@ -278,7 +278,7 @@ class eZMailFilterRule
      */
     static public function getByUser( $user )
     {
-        if( !is_string( $user ) && get_class( $user ) == "ezuser" )
+        if( !is_string( $user ) && ( $user instanceof eZUser ) )
             $user = $user->id();
 
         $database = eZDB::globalDatabase();

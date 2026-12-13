@@ -327,7 +327,7 @@ class eZGroupEvent
     {
         $ret = array();
 
-        if ( ( get_class( $date ) == "eZDate" ) && ( get_class( $group ) == "eZUserGroup" ) )
+        if ( ( ( $date instanceof eZDate ) ) && ( ( $group instanceof eZUserGroup ) ) )
         {
             $this->dbInit();
         
@@ -415,7 +415,7 @@ class eZGroupEvent
     {
         $ret = array();
 
-        if ( ( get_class( $date ) == "eZDate" ) && ( get_class( $group ) == "eZUserGroup" ) && ( get_class( $type ) == "eZGroupEventType" ) )
+        if ( ( ( $date instanceof eZDate ) ) && ( ( $group instanceof eZUserGroup ) ) && ( ( $type instanceof eZGroupEventType ) ) )
         {
             $this->dbInit();
         
@@ -1071,7 +1071,7 @@ class eZGroupEvent
           if ( $this->State_ == "Dirty" )
               $this->get( $this->ID );
 
-          if ( get_class( $type ) == "eZGroupEventType" )
+          if ( ( $type instanceof eZGroupEventType ) )
           {
               $this->EventTypeID = $type->id();
           }
@@ -1085,7 +1085,7 @@ class eZGroupEvent
        if ( $this->State_ == "Dirty" )
             $this->get( $this->ID );
        
-       if ( get_class( $category ) == "eZGroupEventCategory" )
+       if ( ( $category instanceof eZGroupEventCategory ) )
        {
            $this->EventCategoryID = $category->id();
        }
@@ -1099,7 +1099,7 @@ class eZGroupEvent
        if ( $this->State_ == "Dirty" )
             $this->get( $this->ID );
        
-       if ( get_class( $group ) == "eZUserGroup" )
+       if ( ( $group instanceof eZUserGroup ) )
        {
            $this->GroupID = $group->id();
        }
@@ -1446,7 +1446,7 @@ class eZGroupEvent
     */ 	 
     function deleteFile( $value ) 	 
     { 	 
-        if ( get_class( $value ) == "eZVirtualFile" ) 	 
+        if ( ( $value instanceof eZVirtualFile ) ) 	 
         { 	 
             $fileID = $value->id(); 	 
   	 
@@ -1466,7 +1466,7 @@ class eZGroupEvent
     */ 	 
     function addFile( $value ) 	 
       { 	 
-        if ( get_class( $value ) == "eZVirtualFile" ) 	 
+        if ( ( $value instanceof eZVirtualFile ) ) 	 
         { 	 
               $fileID = $value->id(); 	 
         } 	 

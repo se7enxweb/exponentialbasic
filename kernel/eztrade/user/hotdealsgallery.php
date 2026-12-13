@@ -53,7 +53,7 @@ $ShowNamedQuantity = $ini->variable( "eZTradeMain", "ShowNamedQuantity" ) == "tr
 $ShowOptionQuantity = $ini->variable( "eZTradeMain", "ShowOptionQuantity" ) == "true";
 $RequireQuantity = $ini->variable( "eZTradeMain", "RequireQuantity" ) == "true" ;
 
-$ShowPrice = $RequireUser ? get_class( $user ) == "ezuser" : true;
+$ShowPrice = $RequireUser ? ( $user instanceof eZUser ) : true;
 $generateStaticPage = true;
 $priceGroup = 0;
 
@@ -64,7 +64,7 @@ if ( !isset( $limit ) or !is_numeric( $limit ) )
 if ( !isset( $offset ) or !is_numeric( $offset ) )
     $offset = 0;
 
-if ( is_object( $user ) && get_class( $user ) == "ezuser" )
+if ( is_object( $user ) && ( $user instanceof eZUser ) )
 {
     $priceGroup = eZPriceGroup::correctPriceGroup( $user->groups( false ) );
 }
@@ -360,7 +360,7 @@ foreach ( $productList as $product )
             if ( count( $options ) == 1 )
             {
                 $option = $options[0];
-                if ( get_class( $option ) == "ezoption" )
+                if ( ( $option instanceof eZOption ) )
                 {
                     $optionValues = $option->values();
                     if ( count( $optionValues ) > 1 )
@@ -477,7 +477,7 @@ foreach ( $productList as $product )
         $t->set_var( "product_image", "" );
     }
     
-    if ( ( !$RequireUserLogin or get_class( $user ) == "ezuser"  ) and
+    if ( ( !$RequireUserLogin or ( $user instanceof eZUser )  ) and
              $ShowPrice and $product->showPrice() == true )
     {
         $t->set_var( "product_price", $product->localePrice( $PricesIncludeVAT ) );

@@ -328,7 +328,7 @@ if ( $action == "view" )
     }
 
     $image = $person->image();
-    if ( get_class( $image ) == "ezimage" && $image->id() != 0 )
+    if ( ( $image instanceof eZImage ) && $image->id() != 0 )
     {
         $imageWidth = $ini->variable( "eZContactMain", "PersonImageWidth" );
         $imageHeight = $ini->variable( "eZContactMain", "PersonImageHeight" );

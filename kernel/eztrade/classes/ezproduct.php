@@ -2545,7 +2545,7 @@ class eZProduct
     {
        $db = eZDB::globalDatabase();
 
-       if ( get_class( $type ) == "ezboxtype" )
+       if ( ( $type instanceof eZBoxType ) )
        {
            $this->BoxTypeID = $type->id();
        }
@@ -3093,7 +3093,7 @@ class eZProduct
     */
     function addFile( $value )
     {
-        if ( get_class( $value ) == "ezvirtualfile" )
+        if ( ( $value instanceof eZVirtualFile ) )
         {
             $fileID = $value->id();
         }
@@ -3129,7 +3129,7 @@ class eZProduct
     */
     function deleteFile( $value )
     {
-        if ( get_class( $value ) == "ezvirtualfile" )
+        if ( ( $value instanceof eZVirtualFile ) )
         {
             $fileID = $value->id();
 

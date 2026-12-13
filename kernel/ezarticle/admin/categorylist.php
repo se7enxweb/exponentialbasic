@@ -36,7 +36,7 @@ include_once( "classes/ezlinkitem.php" );
 
 function deleteCache( $productID, $categoryID, $categoryArray )
 {
-    if ( get_class( $productID ) == "ezproduct" )
+    if ( ( $productID instanceof eZProduct ) )
     {
         $categoryID = $productID->categoryDefinition( false );
         $categoryArray = $productID->categories( false );
@@ -530,7 +530,7 @@ if ( $showQuantity )
     $low = 0;
     foreach ( $options as $option )
     {
-        if ( get_class( $option ) == "ezoption" )
+        if ( ( $option instanceof eZOption ) )
         {
             $optionValues = $option->values();
             if ( count( $optionValues ) > 1 )

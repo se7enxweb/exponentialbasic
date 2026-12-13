@@ -123,7 +123,7 @@ switch ( $url_array[2] )
         $groupstr = "";
         $cacheFile = false;
 
-        if ( $user && get_class( $user ) == "eZUser" )
+        if ( $user && ( $user instanceof eZUser ) )
         {
             $groupIDArray = $user->groups( false );
             sort( $groupIDArray );

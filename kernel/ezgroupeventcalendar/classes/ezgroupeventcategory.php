@@ -344,7 +344,7 @@ class eZGroupEventCategory
     */
     function setParent( $value )
     {
-		if ( get_class( $value ) == "ezgroupeventcategory" )
+		if ( ( $value instanceof eZGroupEventCategory ) )
 		{
             $this->ParentID = $value->id();
         }

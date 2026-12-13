@@ -398,7 +398,7 @@ class eZTip
     */
     function setImage( $value )
     {
-        if ( get_class( $value ) == "ezimage" )
+        if ( ( $value instanceof eZImage ) )
         {
             $db = eZDB::globalDatabase();
 
@@ -413,7 +413,7 @@ class eZTip
     */
     function deleteImage( $value )
     {        
-        if ( get_class( $value ) == "ezimage" )
+        if ( ( $value instanceof eZImage ) )
         {
             $db = eZDB::globalDatabase();
 

@@ -962,9 +962,13 @@ if ( isset( $generateStaticPage ) && $generateStaticPage == "true" && !$useVouch
     $output .= "?>\n";
 
 
-    $output .= $t->parse("output", $template_var );
+    $cachePageOutput = $t->parse("output", $template_var );
+
+
+    $output .= $cachePageOutput;
     // print the output the first time while printing the cache file.
-    print( $output );
+    // Only the page: the PHP header above is for the cache file, which is included later.
+    print( $cachePageOutput );
     $cacheFile->store( $output );
 }
 else

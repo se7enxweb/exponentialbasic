@@ -430,10 +430,13 @@ if ( isset( $generateStaticPage ) and $generateStaticPage == "true" and $cachedF
     // $output .= "\$eZLanguageOverride=\"$eZLanguageOverride\";\n";
     $output .= "?>\n";
 
-    $output .= $t->parse( "output", "homepage_tpl" );
+    $cachePageOutput = $t->parse( "output", "homepage_tpl" );
+
+    $output .= $cachePageOutput;
 
     // print the output the first time while printing the cache file.
-    print( $output );
+    // Only the page: the PHP header above is for the cache file, which is included later.
+    print( $cachePageOutput );
     fwrite ( $fp, $output );
     fclose( $fp );
 }

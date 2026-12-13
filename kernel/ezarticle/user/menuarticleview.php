@@ -463,10 +463,13 @@ if ( isset( $generateStaticPage ) && $generateStaticPage == "true" )
     $output .= "\$siteDescriptionOverride=\"$siteDescriptionOverride\";\n";    
     $output .= "?>\n";
 
-    $output .= $t->parse( "output", "article_view_page_tpl" );
+    $cachePageOutput = $t->parse( "output", "article_view_page_tpl" );
+
+    $output .= $cachePageOutput;
     
     // print the output the first time while printing the cache file.
-    print( $output );
+    // Only the page: the PHP header above is for the cache file, which is included later.
+    print( $cachePageOutput );
     fwrite ( $fp, $output );
     fclose( $fp );
 }

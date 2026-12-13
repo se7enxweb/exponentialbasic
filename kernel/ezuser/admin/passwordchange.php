@@ -37,16 +37,33 @@ $errorIni = new eZINI( "kernel/ezuser/admin/intl/" . $language . "/passwordchang
 // include_once( "ezuser/classes/ezpermission.php" );
 // include_once( "ezsession/classes/ezsession.php" );
 
-require( "kernel/ezuser/admin/admincheck.php" );
+// The form's fields. The admin module's datasupplier sets $action, the user module's
+// (which includes this page for /user/passwordchange/) sets $Action.
+$Action = isset( $action ) ? $action : ( isset( $Action ) ? $Action : "" );
+$OldPassword = eZHTTPTool::getVar( "OldPassword" );
+$NewPassword = eZHTTPTool::getVar( "NewPassword" );
+$VerifyPassword = eZHTTPTool::getVar( "VerifyPassword" );
+$Cancel = eZHTTPTool::getVar( "Cancel" );
 
-$cancel = eZHTTPTool::getVar( "Cancel" );
-$oldPassword = eZHTTPTool::getVar( "OldPassword" );
-$newPassword = eZHTTPTool::getVar( "NewPassword" );
-$verifyPassword = eZHTTPTool::getVar( "VerifyPassword" );
-
-if ( isset( $cancel ) )
+// A user whose password has expired is not logged in: the login page remembered
+// in the session that the right password was typed (eZUser::startExpiredPasswordChange()).
+$user = eZUser::currentUser();
+$expiredChange = false;
+if ( !$user )
 {
+    $user = eZUser::expiredPasswordChangeUser();
+    $expiredChange = $user ? true : false;
+}
+
+if ( !$expiredChange )
+    require( "kernel/ezuser/admin/admincheck.php" );
+
+if ( isset( $Cancel ) && $Cancel )
+{
+    if ( $expiredChange )
+        eZUser::clearExpiredPasswordChange();
     eZHTTPTool::header( "Location: /" );
+    exit();
 }
 
 // Template
@@ -58,35 +75,62 @@ $t->set_file( array(
     "change" => "passwordchange.tpl"
     ) );
 
-$user = eZUser::currentUser();
-if ( !$user ) 
+if ( !$user )
 {
     eZHTTPTool::header( "Location: /user/login/" );
     exit();
 }
 
-if ( isset( $action ) && $action == "update" )
+$error_msg = $expiredChange ? $errorIni->variable( "strings", "password_expired" ) : false;
+
+if ( isset( $Action ) && $Action == "update" )
 {
-    $checkuser = $user->validateUser( $user->login(), $oldPassword );
-    
-    if ( !$checkuser )
+    // The old password must be typed again; an expired one counts, one refused by the
+    // legacy cutoff does not (it has to be reset by e-mail).
+    $check = eZUser::authenticate( $user->login( false ), is_string( $OldPassword ) ? $OldPassword : "" );
+    $oldOK = ( $check['status'] == eZUser::AUTH_OK || $check['status'] == eZUser::AUTH_EXPIRED ) &&
+             $check['user'] && (int) $check['user']->id() == (int) $user->id();
+
+    if ( !$oldOK )
     {
         $error_msg = $errorIni->variable( "strings", "error_wrong" );
     }
-    else if ( $newPassword != $verifyPassword )
+    else if ( !is_string( $NewPassword ) || !eZPasswordHash::acceptable( $NewPassword ) )
+    {
+        $error_msg = $errorIni->variable( "strings", "error_empty" );
+    }
+    else if ( !is_string( $VerifyPassword ) || !hash_equals( $NewPassword, $VerifyPassword ) )
     {
         $error_msg = $errorIni->variable( "strings", "error_nomach" );
     }
-    else if ( isset( $oldPassword ) && isset( $newPassword ) && $oldPassword != $newPassword )
+    else if ( hash_equals( (string) $OldPassword, $NewPassword ) )
     {
-        $user->setPassword( $newPassword );
-        $user->store();
-        $error_msg = $errorIni->variable( "strings", "password_update" );
-
+        $error_msg = $errorIni->variable( "strings", "error_same" );
+    }
+    else
+    {
+        $user->setPassword( $NewPassword );
+        if ( !$user->store() )
+        {
+            $error_msg = $errorIni->variable( "strings", "error_empty" );
+        }
+        else if ( $expiredChange )
+        {
+            // New password stored (not expired any more): log in as usual.
+            eZUser::clearExpiredPasswordChange();
+            eZPBLog::writeNotice( "Expired password changed: " . $user->login( false ) . " from IP: " . $_SERVER['REMOTE_ADDR'] );
+            eZUser::loginUser( $user );
+            eZHTTPTool::header( "Location: /" );
+            exit();
+        }
+        else
+        {
+            $error_msg = $errorIni->variable( "strings", "password_update" );
+        }
     }
 }
 
-$t->set_var( "error_msg", isset( $error_msg ) ? $error_msg : false );
+$t->set_var( "error_msg", $error_msg ? $error_msg : "" );
 
 $t->set_var( "first_name", $user->firstName() );
 $t->set_var( "last_name", $user->lastName() );

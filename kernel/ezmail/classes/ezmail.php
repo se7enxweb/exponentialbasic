@@ -1032,42 +1032,43 @@ class eZMail
             }
         }
 
-        $mime = "";
+        // Headers. A value with a line break could add headers of its own: line breaks are removed.
+        $clean = function ( $value ) { return trim( str_replace( array( "\r", "\n" ), " ", (string) $value ) ); };
+        $headers = array();
         if ( !empty( $this->From ) )
-        {
-	        $envelope = "-f " . $this->From;
-        }
-        /*
-            if ( !empty( $this->FromName ) )
-                $mime .= "From: " . $this->FromName . " <" . $this->From . ">";
-            else
-                $mime .= "From: "  . $this->From . "";
-        }
+            $headers[] = "From: " . ( !empty( $this->FromName ) ? $clean( $this->FromName ) . " <" . $clean( $this->From ) . ">" : $clean( $this->From ) );
         if ( !empty( $this->Cc ) )
-            $mime .= "Cc: " . $this->Cc . "";
+            $headers[] = "Cc: " . $clean( $this->Cc );
         if ( !empty( $this->Bcc ) )
-            $mime .= "Bcc: " . $this->Bcc . "";
+            $headers[] = "Bcc: " . $clean( $this->Bcc );
         if ( !empty( $this->ReplyTo ) )
-            $mime .= "Reply-To: " . $this->ReplyTo . "";
+            $headers[] = "Reply-To: " . $clean( $this->ReplyTo );
+        $headers[] = "MIME-Version: 1.0";
 
-        */
-        if ( !empty( $this->BodyText ) )
+        // The body went out empty before (the text was only added as a MIME part that was never sent),
+        // and nothing went out at all when a sender was set: the mail() call with it was commented out.
+        if ( count( $this->parts ) == 0 )
         {
-            $body = $this->BodyText; //preg_replace( "/(?<![\r])\n(?![\r])/", "\r\n", $this->BodyText );
-            $this->add_attachment( $body, "", "text/plain");
+            $headers[] = "Content-Type: text/plain; charset=UTF-8";
+            $headers[] = "Content-Transfer-Encoding: 8bit";
+            $body = str_replace( array( "\r\n", "\r" ), "\n", (string) $this->BodyText );
+        }
+        else
+        {
+            if ( !empty( $this->BodyText ) )
+                $this->add_attachment( $this->BodyText, "", "text/plain" );
+            $multipart = $this->build_multipart();
+            $split = strpos( $multipart, "\n\n" );
+            $headers[] = str_replace( "\n   ", " ", substr( $multipart, 0, $split ) );
+            $body = substr( $multipart, $split + 2 );
         }
 
-        // Temporary issue avoidance 
-        // $mime .= "MIME-Version: 1.0" . $this->build_multipart();
-
-	if ( isset ( $envelope ) )
-	{
-	    //mail( $this->To, $this->Subject, "", $mime, $envelope );
-	} else
-	{
-            mail( $this->To, $this->Subject, "", $mime );
-	}
-
+        $to = $clean( $this->To );
+        $subject = $clean( $this->Subject );
+        if ( !empty( $this->From ) && eZMail::validate( $clean( $this->From ) ) )
+            mail( $to, $subject, $body, implode( "\r\n", $headers ), "-f" . $clean( $this->From ) );
+        else
+            mail( $to, $subject, $body, implode( "\r\n", $headers ) );
 
         $this->parts = array();
     }

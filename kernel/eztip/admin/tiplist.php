@@ -157,7 +157,7 @@ foreach ( $tipList as $tip )
     }
     else
     {
-        if ( get_class ( $image ) == "ezimage" )
+        if ( ( $image instanceof eZImage ) )
         {
             $imageURL = $image->filePath();
             

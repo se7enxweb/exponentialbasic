@@ -70,7 +70,7 @@ if ( $action == "Verify" )
   $accountNumber = $user->accountNumber();
 
   /*
-    if ( get_class ( $voucher ) == "ezvoucher" )
+    if ( ( $voucher instanceof eZVoucher ) )
     {
         $array[] = $voucher->id();
 

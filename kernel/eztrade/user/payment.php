@@ -219,7 +219,7 @@ if ( $paymentSuccess == true )
             // product price
 
         
-        if ( ( !$RequireUserLogin or get_class( $user ) == "eZUser" ) and
+        if ( ( !$RequireUserLogin or ( $user instanceof eZUser ) ) and
              $ShowPrice and $product->showPrice() == true  )
         {
             $price = $item->correctPrice( false, true, false );

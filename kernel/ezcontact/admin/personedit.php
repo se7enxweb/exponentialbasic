@@ -809,7 +809,7 @@ if ( !$confirm )
             }
             $comment = $person->comment();
             $image = $person->image( $person->id() );
-            if ( get_class( $image ) == "ezimage" && $image->id() != 0 )
+            if ( ( $image instanceof eZImage ) && $image->id() != 0 )
             {
                 $imageWidth = $ini->variable( "eZContactMain", "PersonImageWidth" );
      	        $imageHeight = $ini->variable( "eZContactMain", "PersonImageHeight" );

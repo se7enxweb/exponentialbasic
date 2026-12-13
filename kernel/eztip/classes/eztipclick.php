@@ -168,7 +168,7 @@ class eZTipClick
     */
     function setTip( $tip )
     {
-       if ( get_class( $tip ) == "eztip" )
+       if ( ( $tip instanceof eZTip ) )
        {
            $this->TipID = $tip->id();
        }

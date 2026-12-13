@@ -252,7 +252,7 @@ foreach ( $productgallery as $product )
         if ( count( $options ) == 1 )
         {
             $option = $options[0];
-            if ( get_class( $option ) == "ezoption" )
+            if ( ( $option instanceof eZOption ) )
             {
                 $optionValues = $option->values();
                 if ( count( $optionValues ) > 1 )

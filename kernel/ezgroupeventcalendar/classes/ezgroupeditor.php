@@ -245,7 +245,7 @@ class eZGroupEditor
        if ( $this->State_ == "Dirty" )
             $this->get( $this->ID );
        
-       if ( get_class( $user ) == "ezuser" )
+       if ( ( $user instanceof eZUser ) )
        {
            $this->UserID = $user->id();
        }
@@ -259,7 +259,7 @@ class eZGroupEditor
        if ( $this->State_ == "Dirty" )
             $this->get( $this->ID );
        
-       if ( get_class( $group ) == "ezusergroup" )
+       if ( ( $group instanceof eZUserGroup ) )
        {
            $this->GroupID = $group->id();
        }

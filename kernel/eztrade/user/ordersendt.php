@@ -314,7 +314,7 @@ $totalVAT = 0.0;
 // 
 //     $priceobj = new eZCurrency();
 // 
-//     if ( ( !$RequireUserLogin or get_class( $user ) == "ezuser" ) and
+//     if ( ( !$RequireUserLogin or ( $user instanceof eZUser ) ) and
 //          $ShowPrice and $product->showPrice() == true and $product->hasPrice() )
 //     {
 //         $found_price = false;

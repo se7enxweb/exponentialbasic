@@ -195,7 +195,7 @@ class eZGroupNoShow
        if ( $this->State_ == "Dirty" )
             $this->get( $this->ID );
        
-       if ( get_class( $group ) == "ezusergroup" )
+       if ( ( $group instanceof eZUserGroup ) )
        {
            $this->GroupID = $group->id();
        }

@@ -342,7 +342,7 @@ class eZGroupEventType
     */
     function setParent( $value )
     {
-		if ( get_class( $value ) == "ezgroupeventtype" )
+		if ( ( $value instanceof eZGroupEventType ) )
 		{
             $this->ParentID = $value->id();
         }

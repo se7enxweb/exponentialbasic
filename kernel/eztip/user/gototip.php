@@ -30,7 +30,7 @@ include_once( "eztip/classes/eztipclick.php" );
 include_once( "ezstats/classes/ezpageview.php" );
 
 
-if ( get_class( $GlobalPageView ) != "ezpageview" )
+if ( !( $GlobalPageView instanceof eZPageView ) )
 {
     $GlobalPageView = new eZPageView();
     $GlobalPageView->store();

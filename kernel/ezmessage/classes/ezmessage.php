@@ -292,7 +292,7 @@ $str = stripslashes($str);
     */
     function setFromUser( $user )
     {
-        if ( get_class( $user ) == "eZUser" )
+        if ( ( $user instanceof eZUser ) )
         {
             $this->FromUserID = $user->id();
         }
@@ -345,7 +345,7 @@ $str = stripslashes($str);
     */
     function setToUser( $user )
     {
-        if ( get_class( $user ) == "eZUser" )
+        if ( ( $user instanceof eZUser ) )
         {
             $this->ToUserID = $user->id();
         }

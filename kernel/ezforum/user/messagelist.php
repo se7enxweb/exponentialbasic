@@ -317,7 +317,7 @@ else
         }
 
         /*
-        if ( get_class( $viewer ) == "ezuser" )
+        if ( ( $viewer instanceof eZUser ) )
         {
             if ( $viewer->id() == $userID && eZForumMessage::countReplies( $message["ID"] ) == 0 && !$forum->IsModerated() )
             {

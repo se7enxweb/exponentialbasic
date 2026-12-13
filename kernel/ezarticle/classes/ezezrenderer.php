@@ -460,37 +460,6 @@ class eZEzRenderer
     }
 
 
-    /*!
-      Returns the XHTML contents of the introduction of the article.
-    */
-    function renderIntro()
-    {
-        $xml = xmltree( $this->Article->contents() );
-
-        if ( !$xml )
-        {
-            print( "<br /><b>Error: eZEzRenderer::docodeXML() could not decode XML</b><br />" );
-        }
-        else
-        {
-            $intro = "";
-            $body = "";
-
-            $i=0;
-            foreach ( $xml->root->children as $child )
-            {
-                if ( $child->name == "intro" )
-                {
-                    $intro = $child->children[0]->content;
-                }
-            }
-
-            $newArticle = eZTextTool::nl2br( $intro );
-        }
-
-        return $newArticle;
-    }
-
     var $Article;
 }
 

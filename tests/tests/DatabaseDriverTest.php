@@ -39,6 +39,9 @@ class DatabaseDriverTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider values
+     */
     #[\PHPUnit\Framework\Attributes\DataProvider('values')]
     public function testEscapedValueIsStoredUnchanged( $value )
     {

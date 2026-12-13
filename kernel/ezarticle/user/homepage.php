@@ -135,10 +135,10 @@ foreach ($distProdArray as $distProdCatID )
 	$fei++;
 	$t->set_var("import_row_open", "");
 	$t->set_var("import_row_close", "");
-	if ($fei == 1 || is_integer(($fei-1) / 4)) { // for some reason modulus ( % ) wasn't working for me ( I suspect a personal grudge )
+	if ($fei == 1 || is_int(($fei-1) / 4)) { // for some reason modulus ( % ) wasn't working for me ( I suspect a personal grudge )
 		$t->set_var("import_row_open", "<tr>");
 	}
-	if ( is_integer( $fei / 4 ) )
+	if ( is_int( $fei / 4 ) )
 	{
 		$t->set_var("import_row_close", "</tr>");
 	}
@@ -168,10 +168,10 @@ foreach ($dealerProdArray as $dealerProdCatID )
 	$dei++; 
 	$t->set_var("dealer_row_open", "");
 	$t->set_var("dealer_row_close", "");
-	if ($dei == 1 || is_integer(($dei-1) / 4)) { 
+	if ($dei == 1 || is_int(($dei-1) / 4)) { 
 		$t->set_var("dealer_row_open", "<tr>");
 	}
-	if ( is_integer( $fei / 4 ) )
+	if ( is_int( $fei / 4 ) )
 	{
 		$t->set_var("dealer_row_close", "</tr>");
 	} 
@@ -280,9 +280,9 @@ foreach ($imageCategories as $category)
 		// echo($iei);
 		$t->set_var("image_row_open", "");
 		$t->set_var("image_row_close", "");
-		//	if ($iei == 1 || is_integer(($iei-1) / 5) )
-		//	if ($iei == 1 || is_integer(($iei-1) / 3) )
-		//	if ($iei == 1 || is_integer(($iei-1) / 3) )
+		//	if ($iei == 1 || is_int(($iei-1) / 5) )
+		//	if ($iei == 1 || is_int(($iei-1) / 3) )
+		//	if ($iei == 1 || is_int(($iei-1) / 3) )
 		if ( $iei % 9 == 0 )
 		{
 			$t->set_var("image_row_open", "<tr>");

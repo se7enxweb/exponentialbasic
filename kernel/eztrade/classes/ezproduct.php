@@ -1157,7 +1157,7 @@ class eZProduct
         if ( is_null( $this->CatalogNumber ) )
             return false;
 
-        return htmlspecialchars( string: $this->CatalogNumber );
+        return htmlspecialchars( $this->CatalogNumber );
     }
     /*!
       Returns the XML contents of the product.

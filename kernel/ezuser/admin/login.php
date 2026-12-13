@@ -49,18 +49,36 @@ $t->set_file( array(
 
 $t->set_block( "login_tpl", "error_message_tpl", "error_message" );
 $t->set_block( "login_tpl", "max_message_tpl", "max_message" );
+$t->set_block( "login_tpl", "reset_message_tpl", "reset_message" );
 
 if ( isset( $action ) && $action == "login" )
 {
-    $username = $_POST['Username'];
-    $password = $_POST['Password'];
+    $username = $_POST['Username'] ?? '';
+    $password = $_POST['Password'] ?? '';
 
     $remoteAddress = $_SERVER['REMOTE_ADDR'];
 
-    $user = new eZUser();
-    $user = $user->validateUser( $username, $password );
+    $authentication = eZUser::authenticate( $username, $password );
+    $user = $authentication['status'] == eZUser::AUTH_OK ? $authentication['user'] : false;
 
-    if ( ( $user )  && eZPermission::checkPermission( $user, "eZUser", "AdminLogin" ) )
+    if ( $authentication['status'] == eZUser::AUTH_EXPIRED &&
+         eZPermission::checkPermission( $authentication['user'], "eZUser", "AdminLogin" ) )
+    {
+        // The right password, but expired: choose a new one first.
+        eZPBLog::writeNotice( "Expired admin password: $username from IP: $remoteAddress" );
+        eZUser::startExpiredPasswordChange( $authentication['user'] );
+        eZHTTPTool::header( "Location: /user/passwordchange/" );
+        exit();
+    }
+
+    if ( $authentication['status'] == eZUser::AUTH_RESET_REQUIRED &&
+         eZPermission::checkPermission( $authentication['user'], "eZUser", "AdminLogin" ) )
+    {
+        // The right password, but a legacy hash after the cutoff: reset it by e-mail.
+        eZPBLog::writeNotice( "Legacy admin password refused after the cutoff: $username from IP: $remoteAddress" );
+        $resetRequired = true;
+    }
+    else if ( ( $user )  && eZPermission::checkPermission( $user, "eZUser", "AdminLogin" ) )
     {
         if ( $user->get( $user->ID ) )
         {
@@ -139,6 +157,15 @@ if ( isset( $error ) && $error )
 else
 {
     $t->set_var( "error_message", "" );
+}
+
+if ( isset( $resetRequired ) && $resetRequired )
+{
+    $t->parse( "reset_message", "reset_message_tpl" );
+}
+else
+{
+    $t->set_var( "reset_message", "" );
 }
 
 if ( isset( $maxerror ) && $maxerror )

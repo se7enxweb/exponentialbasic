@@ -21,6 +21,10 @@ CREATE TABLE eZUser_User (
   Signature lvarchar NOT NULL,
   SimultaneousLogins int NOT NULL,
   CookieLogin int default 0,
+  PasswordHash varchar(255) default NULL,
+  PasswordHashType int default 0 NOT NULL,
+  PasswordExpired int default 0 NOT NULL,
+  PasswordChanged int default 0 NOT NULL,
   PRIMARY KEY (ID)
 );
 

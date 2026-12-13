@@ -73,6 +73,15 @@
 
 class eZUser
 {
+    /// authenticate(): the password is right and the user may log in
+    const AUTH_OK = "ok";
+    /// authenticate(): no such login, or a wrong password
+    const AUTH_WRONG = "wrong";
+    /// authenticate(): the password is right but expired; a new one must be chosen
+    const AUTH_EXPIRED = "expired";
+    /// authenticate(): the password is right but a legacy hash after the cutoff; it must be reset by e-mail
+    const AUTH_RESET_REQUIRED = "reset_required";
+
     /*!
       Constructs a new eZUser object.
 
@@ -106,6 +115,7 @@ class eZUser
         $db = eZDB::globalDatabase();
 
         $dbError = false;
+        $passwordRefused = false;
         $db->begin( );
 
         $email = $db->escapeString( $this->Email );
@@ -121,23 +131,58 @@ class eZUser
 
             $nextID = $db->nextID( "eZUser_User", "ID" );
 
-            // The stored hash depends on the database engine; see passwordHash().
-            $password = eZUser::passwordHash( $this->Password, $db );
+            if ( eZUser::hasPasswordColumns( $db ) )
+            {
+                // password_hash() in PasswordHash; the legacy Password column stays empty.
+                $hash = eZPasswordHash::hash( $this->Password );
+                $hashType = $hash === false ? eZPasswordHash::TYPE_LEGACY : eZPasswordHash::TYPE_PHP_DEFAULT;
+                $hashSQL = $hash === false ? "NULL" : "'" . $db->escapeString( $hash ) . "'";
 
-            $db->query( "INSERT INTO eZUser_User
-            ( ID, Login, Password, Email, InfoSubscription, FirstName, LastName, Signature, CookieLogin, AccountNumber,SimultaneousLogins )
-            VALUES
-            ( '" . (int) $nextID . "',
-              '$login',
-              '$password',
-              '$email',
-              '" . (int) $this->InfoSubscription . "',
-              '$firstname',
-              '$lastname',
-              '$signature',
-              '" . (int) $this->CookieLogin . "',
-              '$account_number',
-              '" . (int) $this->SimultaneousLogins . "')" );
+                $db->query( "INSERT INTO eZUser_User
+                ( ID, Login, Password, PasswordHash, PasswordHashType, PasswordExpired, PasswordChanged,
+                  Email, InfoSubscription, FirstName, LastName, Signature, CookieLogin, AccountNumber, SimultaneousLogins )
+                VALUES
+                ( '" . (int) $nextID . "',
+                  '$login',
+                  '',
+                  $hashSQL,
+                  '" . (int) $hashType . "',
+                  '0',
+                  '" . ( $hash === false ? 0 : time() ) . "',
+                  '$email',
+                  '" . (int) $this->InfoSubscription . "',
+                  '$firstname',
+                  '$lastname',
+                  '$signature',
+                  '" . (int) $this->CookieLogin . "',
+                  '$account_number',
+                  '" . (int) $this->SimultaneousLogins . "')" );
+
+                $this->setStoredPassword( "", $hash === false ? "" : $hash, $hashType, 0, $hash === false ? 0 : time() );
+                $this->Password = null;
+            }
+            else
+            {
+                // Database not upgraded yet (bin/shell/php/ezupgradedatabase.php): the legacy hash, see passwordHash().
+                $password = eZUser::passwordHash( $this->Password, $db );
+
+                $db->query( "INSERT INTO eZUser_User
+                ( ID, Login, Password, Email, InfoSubscription, FirstName, LastName, Signature, CookieLogin, AccountNumber,SimultaneousLogins )
+                VALUES
+                ( '" . (int) $nextID . "',
+                  '$login',
+                  '$password',
+                  '$email',
+                  '" . (int) $this->InfoSubscription . "',
+                  '$firstname',
+                  '$lastname',
+                  '$signature',
+                  '" . (int) $this->CookieLogin . "',
+                  '$account_number',
+                  '" . (int) $this->SimultaneousLogins . "')" );
+
+                $this->setStoredPassword( $password, "", eZPasswordHash::TYPE_LEGACY, 0, 0 );
+            }
 
             $this->ID = $nextID;
         }
@@ -158,11 +203,37 @@ class eZUser
             // update password if set.
             if ( isset( $this->Password ) )
             {
-                $password = eZUser::passwordHash( $this->Password, $db );
+                if ( eZUser::hasPasswordColumns( $db ) )
+                {
+                    // A new password: password_hash(), not expired, changed now.
+                    $hash = eZPasswordHash::hash( $this->Password );
+                    if ( $hash !== false )
+                    {
+                        $now = time();
+                        $db->query( "UPDATE eZUser_User SET
+                                     Password='',
+                                     PasswordHash='" . $db->escapeString( $hash ) . "',
+                                     PasswordHashType='" . (int) eZPasswordHash::TYPE_PHP_DEFAULT . "',
+                                     PasswordExpired='0',
+                                     PasswordChanged='" . (int) $now . "'
+                                     WHERE ID='" . (int) $this->ID . "'" );
+                        $this->setStoredPassword( "", $hash, eZPasswordHash::TYPE_PHP_DEFAULT, 0, $now );
+                    }
+                    else
+                    {
+                        $passwordRefused = true;
+                        eZPBLog::writeWarning( "eZUser: the new password of user " . (int) $this->ID . " cannot be hashed (empty or a NUL byte); not changed" );
+                    }
+                    $this->Password = null;
+                }
+                else
+                {
+                    $password = eZUser::passwordHash( $this->Password, $db );
 
-                $db->query( "UPDATE eZUser_User SET
-                             Password='$password'
-                             WHERE ID='$this->ID'" );
+                    $db->query( "UPDATE eZUser_User SET
+                                 Password='$password'
+                                 WHERE ID='$this->ID'" );
+                }
             }
         }
 
@@ -173,7 +244,7 @@ class eZUser
         else
             $db->commit();
 
-        return true;
+        return !$passwordRefused;
     }
 
     /*!
@@ -241,6 +312,37 @@ class eZUser
 	if ( $user_array[$db->fieldName("AccountNumber")] != NULL )
         $this->AccountNumber =& $user_array[$db->fieldName("AccountNumber")];
         $this->SimultaneousLogins =& $user_array[$db->fieldName("SimultaneousLogins")];
+
+        // The stored password (never the clear text one, which only setPassword() sets).
+        $passwordKey = $db->fieldName( "Password" );
+        $typeKey = $db->fieldName( "PasswordHashType" );
+        if ( array_key_exists( $typeKey, $user_array ) )
+        {
+            $hashKey = $db->fieldName( "PasswordHash" );
+            $this->setStoredPassword( isset( $user_array[$passwordKey] ) ? $user_array[$passwordKey] : "",
+                                      isset( $user_array[$hashKey] ) ? $user_array[$hashKey] : "",
+                                      $user_array[$typeKey],
+                                      $user_array[$db->fieldName( "PasswordExpired" )] ?? 0,
+                                      $user_array[$db->fieldName( "PasswordChanged" )] ?? 0 );
+        }
+        else
+        {
+            $this->setStoredPassword( isset( $user_array[$passwordKey] ) ? $user_array[$passwordKey] : "",
+                                      "", eZPasswordHash::TYPE_LEGACY, 0, 0 );
+        }
+    }
+
+    /*!
+      \private
+      Keeps the stored password values of the user's row.
+    */
+    function setStoredPassword( $legacyHash, $hash, $type, $expired, $changed )
+    {
+        $this->StoredLegacyHash = (string) $legacyHash;
+        $this->StoredHash = (string) $hash;
+        $this->StoredHashType = (int) $type;
+        $this->StoredPasswordExpired = (int) $expired;
+        $this->StoredPasswordChanged = (int) $changed;
     }
 
     /*!
@@ -360,6 +462,7 @@ class eZUser
         $db = eZDB::globalDatabase();
         $ret = false;
 
+        $login = $db->escapeString( (string) $login );
         $db->array_query( $user_array, "SELECT * FROM eZUser_User
                                                     WHERE Login='$login'" );
         if ( count( $user_array ) == 1 )
@@ -436,30 +539,263 @@ class eZUser
       }
 
     /*!
+      \static
       Returns the correct eZUser object if the user is validated.
 
-      False (0) is returned if the user isn't validated.
+      False (0) is returned if the user isn't validated, and also when the
+      password is right but has expired or must be reset (see authenticate(),
+      which tells these apart).
     */
-    function validateUser( $login, $password )
+    static function validateUser( $login, $password )
+    {
+        $result = eZUser::authenticate( $login, $password );
+        if ( $result['status'] !== eZUser::AUTH_OK )
+            return false;
+
+        $ret = $result['user'];
+        $GLOBALS["eZCurrentUserObject"] =& $ret;
+        return $ret;
+    }
+
+    /*!
+      \static
+      Checks the login \a $login and the password \a $password.
+
+      Returns array( 'status' => ..., 'user' => eZUser or false ). The status is
+      - AUTH_OK: the password is right; 'user' is the user. A password stored
+        with a legacy hash, a wrapped legacy hash, or an algorithm or cost other
+        than the settings' is stored again with password_hash() now
+        (PasswordRehashAtLogin).
+      - AUTH_WRONG: no such login, or a wrong password; 'user' is false.
+        Both take the time of one password_verify(), so the time does not tell
+        which.
+      - AUTH_EXPIRED: the password is right but expired (PasswordExpired, or
+        older than PasswordMaxAge days); 'user' is the user, who has to choose
+        a new password (passwordchange) before logging in.
+      - AUTH_RESET_REQUIRED: the password is right but stored with a legacy
+        hash after LegacyPasswordCutoff; 'user' is the user, who has to reset
+        the password by e-mail ("forgot password").
+      AUTH_EXPIRED and AUTH_RESET_REQUIRED are only told after the right
+      password, so they reveal nothing to someone who does not know it.
+    */
+    static function authenticate( $login, $password )
+    {
+        $result = array( 'status' => eZUser::AUTH_WRONG, 'user' => false );
+
+        if ( !is_string( $login ) || $login === "" || !is_string( $password ) || $password === "" )
+        {
+            eZPasswordHash::dummyVerify( "" );
+            return $result;
+        }
+
+        $db = eZDB::globalDatabase();
+        $loginSQL = $db->escapeString( $login );
+        $user_array = array();
+        $db->array_query( $user_array, "SELECT * FROM eZUser_User WHERE Login='$loginSQL'" );
+
+        if ( !is_array( $user_array ) || count( $user_array ) != 1 )
+        {
+            eZPasswordHash::dummyVerify( $password );
+            return $result;
+        }
+
+        $user = new eZUser( $user_array[0] );
+        $type = $user->passwordHashType();
+        $hash = eZPasswordHash::isModern( $type ) ? $user->StoredHash : $user->StoredLegacyHash;
+
+        $valid = eZPasswordHash::verify( $password, $hash, $type );
+        // A legacy hash is checked in microseconds: spend the time of a password_verify() as well,
+        // so the time does not tell which accounts still have one.
+        if ( !eZPasswordHash::isModern( $type ) )
+            eZPasswordHash::dummyVerify( $password );
+
+        if ( !$valid )
+            return $result;
+
+        $result['user'] = $user;
+
+        if ( eZPasswordHash::refusedByCutoff( $type ) )
+        {
+            $result['status'] = eZUser::AUTH_RESET_REQUIRED;
+            return $result;
+        }
+
+        if ( $user->passwordExpired() )
+        {
+            $result['status'] = eZUser::AUTH_EXPIRED;
+            return $result;
+        }
+
+        if ( eZPasswordHash::rehashAtLogin() && eZPasswordHash::needsRehash( $hash, $type ) )
+            $user->rehashPassword( $password );
+
+        $result['status'] = eZUser::AUTH_OK;
+        return $result;
+    }
+
+    /*!
+      \private
+      Stores \a $password (just verified) again with password_hash(), keeping
+      when it was last changed. Returns true when it was stored.
+    */
+    function rehashPassword( $password )
     {
         $db = eZDB::globalDatabase();
-        $ret = false;
-        $user_array = array();
+        if ( !eZUser::hasPasswordColumns( $db ) || !isset( $this->ID ) )
+            return false;
 
-        $login = $db->escapeString( $login );
-        // Hash the password as it was typed, exactly as store() does; the hash is hex only.
-        $password = eZUser::passwordHash( $password, $db );
+        $hash = eZPasswordHash::hash( $password );
+        if ( $hash === false )
+            return false;
 
-        $db->array_query( $user_array, "SELECT * FROM eZUser_User
-                                        WHERE Login='$login'
-                                        AND Password='$password'" );
+        // Only the row as it was read: a password changed meanwhile is not overwritten.
+        $oldType = (int) $this->StoredHashType;
+        $res = $db->query( "UPDATE eZUser_User SET
+                            Password='',
+                            PasswordHash='" . $db->escapeString( $hash ) . "',
+                            PasswordHashType='" . (int) eZPasswordHash::TYPE_PHP_DEFAULT . "'
+                            WHERE ID='" . (int) $this->ID . "' AND PasswordHashType='$oldType'" );
+        if ( $res === false )
+            return false;
 
-        if ( count( $user_array ) == 1 )
+        $this->setStoredPassword( "", $hash, eZPasswordHash::TYPE_PHP_DEFAULT,
+                                  $this->StoredPasswordExpired, $this->StoredPasswordChanged );
+        return true;
+    }
+
+    /*!
+      How the password of this user is stored (an eZPasswordHash::TYPE_* value).
+      A legacy hash whose type was not recorded is given the type of its format.
+    */
+    function passwordHashType()
+    {
+        $type = (int) $this->StoredHashType;
+        if ( $type == eZPasswordHash::TYPE_LEGACY )
         {
-            $ret = new eZUser( $user_array[0][$db->fieldName("ID")] );
-            $GLOBALS["eZCurrentUserObject"] =& $ret;
+            $detected = eZPasswordHash::detectLegacyType( $this->StoredLegacyHash );
+            if ( $detected !== false )
+                return $detected;
         }
-        return $ret;
+        return $type;
+    }
+
+    /*!
+      Whether the password has expired: marked expired (PasswordExpired), or
+      older than site.ini [eZUserMain] PasswordMaxAge days.
+    */
+    function passwordExpired()
+    {
+        return (int) $this->StoredPasswordExpired == 1 ||
+               eZPasswordHash::tooOld( $this->StoredPasswordChanged );
+    }
+
+    /*!
+      Unix time the password was last set, 0 when not known.
+    */
+    function passwordChanged()
+    {
+        return (int) $this->StoredPasswordChanged;
+    }
+
+    /*!
+      Marks the password expired (\a $expired true) or not, in the database at
+      once. An expired password still has to be typed right, and then the user
+      must choose a new one. Returns false when the database has no password
+      columns yet.
+    */
+    function setPasswordExpired( $expired = true )
+    {
+        $db = eZDB::globalDatabase();
+        if ( !eZUser::hasPasswordColumns( $db ) || !isset( $this->ID ) )
+            return false;
+
+        $value = $expired ? 1 : 0;
+        $res = $db->query( "UPDATE eZUser_User SET PasswordExpired='" . (int) $value . "' WHERE ID='" . (int) $this->ID . "'" );
+        if ( $res === false )
+            return false;
+        $this->StoredPasswordExpired = $value;
+        return true;
+    }
+
+    /*!
+      \static
+      Whether eZUser_User has the password columns of 2.4.0.10 (PasswordHash,
+      PasswordHashType, PasswordExpired, PasswordChanged); until the database is
+      upgraded (bin/shell/php/ezupgradedatabase.php) passwords are stored the
+      legacy way. Checked once per database connection.
+    */
+    static function hasPasswordColumns( $db = false )
+    {
+        if ( !$db )
+            $db = eZDB::globalDatabase();
+        $key = spl_object_id( $db );
+        if ( !isset( self::$PasswordColumns[$key] ) )
+        {
+            $upgrade = new eZDBUpgrade( $db );
+            self::$PasswordColumns[$key] = $upgrade->columnExists( "eZUser_User", "PasswordHashType" ) &&
+                                           $upgrade->columnExists( "eZUser_User", "PasswordHash" ) &&
+                                           $upgrade->columnExists( "eZUser_User", "PasswordExpired" ) &&
+                                           $upgrade->columnExists( "eZUser_User", "PasswordChanged" );
+        }
+        return self::$PasswordColumns[$key];
+    }
+
+    /*!
+      \static
+      Forgets what hasPasswordColumns() found (after an upgrade in the same process).
+    */
+    static function resetPasswordColumns()
+    {
+        self::$PasswordColumns = array();
+    }
+
+    /*!
+      \static
+      Remembers in the session that \a $user typed the right but expired
+      password, so the password change page lets that user (not logged in)
+      choose a new one for the next 15 minutes.
+    */
+    static function startExpiredPasswordChange( $user )
+    {
+        $session = eZSession::globalSession();
+        if ( !$session->fetch() )
+            $session->store();
+        $session->setVariable( "PasswordExpiredUserID", (int) $user->id() );
+        $session->setVariable( "PasswordExpiredTime", time() );
+    }
+
+    /*!
+      \static
+      The user remembered by startExpiredPasswordChange(), or false when there is
+      none or it is older than 15 minutes.
+    */
+    static function expiredPasswordChangeUser()
+    {
+        $session = eZSession::globalSession();
+        if ( !$session->fetch( false ) )
+            return false;
+        $userID = (int) $session->variable( "PasswordExpiredUserID" );
+        $time = (int) $session->variable( "PasswordExpiredTime" );
+        if ( $userID <= 0 || $time <= 0 || $time + 900 < time() )
+            return false;
+        $user = new eZUser();
+        if ( !$user->get( $userID ) )
+            return false;
+        return $user;
+    }
+
+    /*!
+      \static
+      Forgets the user remembered by startExpiredPasswordChange().
+    */
+    static function clearExpiredPasswordChange()
+    {
+        $session = eZSession::globalSession();
+        if ( $session->fetch( false ) )
+        {
+            $session->setVariable( "PasswordExpiredUserID", "" );
+            $session->setVariable( "PasswordExpiredTime", "" );
+        }
     }
 
     /*!
@@ -474,6 +810,7 @@ class eZUser
         $ret = false;
         $user_array = array();
 
+        $login = $db->escapeString( (string) $login );
         $db->array_query( $user_array, "SELECT * FROM eZUser_User
                                                     WHERE Login='$login'" );
 
@@ -621,15 +958,18 @@ class eZUser
 
     /*!
       \static
-      Returns the hash stored in eZUser_User.Password for the clear text password \a $password.
+      Returns the legacy hash for eZUser_User.Password of the clear text password \a $password.
+
+      Since 2.4.0.10 passwords are stored with password_hash() in eZUser_User.PasswordHash
+      (see eZPasswordHash); this legacy hash is only written while the database has not been
+      upgraded yet (bin/shell/php/ezupgradedatabase.php).
 
       MySQL, MariaDB and SQLite keep the MySQL 4.1 PASSWORD() format ('*' followed by
       40 upper case hex digits), so the hashes of existing users stay valid. It is
       computed in PHP, as MySQL 8 no longer has PASSWORD(). Every other engine
       (PostgreSQL, Informix, MongoDB) keeps an md5 hash.
 
-      store() and validateUser() both use this, so a password is always hashed the
-      same way when it is saved and when it is checked.
+      Logins check a legacy hash with eZPasswordHash::verify(), which detects its type by its format.
     */
     static function passwordHash( $password, $db = false )
     {
@@ -1202,7 +1542,7 @@ class eZUser
     function getByTrustee( $id = -1, $as_object = false )
     {
         $db = eZDB::globalDatabase();
-        if ( !is_integer( $id ) && get_class( $id ) )
+        if ( !is_int( $id ) && get_class( $id ) )
             $id = $id->ID();
         if ( $id < 0 )
             $id = $this->ID;
@@ -1391,6 +1731,17 @@ class eZUser
     var $StoredTimeout;
     var $HasRoot;
     var $AccountNumber;
+
+    /// The stored password: the legacy hash (Password column), the password_hash() hash
+    /// (PasswordHash), its type (PasswordHashType), PasswordExpired and PasswordChanged
+    var $StoredLegacyHash = "";
+    var $StoredHash = "";
+    var $StoredHashType = 0;
+    var $StoredPasswordExpired = 0;
+    var $StoredPasswordChanged = 0;
+
+    /// hasPasswordColumns() per database connection
+    private static $PasswordColumns = array();
 
     /// string with the member groups, used for storing permissions in cache files
     var $GroupString;

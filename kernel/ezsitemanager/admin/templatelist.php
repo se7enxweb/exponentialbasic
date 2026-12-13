@@ -35,7 +35,7 @@ if ( $filePath == "" )
     $dir = eZPBFile::dir( $realPath );
     $is_file = $file && $dir == false ? true : false;
 }
-elseif( str_contains( $filePath, '.-' ) )
+elseif( strpos( $filePath, '.-' ) !== false )
 {
     $filePath = ".-$filePath";
     $realPath = str_replace( "-", "/", $filePath );

@@ -12,6 +12,10 @@
 <h3 class="error">{intl-max_logins}</h3>
 <!-- END max_message_tpl -->
 
+<!-- BEGIN reset_message_tpl -->
+<h3 class="error">{intl-reset_required}</h3>
+<!-- END reset_message_tpl -->
+
 <p class="boxtext">{intl-username}:</p>
 <input type="text" class="halfbox" size="20" name="Username"/>
 

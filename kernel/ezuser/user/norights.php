@@ -55,6 +55,12 @@ switch ( $Error )
     }
     break;
 
+    case "PasswordResetRequired":
+    {
+        $errorMsg = $errorIni->variable( "strings", "password_reset_required" );
+    }
+    break;
+
     default:
     {
         $errorMsg = $errorIni->variable( "strings", "default_error" );

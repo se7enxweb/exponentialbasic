@@ -46,6 +46,7 @@
     },
     "scripts": {
       "legacy-scripts": [
+          "@php bin/shell/php/ezpgenerateautoloads.php --kernel",
           "@php bin/shell/php/ezpgenerateautoloads.php"
       ],
       "post-install-cmd": [

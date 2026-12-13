@@ -43,7 +43,14 @@ if ( $Design == 1 )
 {
     $session->setVariable( "SiteDesign", "intranet" );
     include_once( "classes/ezhttptool.php" );
-    eZHTTPTool::header( "Location: $_SERVER['REQUEST_URI']" );
+
+    $redir = "/";
+    if ( isset( $_SERVER['REQUEST_URI'] ) && ( $_SERVER['REQUEST_URI'] != "" ) )
+    {
+        $redir = $_SERVER['REQUEST_URI'];
+    }
+
+    eZHTTPTool::header( "Location: $redir" );
     exit();
 }
 

@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: php -l (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Lint every PHP file
+        run: |
+          php -v | head -1
+          git ls-files -z '*.php' > "$RUNNER_TEMP/files"
+          echo "Files: $(tr -cd '\0' < "$RUNNER_TEMP/files" | wc -c)"
+          # php -l also reports "Cannot redeclare" for duplicate methods in a class
+          if ! xargs -0 -n 1 -P 4 sh -c 'php -d display_errors=stderr -l "$0" >/dev/null 2>"$0.lint" || { cat "$0.lint"; rm -f "$0.lint"; exit 1; }; rm -f "$0.lint"' < "$RUNNER_TEMP/files"; then
+            echo "::error::php -l failed on PHP ${{ matrix.php }}"
+            exit 1
+          fi
+          echo "PASS: every PHP file parses on PHP ${{ matrix.php }}"
+
+  phpunit:
+    name: PHPUnit on SQLite (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.5' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, session, simplexml, sqlite3, pdo_sqlite
+          coverage: none
+          tools: composer
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+      - name: Run the suite
+        run: vendor/bin/phpunit

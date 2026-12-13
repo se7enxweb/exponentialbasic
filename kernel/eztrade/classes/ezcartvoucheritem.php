@@ -218,16 +218,6 @@ class eZCartVoucherItem
         return $ret;
     }
 
-    
-
-    /*!
-      Sets the mailmethod of products.
-    */
-    function setMailMethod( $value )
-    {
-        $this->MailMethod = $value;
-    }
-
     /*!
       Sets the price of voucher item.
     */

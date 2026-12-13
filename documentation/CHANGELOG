@@ -1,6 +1,43 @@
 Exponential Basic changelog:
 ---------------------
 
+Changes from 2.4.0.9 to 2.4.0.10
+---------------------------
+
+- Added: passwords stored with password_hash() (bcrypt by default) in eZUser_User.PasswordHash, with the hash
+  type in PasswordHashType; rehash at login; settings PasswordHashAlgorithm, PasswordHashCost,
+  PasswordRehashAtLogin, LegacyPasswordCutoff, LegacyPasswordCutoffIncludesWrapped, PasswordMaxAge and
+  PasswordResetTokenTTL; password expiry and the legacy cutoff.
+- Added: bin/shell/php/ezuserpasswords.php (status, wrap, expire, unexpire) and bin/shell/php/ezupgradedatabase.php
+  with versioned SQL upgrades (eZDBUpgrade, table eZSchema_Upgrade) for MySQL/MariaDB, PostgreSQL, SQLite and
+  Informix; upgrade 2.4.0.10-001-user-password-hash-type.
+- Updated: password reset uses a single-use, expiring link to choose a new password (256-bit token, only its
+  SHA-256 stored); the link uses UserSiteURL instead of the Host: header; the same answer whatever the login.
+- Fixed: eZMail::send() sends the mail (it sent nothing when a sender was set, an empty body otherwise).
+- Added: site.ini [eZMailMain] Transport=file writes mail to FileTransportDir (default var/log/mail) instead of
+  sending it.
+- Fixed: the password reset mail is sent on servers other than PHP-FPM (Exponential Velocity never sent it).
+- Fixed: the site's password change page changes the password.
+- Updated: the se7enxweb/expcomponents-* packages replace zetacomponents/*; PHP 7.4 to 8.6 from one codebase.
+- Added: anonymous install and upgrade reports to install.exponential.earth (off with --no-telemetry,
+  EXP_SETUP_TELEMETRY=0 or DO_NOT_TRACK=1); documentation/TELEMETRY.md.
+- Fixed: parse errors in design/standard/footer.php and kernel/ezcontact/user/datasupplier.php.
+- Fixed: "Cannot redeclare" in eZCartVoucherItem::setMailMethod() and eZEzRenderer::renderIntro().
+- Fixed: article lists, the home page, menu article views and product views no longer print the page-cache
+  PHP header into the page on a cache miss.
+- Fixed: "Error: could not set cookie." is logged instead of printed into the page.
+- Fixed: get_class( $x ) == "ezclass" checks are instanceof checks (a TypeError on PHP 8, a 500 page on
+  /mail/config/ for signed-in users).
+- Fixed: moving the first or last category, article or product category up or down no longer gives a 500 page.
+- Fixed: the exception handler works on the command line and under Exponential Velocity (no eZCLI in Basic)
+  and shows file paths only with debug output on.
+- Fixed: composer install on a new copy generates the kernel autoloads first (it failed on PHP 8).
+- Added: .github/workflows/ci.yml: php -l over every PHP file on PHP 7.4 to 8.6, PHPUnit on SQLite on 7.4 and 8.5.
+- Added: tests for password hashing, the password upgrade, the mail file transport and telemetry (68 tests).
+- Added: upgrade guide documentation/upgrade/2.4.0.10-bcrypt-passwords.md and documentation/passwords/.
+- Updated: version 2.4.0.10 in lib/version.php, kernel/classes/ezpublish.php, kernel/classes/ezinfo.php,
+  documentation/ABOUT.md and README.md.
+
 Changes from 2.4.0.8 to 2.4.0.9
 ---------------------------
 

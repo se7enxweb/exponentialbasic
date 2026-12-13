@@ -113,7 +113,7 @@ else
         {
             foreach ( $return_array[0] as $key => $res )
             {
-                if( !is_integer( $key ) )
+                if( !is_int( $key ) )
                 {
                     $QueryRes .= "<th>" . $key . "</th>";
                 }

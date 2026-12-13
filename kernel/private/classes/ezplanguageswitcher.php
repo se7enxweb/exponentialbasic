@@ -31,7 +31,7 @@ class ezpLanguageSwitcher implements ezpLanguageSwitcherCapable
     {
         if ( $params === null )
         {
-            return $this;
+            return;
         }
 
         // Removing the first part, which is the SA param.

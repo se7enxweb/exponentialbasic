@@ -68,7 +68,7 @@ class eZMenuBox
 
         if ( $settingsModuleName == false )
         {
-            if( str_contains($ModuleName, "Main") )
+            if( strpos( $ModuleName, "Main" ) !== false )
                 $settingsModuleName = $ModuleName;
             else
                 $settingsModuleName = $ModuleName . "Main";

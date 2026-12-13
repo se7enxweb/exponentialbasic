@@ -1,13 +1,13 @@
 {
     "name":        "se7enxweb/exponentialbasic",
-    "description": "Exponential Basic 2.4. Maintained by 7x. For General Use With PHP 8.3. Further feature releases in development. Please sponsor our work on the Exponential (CMS System). This is capable of being used standalone for a personal home page cms that is simple and easy to understand.",
+    "description": "Exponential Basic 2.4. Maintained by 7x. For General Use With PHP 7.4 to 8.6. Further feature releases in development. Please sponsor our work on the Exponential (CMS System). This is capable of being used standalone for a personal home page cms that is simple and easy to understand.",
     "homepage":    "https://se7enx.com",
     "license":     "GPL-2.0-or-later",
     "type":        "project",
     "suggest": {
     },
     "require": {
-        "php": "^8.2",
+        "php": ">=7.4",
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-mbstring": "*",
@@ -42,7 +42,7 @@
         "se7enxweb/ezpublishbasic": "self.version"
     },
     "require-dev": {
-        "phpunit/phpunit": "13.0.0",
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.0 || ^13.0",
         "zetacomponents/php-generator": "~1.1",
         "rector/rector": "^2.0"
     },

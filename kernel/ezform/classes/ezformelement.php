@@ -162,7 +162,7 @@ class eZFormElement
                               0, 1 );
             if ( count( $formArray ) == 1 )
             {
-                $this->fill( formArray: $formArray[0] );
+                $this->fill( $formArray[0] );
                 $ret = true;
             }
             elseif( count( $formArray ) != 1 )

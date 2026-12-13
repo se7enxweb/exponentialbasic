@@ -54,7 +54,7 @@ $t->set_file( "site_config_tpl", "csseditor.tpl" );
 if ( file_exists( "design/standard/style.css" ) )
     $lines = eZPBFile::file( "design/standard/style.css" );
 else
-    $lines = eZPBFile::file( filename: "design/ecommerce/style.css" );
+    $lines = eZPBFile::file( "design/ecommerce/style.css" );
 
 $contents = "";
 foreach ( $lines as $line )

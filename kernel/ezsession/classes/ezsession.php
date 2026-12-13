@@ -107,8 +107,12 @@ class eZSession
         }
 
         // expire after 40 days
-        setcookie ( "eZSessionCookie", $this->Hash, time()+3456000, "/" )
-            or print( "Error: could not set cookie." );
+        // A session started after the page has begun cannot set its cookie: log it instead of
+        // printing an error into the page.
+        if ( headers_sent( $sentFile, $sentLine ) )
+            eZPBLog::writeWarning( "eZSession: the session cookie cannot be set, output started at $sentFile:$sentLine" );
+        else
+            setcookie ( "eZSessionCookie", $this->Hash, time()+3456000, "/" );
 
         // eZHTTPTool::setCookie ( "eZSessionCookie", $this->Hash );
 

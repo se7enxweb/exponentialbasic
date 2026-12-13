@@ -1065,12 +1065,54 @@ class eZMail
 
         $to = $clean( $this->To );
         $subject = $clean( $this->Subject );
-        if ( !empty( $this->From ) && eZMail::validate( $clean( $this->From ) ) )
+        if ( eZMail::transport() == "file" )
+            eZMail::writeToFile( $to, $subject, $body, $headers );
+        else if ( !empty( $this->From ) && eZMail::validate( $clean( $this->From ) ) )
             mail( $to, $subject, $body, implode( "\r\n", $headers ), "-f" . $clean( $this->From ) );
         else
             mail( $to, $subject, $body, implode( "\r\n", $headers ) );
 
         $this->parts = array();
+    }
+
+    /*!
+      \static
+      Returns how mail is sent: "sendmail" (PHP's mail(), the default) or "file" (written to
+      site.ini [eZMailMain] FileTransportDir and not sent, for development and tests).
+     */
+    static public function transport()
+    {
+        $ini = eZINI::instance( 'site.ini' );
+        if ( $ini->hasVariable( "eZMailMain", "Transport" ) &&
+             strtolower( trim( $ini->variable( "eZMailMain", "Transport" ) ) ) == "file" )
+            return "file";
+        return "sendmail";
+    }
+
+    /*!
+      \static
+      Writes a mail as an .eml file into site.ini [eZMailMain] FileTransportDir (default var/log/mail)
+      instead of sending it. Returns the file name, or false if it could not be written.
+     */
+    static public function writeToFile( $to, $subject, $body, $headers )
+    {
+        $ini = eZINI::instance( 'site.ini' );
+        $dir = "var/log/mail";
+        if ( $ini->hasVariable( "eZMailMain", "FileTransportDir" ) && trim( $ini->variable( "eZMailMain", "FileTransportDir" ) ) != "" )
+            $dir = rtrim( trim( $ini->variable( "eZMailMain", "FileTransportDir" ) ), "/" );
+        if ( !is_dir( $dir ) && !@mkdir( $dir, 0770, true ) && !is_dir( $dir ) )
+        {
+            eZPBLog::writeWarning( "eZMail: could not create the mail directory $dir" );
+            return false;
+        }
+        $file = $dir . "/" . date( "Ymd-His" ) . "-" . bin2hex( random_bytes( 6 ) ) . ".eml";
+        $text = "To: " . $to . "\r\n" . "Subject: " . $subject . "\r\n" . implode( "\r\n", $headers ) . "\r\n\r\n" . $body;
+        if ( file_put_contents( $file, $text, LOCK_EX ) === false )
+        {
+            eZPBLog::writeWarning( "eZMail: could not write $file" );
+            return false;
+        }
+        return $file;
     }
 
      /*!

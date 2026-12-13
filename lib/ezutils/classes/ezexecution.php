@@ -186,19 +186,21 @@ class eZExecution
 
             echo "An unexpected error has occurred. Please contact the webmaster.<br />";
 
-            // if( eZDebug::isDebugEnabled() )
+            // The message names files and lines of the installation: only with debug output on.
+            if ( eZDebug::isDebugEnabled() )
             {
-                echo $e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine();
+                echo htmlspecialchars( $e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine() );
             }
         }
         else
         {
-            $cli = eZCLI::instance();
-            $cli->error( "An unexpected error has occurred. Please contact the webmaster.");
+            // Exponential Basic has no eZCLI: the handler failed with "Class eZCLI not found" on the
+            // command line and under servers that run PHP's CLI SAPI (Exponential Velocity).
+            fwrite( STDERR, "An unexpected error has occurred. Please contact the webmaster.\n" );
 
-            if( eZDebug::isDebugEnabled() )
+            if ( eZDebug::isDebugEnabled() )
             {
-                $cli->error( $e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine() );
+                fwrite( STDERR, $e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine() . "\n" );
             }
         }
 

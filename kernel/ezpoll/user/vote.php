@@ -98,8 +98,10 @@ else
                 $voted = false;
             }
 
-            setcookie ( "eZPollVote$pollID", "voted", time() + ( 3600 * 24 * 365 ), "/",  "", 0 )
-                or print( "Error: could not set cookie." );
+            if ( headers_sent( $sentFile, $sentLine ) )
+                eZPBLog::writeWarning( "eZPoll: the vote cookie cannot be set, output started at $sentFile:$sentLine" );
+            else
+                setcookie ( "eZPollVote$pollID", "voted", time() + ( 3600 * 24 * 365 ), "/",  "", 0 );
         }
 
     }

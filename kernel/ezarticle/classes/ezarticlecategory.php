@@ -1477,7 +1477,7 @@ class eZArticleCategory
         $db->query_single( $qry, "SELECT * FROM eZArticle_ArticleCategoryLink
                                   WHERE ArticleID='$id' AND CategoryID='$this->ID'" );
 
-        if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+        if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
         {
             $linkID = $qry[$db->fieldName("ID")];
             $placement = $qry[$db->fieldName("Placement")];
@@ -1512,7 +1512,7 @@ class eZArticleCategory
         $db->query_single( $qry, "SELECT * FROM eZArticle_ArticleCategoryLink
                                   WHERE ArticleID='$id' AND CategoryID='$this->ID'" );
 
-        if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+        if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
         {
             $linkID = $qry[$db->fieldName("ID")];
             $placement = $qry[$db->fieldName("Placement")];
@@ -1547,7 +1547,7 @@ class eZArticleCategory
                  WHERE Placement<'$this->Placement' AND ParentID='$this->ParentID' ORDER BY Placement DESC";
 
         $db->query_single( $qry, $query );
-        if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+        if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
         {
             $swapCatPlacement = $qry[$db->fieldName("Placement")];
             $swapCatID = $qry[$db->fieldName("ID")];
@@ -1564,7 +1564,7 @@ class eZArticleCategory
                  WHERE Placement>'$this->Placement' AND ParentID='$this->ParentID' ORDER BY Placement DESC";
 
             $db->query_single( $qry, $query );
-            if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+            if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
             {
                 $swapCatPlacement = $qry[$db->fieldName("Placement")];
                 $swapCatID = $qry[$db->fieldName("ID")];
@@ -1588,7 +1588,7 @@ class eZArticleCategory
                  WHERE Placement>'$this->Placement' AND ParentID='$this->ParentID' ORDER BY Placement ASC";
 
         $db->query_single( $qry, $query );
-        if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+        if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
         {
             $swapCatPlacement = $qry[$db->fieldName("Placement")];
             $swapCatID = $qry[$db->fieldName("ID")];
@@ -1605,7 +1605,7 @@ class eZArticleCategory
                  WHERE Placement<'$this->Placement' AND ParentID='$this->ParentID' ORDER BY Placement ASC";
 
             $db->query_single( $qry, $query );
-            if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+            if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
             {
                 $swapCatPlacement = $qry[$db->fieldName("Placement")];
                 $swapCatID = $qry[$db->fieldName("ID")];

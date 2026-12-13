@@ -1451,7 +1451,7 @@ class eZArticle
 	$db->query_single( $qry, "SELECT * FROM eZArticle_ArticleImageLink
 				  WHERE ArticleID='$this->ID' AND ImageID='$id'" );
 
-       if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+       if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
        {
            $linkID = $qry[$db->fieldName("ID")];
 
@@ -1487,7 +1487,7 @@ class eZArticle
        $db->query_single( $qry, "SELECT * FROM eZArticle_ArticleImageLink
                                   WHERE ArticleID='$this->ID' AND ImageID='$id'" );
 
-       if ( is_numeric( $qry[$db->fieldName("ID")] ) )
+       if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName("ID")] ) )
        {
            $linkID = $qry[$db->fieldName("ID")];
 

@@ -953,7 +953,7 @@ class eZProductCategory
        $db->query_single( $qry, "SELECT * FROM eZTrade_ProductCategoryLink
                                   WHERE ProductID='$id' AND CategoryID='$this->ID'" );
 
-       if ( is_numeric( $qry[$db->fieldName( "ID" )] ) )
+       if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName( "ID" )] ) )
        {
            $linkID = $qry[$db->fieldName( "ID" )];
 
@@ -990,7 +990,7 @@ class eZProductCategory
        $db->query_single( $qry, "SELECT * FROM eZTrade_ProductCategoryLink
                                   WHERE ProductID='$id' AND CategoryID='$this->ID'" );
 
-       if ( is_numeric( $qry[$db->fieldName( "ID" )] ) )
+       if ( is_array( $qry ) && is_numeric( $qry[$db->fieldName( "ID" )] ) )
        {
            $linkID = $qry[$db->fieldName( "ID" )];
 

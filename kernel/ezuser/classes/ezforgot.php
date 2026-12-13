@@ -26,6 +26,11 @@
 //!! eZUser
 //! eZForgot handles forgotten password. The user send a mail and get a hash returned, the user use the hash to get a new password.
 /*!
+  The reset link carries a token of 64 hex digits from random_bytes(). The
+  database keeps only a SHA-256 hash of it (the first 32 hex digits, which fit
+  the Hash column), so the table does not hold a usable link. A token is valid
+  for site.ini [eZUserMain] PasswordResetTokenTTL seconds (default 3600), once:
+  making a new one or using it removes the user's other tokens.
 
   Example code:
   \code
@@ -36,7 +41,7 @@
   $forgot->setUserID( $userID );
   $forgot->store(); // The store function generate a hash.
 
-  // Return the hash
+  // Return the token for the link (only right after store())
   $hashVaraiable = $forgot->hash();
 
   // Check if the hash is legal.
@@ -61,7 +66,7 @@ class eZForgot
       If $id is set the object's values are fetched from the
       database.
     */
-    function eZForgot( $id=-1 )
+    function __construct( $id=-1 )
     {
         if ( $id != -1 )
         {
@@ -77,14 +82,20 @@ class eZForgot
     {
         $db = eZDB::globalDatabase();
 
-        $this->Hash = md5( microTime() );
+        // The token goes into the link; only its hash is stored.
+        $this->Hash = bin2hex( random_bytes( 32 ) );
+        $tokenHash = eZForgot::tokenHash( $this->Hash );
 
         $dbError = false;
+        $res = true;
         $db->begin( );        
         
         if ( !isset( $this->ID ) )
         {
             $db->lock( "eZUser_Forgot" );
+
+            // One valid link per user: the newest.
+            $db->query( "DELETE FROM eZUser_Forgot WHERE UserID='" . (int) $this->UserID . "'" );
 
             $nextID = $db->nextID( "eZUser_Forgot", "ID" );
 
@@ -94,7 +105,7 @@ class eZForgot
                                  ( ID, UserID, Hash, Time )
                                  VALUES ( '" . (int) $nextID . "',
                                           '" . (int) $this->UserID . "',
-                                          '$this->Hash',
+                                          '$tokenHash',
                                           '" . (int) $timeStamp . "' )" );
             
 			$this->ID = $nextID;
@@ -157,23 +168,56 @@ class eZForgot
     }
 
     /*!
-      Chech if hash is true or not.
-      Returnes false if unsuccessful.
+      Checks the token \a $hash of a reset link.
+      Returns the ID of its row when the token is known and not older than
+      PasswordResetTokenTTL seconds, false otherwise. An expired token is removed.
     */
     function check( $hash )
     {
         $db = eZDB::globalDatabase();
         $ret = false;
 
-        $hash = $db->escapeString( $hash );
-        
-        $db->array_query( $forgot_array, "SELECT ID FROM eZUser_Forgot WHERE Hash='$hash'" );
+        if ( !is_string( $hash ) || !preg_match( '/^[0-9a-f]{64}$/', $hash ) )
+            return false;
 
-        if ( count( $forgot_array ) == 1 )
+        $tokenHash = eZForgot::tokenHash( $hash );
+        $forgot_array = array();
+        $db->array_query( $forgot_array, "SELECT ID, Hash, Time FROM eZUser_Forgot WHERE Hash='$tokenHash'" );
+
+        if ( is_array( $forgot_array ) && count( $forgot_array ) == 1 )
         {
-            $ret = $forgot_array[0][$db->fieldName("ID")];
+            $row = $forgot_array[0];
+            $id = (int) $row[$db->fieldName( "ID" )];
+            if ( !hash_equals( $tokenHash, (string) $row[$db->fieldName( "Hash" )] ) )
+                return false;
+
+            if ( (int) $row[$db->fieldName( "Time" )] + eZPasswordHash::resetTokenTTL() < time() )
+            {
+                $db->query( "DELETE FROM eZUser_Forgot WHERE ID='$id'" );
+                return false;
+            }
+            $ret = $id;
         }
         return $ret;
+    }
+
+    /*!
+      \static
+      What is stored for a token: the first 32 hex digits of its SHA-256 hash.
+    */
+    static function tokenHash( $token )
+    {
+        return substr( hash( "sha256", (string) $token ), 0, 32 );
+    }
+
+    /*!
+      \static
+      Removes every reset link of the user \a $userID.
+    */
+    static function deleteForUser( $userID )
+    {
+        $db = eZDB::globalDatabase();
+        return $db->query( "DELETE FROM eZUser_Forgot WHERE UserID='" . (int) $userID . "'" );
     }
 
     /*!
@@ -201,7 +245,8 @@ class eZForgot
     }
 
     /*!
-      Retuns the hash
+      Returns the token for the reset link; only known right after store(),
+      as the database keeps its hash only.
     */
     function hash()
     {
@@ -211,6 +256,7 @@ class eZForgot
     var $UserID;
     var $ID;
     var $Hash;
+    var $Time;
 }
 
 ?>

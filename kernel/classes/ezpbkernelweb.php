@@ -1899,7 +1899,8 @@ $ini = eZINI::instance();
      * - An anonymous GET or HEAD without a query string that answered 200 and
      *   set no cookie gets "public, max-age=<site.ini [site] AnonymousCacheMaxAge>"
      *   and "Vary: Cookie", so a browser that signs in later does not reuse it.
-     * AnonymousCacheMaxAge=0 (or absent) keeps the former no-cache headers.
+     * AnonymousCacheMaxAge=0 (or absent) keeps the former no-cache headers, and so
+     * does a page that sent "Cache-Control: no-store" itself.
      */
     public static function sendSessionCacheHeaders()
     {
@@ -1926,6 +1927,9 @@ $ini = eZINI::instance();
         foreach ( headers_list() as $header )
         {
             if ( stripos( $header, 'Set-Cookie:' ) === 0 || stripos( $header, 'Location:' ) === 0 )
+                return;
+            // A page that must never be cached (a password reset link) said so itself.
+            if ( stripos( $header, 'Cache-Control:' ) === 0 && stripos( $header, 'no-store' ) !== false )
                 return;
         }
 

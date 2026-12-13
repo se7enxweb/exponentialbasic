@@ -80,6 +80,10 @@ CREATE TABLE eZUser_User (
   SimultaneousLogins int NOT NULL DEFAULT 0,
   CookieLogin int DEFAULT 0,
   AccountNumber varchar(255) DEFAULT NULL,
+  PasswordHash varchar(255) DEFAULT NULL,
+  PasswordHashType int NOT NULL DEFAULT 0,
+  PasswordExpired int NOT NULL DEFAULT 0,
+  PasswordChanged int NOT NULL DEFAULT 0,
   PRIMARY KEY (ID),
   UNIQUE (Login)
 );

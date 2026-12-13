@@ -60,7 +60,11 @@ CREATE TABLE eZUser_User (
   Signature text NOT NULL DEFAULT '',
   SimultaneousLogins int(11) NOT NULL DEFAULT 0,
   CookieLogin int(11) DEFAULT 0,
-  AccountNumber varchar(255) DEFAULT NULL);
+  AccountNumber varchar(255) DEFAULT NULL,
+  PasswordHash varchar(255) DEFAULT NULL,
+  PasswordHashType int(11) NOT NULL DEFAULT 0,
+  PasswordExpired int(11) NOT NULL DEFAULT 0,
+  PasswordChanged int(11) NOT NULL DEFAULT 0);
 
 CREATE TABLE eZUser_UserAddressLink (
   `ID` int(11) NOT NULL DEFAULT 0,

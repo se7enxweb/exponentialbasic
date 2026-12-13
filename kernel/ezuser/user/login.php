@@ -85,8 +85,25 @@ $t->set_var( "buttons", "" );
 
 if ( isset( $Action ) && $Action == "login" )
 {
-    $user = new eZUser();
-    $user = $user->validateUser( $Username, $Password );    
+    $authentication = eZUser::authenticate( $Username, $Password );
+    $user = $authentication['status'] == eZUser::AUTH_OK ? $authentication['user'] : false;
+
+    if ( $authentication['status'] == eZUser::AUTH_EXPIRED )
+    {
+        // The right password, but expired: choose a new one first.
+        eZPBLog::writeNotice( "Expired password: $Username from IP: " . $_SERVER['REMOTE_ADDR'] );
+        eZUser::startExpiredPasswordChange( $authentication['user'] );
+        eZHTTPTool::header( "Location: /user/passwordchange/" );
+        exit();
+    }
+
+    if ( $authentication['status'] == eZUser::AUTH_RESET_REQUIRED )
+    {
+        // The right password, but a legacy hash after the cutoff: reset it by e-mail.
+        eZPBLog::writeNotice( "Legacy password refused after the cutoff: $Username from IP: " . $_SERVER['REMOTE_ADDR'] );
+        eZHTTPTool::header( "Location: /user/norights/?Error=PasswordResetRequired" );
+        exit();
+    }
 
     if ( $user )
     {

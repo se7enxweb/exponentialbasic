@@ -1,6 +1,13 @@
 Exponential Basic changelog:
 ---------------------
 
+Changes from 2.4.0.10 to 2.4.0.11
+---------------------------
+
+- Fixed: an image variation lock left behind by an interrupted conversion is removed after site.ini [classes]
+  ImageLockMaxAge seconds (default 300) instead of making every request for that variation wait 5 seconds
+  and show no image.
+
 Changes from 2.4.0.9 to 2.4.0.10
 ---------------------------
 

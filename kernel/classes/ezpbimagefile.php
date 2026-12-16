@@ -164,11 +164,40 @@ class eZPBImageFile extends eZPBFile
 
       Aspect scaling is the default.
     */
+    /*!
+      \static
+      Removes the conversion lock $lockFile when it is older than site.ini [classes] ImageLockMaxAge seconds
+      (default 300): a conversion takes seconds, so a lock that old was left by one that never finished.
+      Returns true when a stale lock was removed.
+    */
+    static public function removeStaleLock( $lockFile, $maxAge = null )
+    {
+        if ( $maxAge === null )
+        {
+            $maxAge = 300;
+            $ini = eZINI::instance( 'site.ini' );
+            if ( $ini->hasVariable( "classes", "ImageLockMaxAge" ) && is_numeric( $ini->variable( "classes", "ImageLockMaxAge" ) ) )
+                $maxAge = (int) $ini->variable( "classes", "ImageLockMaxAge" );
+        }
+        clearstatcache( true, $lockFile );
+        $mtime = @filemtime( $lockFile );
+        if ( $mtime === false || time() - $mtime <= $maxAge )
+            return false;
+        if ( !@unlink( $lockFile ) )
+            return false;
+        eZPBLog::writeNotice( "Image: removed a stale conversion lock (" . ( time() - $mtime ) . " s old): $lockFile" );
+        return true;
+    }
+
     function scaleCopy( $dest, $width, $height, $convertToGray = false, $aspectScale=true )
     {
         $ret = false;
         $lock_file = $dest . ".lock";
-        
+
+        // A conversion that was interrupted (a killed or timed-out request, a crashed worker) never removes its
+        // lock. Such a lock made every later request for the variation wait 5 seconds and then fail.
+        eZPBImageFile::removeStaleLock( $lock_file );
+
         if ( file_exists( $lock_file ) )
         {
             // If image file is locked we need to wait until it's finished
